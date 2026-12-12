@@ -1,6 +1,6 @@
 // TwoHome offline support: keeps a copy of the app so it opens without signal.
-const CACHE = 'twohome-v2';
-self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './index.html', './supabase.js']))); });
+const CACHE = 'twohome-v3';
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './index.html', './supabase.js', './report-pdf.js']))); });
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
   const req = e.request;

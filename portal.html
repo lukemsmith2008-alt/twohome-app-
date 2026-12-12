@@ -65,6 +65,25 @@ const answerFor=(r,iid)=>P.answers[r.data.visitId+'|'+iid]||(r.data.answers||{})
 const flaggedOf=r=>r.data.items.filter(i=>i.status==='soon'||i.status==='urgent');
 const bizOf=hid=>{const d=P.docs.find(x=>x.home_id===hid);return d?d.data.biz:{biz:'Your home watch team'};};
 const addrOf=hid=>{const d=P.docs.find(x=>x.home_id===hid&&x.data.address);return d?d.data.address:'Your home';};
+/* Full PDF report: built on this device with the same layout the team sends (report-pdf.js). */
+const PDFS={};
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>{s.remove();rej(new Error('load'));};document.head.appendChild(s);});}
+async function pdfTools(){
+  if(!window.jspdf) await loadScript('./jspdf.umd.min.js');
+  if(!window.renderReportPDF) await loadScript('./report-pdf.js');
+  if(!window.jspdf||!window.renderReportPDF) throw new Error('load');
+  return window.jspdf.jsPDF;
+}
+const pdfName=d=>`Visit Report - ${String(d.address||'Home').split(',')[0].replace(/[^\w\s-]/g,'')} - ${String(d.date||'').slice(0,10)}.pdf`;
+async function makePDF(r){
+  const d=r.data, x=d.pdf||{};
+  const R={id:x.id||d.visitId,dateLabel:x.dateLabel||dfmt(d.date),address:d.address,client:d.client,plan:d.plan,started:d.started,finished:d.finished,
+    duration:x.duration||'',by:x.by||d.by||(d.biz&&d.biz.biz)||'',nextVisit:x.nextVisit||'',items:d.items||[],arrival:d.arrival||[],walk:d.walk||[],departure:d.departure||[],
+    biz:d.biz||{},approveText:'To approve or decline, open this report in your client portal.'};
+  const jsPDF=await pdfTools();
+  const getPhoto=async id=>{const {data,error}=await sb.storage.from('photos').download(id+'.jpg');return error||!data?null:window.photoBlobToData(data);};
+  return window.renderReportPDF(jsPDF,R,getPhoto);
+}
 
 function vLogin(){
   return `<header><p class="k">HOME WATCH PORTAL</p><h1>${P.mode==='in'?'Sign in to see your home':'Create your account'}</h1><p>${P.mode==='in'?'Use the email and password you set up.':'Use the email address your home watch team has on file, and choose a password (at least 8 characters).'}</p></header>
@@ -106,12 +125,20 @@ function vReport(){
   const done=d.items.filter(i=>i.status==='done'), ok=d.items.filter(i=>i.status==='ok');
   return `<header><button class="back" data-act="home" data-v="${r.home_id}">‹ Back</button><p class="k">${esc((d.biz.biz||'').toUpperCase())} · VISIT REPORT</p><h1>${esc(d.address)}</h1><p>${dfmt(d.date)} · ${esc(d.started)}–${esc(d.finished||'')}${d.by?'<br>Checked by '+esc(d.by):''}</p>
    <div class="score"><div><b>${ok.length+done.length}</b>All good</div><div><b>${done.length}</b>Serviced</div><div><b>${f.length}</b>Need attention</div></div></header><main>
+  ${pdfBox(r)}
   ${d.arrival.length||d.departure.length?`<h2>Arrival &amp; departure</h2><div class="card"><div class="gal">${d.arrival.slice(0,1).map(p=>img(p,'Arrival')).join('')}${d.departure.slice(0,1).map(p=>img(p,'Departure')).join('')}</div></div>`:''}
   ${f.length?`<h2>Recommended service</h2>${f.map(i=>recCard(r,i)).join('')}`:''}
   ${done.length?`<h2>Serviced today</h2><div class="card">${done.map(i=>`<b>${esc(i.label)}</b>${i.note?`<p class="note" style="margin:4px 0 8px">${esc(i.note)}</p>`:''}<div class="gal" style="margin:8px 0 14px">${['before','after'].map(t=>i.photos.filter(p=>p.tag===t).slice(0,1).map(p=>img(p,t==='before'?'Before':'After')).join('')).join('')}</div>`).join('')}</div>`:''}
   ${d.walk.length?`<h2>Walk-through photos</h2><div class="card"><div class="gal">${d.walk.map(p=>img(p,'Walk-through')).join('')}</div></div>`:''}
   <h2>Checked and OK (${ok.length})</h2><div class="card"><ul class="list">${ok.map(i=>`<li><span class="ok">✓</span> ${esc(i.label)}${i.note?` <span class="note">· ${esc(i.note)}</span>`:''}</li>`).join('')}</ul></div>
   <p class="note" style="margin:16px 4px">Every photo was taken during this visit and is stamped with the date, time and address.</p></main>${lb()}`;
+}
+function pdfBox(r){
+  const u=PDFS[r.id];
+  if(u&&u.url) return `<div class="card"><b>Your full PDF report is ready</b><p class="note" style="margin:4px 0 12px">The same report we send after every visit, with every photo. Save it, print it, or forward it to your insurance company.</p>
+    <div class="acts"><a class="btn dark" href="${u.url}" target="_blank" rel="noopener">Open PDF</a><a class="btn out" href="${u.url}" download="${esc(u.name)}">Download</a></div></div>`;
+  return `<button class="btn dark block" data-act="pdf" data-v="${r.id}" ${u&&u.busy?'disabled':''} style="margin-top:4px">${u&&u.busy?'Creating your PDF…':'View full PDF report'}</button>
+    <p class="note" style="margin:6px 4px 4px;text-align:center">Includes every photo and checklist item.</p>`;
 }
 function vStmt(){
   const s=P.docs.find(d=>d.id===P.docId); const d=s.data; const paid=d.status==='paid'||!d.total;
@@ -158,6 +185,9 @@ document.addEventListener('click',async e=>{
   else if(a==='home'){P.view='home';P.homeId=v;}
   else if(a==='report'){P.view='report';P.docId=v;window.scrollTo(0,0);}
   else if(a==='stmt'){P.view='stmt';P.docId=v;window.scrollTo(0,0);}
+  else if(a==='pdf'){const r=P.docs.find(d=>d.id===v);if(!r||(PDFS[v]&&PDFS[v].busy))return;PDFS[v]={busy:true};render();
+    try{const blob=await makePDF(r);PDFS[v]={url:URL.createObjectURL(blob),name:pdfName(r.data)};}
+    catch(err){delete PDFS[v];toast(err&&err.message==='load'?'Could not load the PDF tool. Check your internet connection and try again.':'Sorry, we couldn\'t create the PDF. Please try again.');}}
   else if(a==='lb'){P.lb=b.dataset.pid;}
   else if(a==='lbclose'){P.lb=null;}
   else if(a==='answer'){const r=P.docs.find(d=>d.id===b.dataset.r);const {error}=await sb.from('client_responses').insert({home_id:r.home_id,visit_id:r.data.visitId,item_id:b.dataset.i,answer:v});
