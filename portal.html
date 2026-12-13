@@ -99,13 +99,40 @@ async function makePDF(r){
   return window.renderReportPDF(jsPDF,R,getPhoto);
 }
 
+/* Password reset: email link -> back here with #type=recovery tokens -> choose a new password. */
+const RESET_URL=location.origin+location.pathname;
+const resetErr=m=>/not authori[sz]ed/i.test(m)?'Password reset by email isn\'t switched on yet. Call or text us and we\'ll help you get back in.':/rate limit|too many/i.test(m)?'Too many requests. Please wait a few minutes and try again.':m;
+async function readRecoveryLink(){
+  const h=new URLSearchParams(location.hash.slice(1)); if(!h.get('type')&&!h.get('error')) return;
+  history.replaceState(null,'',location.pathname+location.search);
+  if(h.get('error')){P.mode='forgot';P.msg='That reset link has expired or was already used. Enter your email to get a new one.';return;}
+  if(h.get('type')==='recovery'&&h.get('access_token')){const {error}=await sb.auth.setSession({access_token:h.get('access_token'),refresh_token:h.get('refresh_token')||''});
+    if(error){P.mode='forgot';P.msg='That reset link has expired. Enter your email to get a new one.';}else{P.mode='newpw';P.msg='';}}
+}
+function vForgot(){
+  return `<header><p class="k">HOME WATCH PORTAL</p><h1>Reset your password</h1><p>Enter the email you use to sign in. We'll email you a link to choose a new password.</p></header>
+  <main><div class="card"><label for="em">Email</label><input id="em" type="email" autocomplete="email" value="${esc(P.email)}">
+  ${P.msg?`<p style="color:${P.ok?'var(--green)':'var(--red)'};margin:12px 0 0">${esc(P.msg)}</p>`:''}
+  <button class="btn pri block" style="margin-top:16px" data-act="sendreset">Email me a reset link</button>
+  <button class="btn block" style="background:none;color:var(--teal);margin-top:6px" data-act="tosignin">Back to sign in</button></div></main>`;
+}
+function vNewPw(){
+  return `<header><p class="k">HOME WATCH PORTAL</p><h1>Choose a new password</h1><p>At least 8 characters.</p></header>
+  <main><div class="card"><label for="pw">New password</label><input id="pw" type="password" autocomplete="new-password"><label for="pw2">Confirm new password</label><input id="pw2" type="password" autocomplete="new-password">
+  <button type="button" data-act="showpw" style="background:none;border:none;color:var(--teal);font-weight:600;padding:8px 0;min-height:44px;cursor:pointer;font-size:16px">Show password</button>
+  ${P.msg?`<p style="color:var(--red);margin:12px 0 0">${esc(P.msg)}</p>`:''}
+  <button class="btn pri block" style="margin-top:16px" data-act="setpw">Save new password</button></div></main>`;
+}
 function vLogin(){
+  if(P.mode==='forgot') return vForgot();
+  if(P.mode==='newpw') return vNewPw();
   return `<header><p class="k">HOME WATCH PORTAL</p><h1>${P.mode==='in'?'Sign in to see your home':'Create your account'}</h1><p>${P.mode==='in'?'Use the email and password you set up.':'Use the email address your home watch team has on file, and choose a password (at least 8 characters).'}</p></header>
   <main><div class="card"><label for="em">Email</label><input id="em" type="email" autocomplete="email" value="${esc(P.email)}"><label for="pw">Password</label><input id="pw" type="password" autocomplete="${P.mode==='in'?'current-password':'new-password'}">
   ${P.mode==='up'?`<label for="pw2">Confirm password</label><input id="pw2" type="password" autocomplete="new-password">`:''}
   <button type="button" data-act="showpw" style="background:none;border:none;color:var(--teal);font-weight:600;padding:8px 0;min-height:44px;cursor:pointer;font-size:16px">Show password</button>
   ${P.msg?`<p style="color:var(--red);margin:12px 0 0">${esc(P.msg)}</p>`:''}
   <button class="btn pri block" style="margin-top:16px" data-act="auth">${P.mode==='in'?'Sign in':'Create account'}</button>
+  ${P.mode==='in'?`<button class="btn block" style="background:none;color:var(--teal);margin-top:6px" data-act="forgot">Forgot your password?</button>`:''}
   <button class="btn block" style="background:none;color:var(--teal);margin-top:6px" data-act="mode">${P.mode==='in'?'First time here? Create your account':'Already have an account? Sign in'}</button></div></main>`;
 }
 function vHomeList(){
@@ -195,6 +222,16 @@ document.addEventListener('click',async e=>{
     if(!res.data.session){P.msg='Check your email to confirm your account, then sign in.';P.mode='in';return render();}
     P.user=res.data.session.user;P.msg='';P.loading=true;render();await load();P.loading=false;}
   else if(a==='mode'){P.mode=P.mode==='in'?'up':'in';P.msg='';}
+  else if(a==='forgot'){const em=$('#em');if(em)P.email=em.value.trim();P.mode='forgot';P.msg='';P.ok=false;}
+  else if(a==='tosignin'){P.mode='in';P.msg='';P.ok=false;}
+  else if(a==='sendreset'){const em=$('#em').value.trim();P.email=em;if(!/\S+@\S+\.\S+/.test(em)){P.msg='Enter the email address you sign in with.';P.ok=false;return render();}
+    b.disabled=true;const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:RESET_URL});
+    if(error){P.msg=resetErr(error.message);P.ok=false;}else{P.msg='If that email has an account, a reset link is on its way. Check your inbox (and spam folder).';P.ok=true;}}
+  else if(a==='setpw'){const pw=$('#pw').value;if(pw.length<8){P.msg='Use at least 8 characters.';return render();}
+    if(pw!==$('#pw2').value){P.msg='The two passwords don\'t match. Please type them again.';return render();}
+    const {data,error}=await sb.auth.updateUser({password:pw});
+    if(error){P.msg=error.message;return render();}
+    P.mode='in';P.msg='';toast('Password updated. You\'re signed in.');P.user=data.user;P.loading=true;render();try{await load();}catch(e){}P.loading=false;}
   else if(a==='signout'){await sb.auth.signOut();P.user=null;P.docs=[];P.homeIds=[];P.view='home';P.homeId=null;}
   else if(a==='reload'){P.loading=true;render();await load();P.loading=false;}
   else if(a==='homes'){P.view='home';P.homeId=null;}
@@ -215,7 +252,8 @@ document.addEventListener('click',async e=>{
   render();
 });
 (async()=>{
-  if(sb){const {data}=await sb.auth.getSession();P.user=data&&data.session?data.session.user:null;if(P.user){try{await load();}catch(e){}}}
+  if(sb){await readRecoveryLink();
+    if(P.mode!=='newpw'){const {data}=await sb.auth.getSession();P.user=data&&data.session?data.session.user:null;if(P.user){try{await load();}catch(e){}}}}
   P.loading=false;render();
 })();
 </script>

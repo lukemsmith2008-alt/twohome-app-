@@ -918,6 +918,7 @@ async function initCloud(){
   if(!window.supabase){return;}
   sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
   await loadSY();
+  await readRecoveryLink(); if(AUTH.mode==='newpw'){render();return;}
   const {data}=await sb.auth.getSession(); USER=data&&data.session?data.session.user:null;
   if(USER){ if(navigator.onLine){try{await loadTeam();}catch(e){SYNC_ERR=e.message;ONTEAM=SY.onTeam||null;}} else ONTEAM=SY.onTeam||null; SY.onTeam=ONTEAM;await saveSY(); await maybeClient(); }
   setInterval(()=>syncNow(),60000);
@@ -926,7 +927,27 @@ async function initCloud(){
   if(canSync()) syncNow();
 }
 const AUTH={mode:'in',msg:''};
+/* Password reset: email link -> back here with #type=recovery tokens -> choose a new password. */
+const resetErr=m=>/not authori[sz]ed/i.test(m)?'Password reset by email isn\'t switched on yet. Ask the owner to help you reset it.':/rate limit|too many/i.test(m)?'Too many requests. Please wait a few minutes and try again.':m;
+async function readRecoveryLink(){
+  const h=new URLSearchParams(location.hash.slice(1)); if(!h.get('type')&&!h.get('error')) return;
+  history.replaceState(null,'',location.pathname+location.search);
+  if(h.get('error')){AUTH.mode='forgot';AUTH.msg='That reset link has expired or was already used. Enter your email to get a new one.';return;}
+  if(h.get('type')==='recovery'&&h.get('access_token')){const {error}=await sb.auth.setSession({access_token:h.get('access_token'),refresh_token:h.get('refresh_token')||''});
+    if(error){AUTH.mode='forgot';AUTH.msg='That reset link has expired. Enter your email to get a new one.';}else{AUTH.mode='newpw';AUTH.msg='';}}
+}
 function vLogin(){
+  if(AUTH.mode==='forgot'||AUTH.mode==='newpw'){const f=AUTH.mode==='forgot';
+    return `<div style="min-height:100vh;background:var(--dark);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:28px;gap:18px">
+    <div><p style="margin:0;color:#F0A374;font-weight:700;letter-spacing:1.5px;font-size:13px">${esc((D.settings.biz||'TwoHome Services').toUpperCase())}</p><h1 style="margin:8px 0 0;font-size:26px">${f?'Reset your password':'Choose a new password'}</h1>
+    <p style="color:#C9D8DA;font-size:14px;line-height:1.5;margin:8px 0 0">${f?'Enter your team email. We\'ll email you a link to choose a new password.':'At least 8 characters.'}</p></div>
+    <div style="background:var(--card);color:var(--txt);border-radius:16px;padding:18px">
+    ${f?`<label class="f" for="au-email" style="margin-top:0">Email</label><input id="au-email" type="email" autocomplete="email" value="${esc(AUTH.email||'')}">`
+      :`<label class="f" for="au-pass" style="margin-top:0">New password</label><input id="au-pass" type="password" autocomplete="new-password"><label class="f" for="au-pass2">Confirm new password</label><input id="au-pass2" type="password" autocomplete="new-password">
+       <button type="button" data-act="showpw" style="background:none;border:none;color:var(--teal);font-weight:600;padding:8px 0;min-height:40px;cursor:pointer">Show password</button>`}
+    ${AUTH.msg?`<p style="color:${AUTH.ok?'var(--green)':'var(--red)'};font-size:14px;margin:10px 0 0">${esc(AUTH.msg)}</p>`:''}
+    <button class="btn btn-pri btn-block" style="margin-top:14px" data-act="${f?'sendreset':'setpw'}">${f?'Email me a reset link':'Save new password'}</button>
+    ${f?`<button class="btn btn-block" style="margin-top:6px;background:none;color:var(--teal)" data-act="tosignin">Back to sign in</button>`:''}</div></div>`;}
   return `<div style="min-height:100vh;background:var(--dark);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:28px;gap:18px">
   <div><p style="margin:0;color:#F0A374;font-weight:700;letter-spacing:1.5px;font-size:13px">${esc((D.settings.biz||'TwoHome Services').toUpperCase())}</p><h1 style="margin:8px 0 0;font-size:26px">${AUTH.mode==='in'?'Sign in':'Create your account'}</h1>
   <p style="color:#C9D8DA;font-size:14px;line-height:1.5;margin:8px 0 0">${AUTH.mode==='in'?'Use the email and password for your team account.':'Use the email your team owner added. Choose a password of at least 8 characters.'}</p></div>
@@ -937,6 +958,7 @@ function vLogin(){
    <button type="button" data-act="showpw" style="background:none;border:none;color:var(--teal);font-weight:600;padding:8px 0;min-height:40px;cursor:pointer">Show password</button>
    ${AUTH.msg?`<p style="color:var(--red);font-size:14px;margin:10px 0 0">${esc(AUTH.msg)}</p>`:''}
    <button class="btn btn-pri btn-block" style="margin-top:14px" data-act="auth">${AUTH.mode==='in'?'Sign in':'Create account'}</button>
+   ${AUTH.mode==='in'?`<button class="btn btn-block" style="margin-top:6px;background:none;color:var(--teal)" data-act="forgot">Forgot your password?</button>`:''}
    <button class="btn btn-block" style="margin-top:6px;background:none;color:var(--teal)" data-act="authmode">${AUTH.mode==='in'?'New team member? Create an account':'Already have an account? Sign in'}</button></div>
   ${!navigator.onLine?'<p style="color:#F0A374;font-size:14px">You are offline. Connect to the internet to sign in.</p>':''}
   <button class="btn btn-block" style="background:none;color:#C9D8DA;border:2px solid #5E8790" data-act="export">Download a backup of this phone's data</button></div>`;
@@ -1328,6 +1350,17 @@ document.addEventListener('click',async e=>{
     case 'auth': await doAuth();return;
     case 'showpw':{const show=$('#au-pass').type==='password';document.querySelectorAll('#au-pass,#au-pass2').forEach(i=>i.type=show?'text':'password');b.textContent=show?'Hide password':'Show password';return;}
     case 'authmode': AUTH.mode=AUTH.mode==='in'?'up':'in';AUTH.msg='';break;
+    case 'forgot':{const em=$('#au-email');if(em)AUTH.email=em.value.trim();AUTH.mode='forgot';AUTH.msg='';AUTH.ok=false;break;}
+    case 'tosignin': AUTH.mode='in';AUTH.msg='';AUTH.ok=false;break;
+    case 'sendreset':{const em=$('#au-email').value.trim();AUTH.email=em;if(!/\S+@\S+\.\S+/.test(em)){AUTH.msg='Enter the email address you sign in with.';AUTH.ok=false;break;}
+      b.disabled=true;const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});
+      if(error){AUTH.msg=resetErr(error.message);AUTH.ok=false;}else{AUTH.msg='If that email has an account, a reset link is on its way. Check your inbox (and spam folder).';AUTH.ok=true;}break;}
+    case 'setpw':{const pw=$('#au-pass').value;if(pw.length<8){AUTH.msg='Use at least 8 characters.';break;}
+      if(pw!==$('#au-pass2').value){AUTH.msg='The two passwords don\'t match. Please type them again.';break;}
+      const {data,error}=await sb.auth.updateUser({password:pw});if(error){AUTH.msg=error.message;break;}
+      AUTH.mode='in';AUTH.msg='';USER=data.user;toast('Password updated. You\'re signed in.');
+      try{await loadTeam();}catch(e){SYNC_ERR=e.message;ONTEAM=false;}SY.onTeam=ONTEAM;await saveSY();if(await maybeClient())return;
+      setInterval(()=>syncNow(),60000);if(ONTEAM)syncNow();break;}
     case 'recheck': try{await loadTeam();SY.onTeam=ONTEAM;await saveSY();if(ONTEAM)syncNow();else toast('Not on the team yet');}catch(e){SYNC_ERR=e.message;toast('Could not check: '+e.message);}break;
     case 'signout': if(confirmDel('Sign out? Your data stays saved on this phone and in the cloud.')){await sb.auth.signOut();USER=null;ONTEAM=null;TEAM=[];}break;
     case 'syncnow': await syncNow(true);break;
