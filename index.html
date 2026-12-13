@@ -1020,6 +1020,38 @@ function genAppts(){
 const addYmd=(s,n)=>ymd(addDays(parseYmd(s),n));
 const teamName=e=>{if(!e)return 'Unassigned';const t=(typeof TEAM!=='undefined'?TEAM:[]).find(x=>x.email.toLowerCase()===e.toLowerCase());return t?(t.name||t.email):e;};
 const myEmail=()=>(typeof USER!=='undefined'&&USER&&USER.email)?USER.email.toLowerCase():'';
+/* ===== Recurring upkeep reminders (furnace, ice maker filter, ...) =====
+   Stored on each home as h.reminders=[{id,label,every(months),next(yyyy-mm-dd),last,who:'us'|'vendor'|'client',req,reply}]. */
+const REM_PRESETS=[['Furnace check / tune-up',12],['AC service',12],['HVAC filter change',3],['Ice maker / fridge water filter',6],['Water heater flush',12],['Water softener service',12],['Smoke & CO detector test',6],['Gutter cleaning',6],['Pest control',3],['Dryer vent cleaning',12],['Sump pump test',6],['Pool equipment service',6],['Generator test',6],['Hurricane shutters check',12],['Termite inspection',12],['Roof inspection',12]];
+const REM_WHO={us:'We handle it',vendor:'Vendor handles it',client:'Client handles it'};
+const addMonthsYmd=(s,n)=>{const d=parseYmd(s),day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+n);d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));return ymd(d);};
+const remDays=r=>Math.round((parseYmd(r.next)-parseYmd(todayYmd()))/864e5);
+const remWhen=r=>{const n=remDays(r);return n<0?`Overdue ${-n} day${n===-1?'':'s'}`:n===0?'Due today':n<=60?`Due in ${n} day${n===1?'':'s'}`:'Due '+parseYmd(r.next).toLocaleDateString([], {month:'short',day:'numeric',year:'numeric'});};
+const everyLabel=m=>(m=+m)===1?'Every month':m===12?'Every year':m===24?'Every 2 years':`Every ${m} months`;
+function dueReminders(days=30){const out=[];D.homes.forEach(h=>(h.reminders||[]).forEach(r=>{if(r.label&&r.next&&remDays(r)<=days)out.push({h,r});}));return out.sort((a,b)=>a.r.next.localeCompare(b.r.next));}
+function findRem(key){const [hid,rid]=String(key).split('|');const h=home(hid);return {h,r:h&&(h.reminders||[]).find(x=>x.id===rid)};}
+function remindersSection(){
+  const due=dueReminders(30); if(!due.length) return '';
+  return `<h2 class="sec" style="color:var(--org)">Upkeep due (${due.length})</h2>${due.map(({h,r})=>{const late=remDays(r)<0;
+    return `<div class="card" style="padding:12px 14px;${late?'border-color:var(--red)':''}"><div class="row"><h3 style="margin:0;font-size:16px">${esc(r.label)}</h3><span class="badge ${late?'b-urgent':'b-soon'}">${esc(remWhen(r).toUpperCase())}</span></div>
+     <p class="note" style="margin:4px 0 10px">${esc(h.client)} · ${esc(shortAddr(h))} · ${esc(REM_WHO[r.who]||REM_WHO.us)} · ${everyLabel(r.every).toLowerCase()}${r.req?' · <b style="color:var(--green)">Client asked you to schedule it</b>':''}</p>
+     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-sm btn-dark" data-act="remdone" data-v="${h.id}|${r.id}">Mark done</button><button class="btn btn-sm btn-out" data-act="remsnooze" data-v="${h.id}|${r.id}">Remind me in 2 weeks</button></div></div>`;}).join('')}`;
+}
+function reminderEditor(h){
+  const R=h.reminders||[], ev=[1,2,3,4,6,12,24];
+  return `<h2 class="sec">Upkeep reminders (a few times a year)</h2><div class="card"><p class="note" style="margin:0 0 4px">Recurring jobs like a furnace tune-up or an ice maker filter. When one comes due (30 days ahead) it shows on your Visits screen and in the client's portal.</p>
+  ${SY&&SY.upErr?`<p class="note" style="margin:6px 0;color:var(--red)">Reminders aren't reaching the client portal yet. Run the "upkeep reminders" setup step in Supabase, then sync.</p>`:''}
+  ${R.map((r,ix)=>`<div style="border-top:1px solid var(--line);padding:10px 0;margin-top:8px">
+   <div class="edit-row"><input type="text" aria-label="Reminder name" data-rem="${ix}" data-rk="label" value="${esc(r.label)}" placeholder="e.g., Furnace tune-up"><button class="icon-btn" data-act="delrem" data-v="${ix}" aria-label="Remove reminder">✕</button></div>
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+    <div><label class="f" for="re-${ix}">How often</label><select id="re-${ix}" data-rem="${ix}" data-rk="every">${ev.map(m=>`<option value="${m}" ${+r.every===m?'selected':''}>${everyLabel(m)}</option>`).join('')}</select></div>
+    <div><label class="f" for="rn-${ix}">Next due</label><input id="rn-${ix}" type="date" data-rem="${ix}" data-rk="next" value="${esc(r.next||'')}"></div></div>
+   <label class="f" for="rw-${ix}">Who does it</label><select id="rw-${ix}" data-rem="${ix}" data-rk="who">${Object.entries(REM_WHO).map(([k,l])=>`<option value="${k}" ${(r.who||'us')===k?'selected':''}>${l}</option>`).join('')}</select>
+   ${r.last?`<p class="note" style="margin:6px 0 0">Last done ${parseYmd(r.last).toLocaleDateString([], {month:'short',day:'numeric',year:'numeric'})}</p>`:''}
+  </div>`).join('')}
+  <label class="f" for="rem-preset">Add a reminder</label><div class="edit-row"><select id="rem-preset"><option value="">Choose a common task…</option>${REM_PRESETS.map(([l,m],i)=>`<option value="${i}">${esc(l)} (${everyLabel(m).toLowerCase()})</option>`).join('')}<option value="custom">Something else…</option></select><button class="icon-btn" data-act="addrem" aria-label="Add reminder">+</button></div>
+  </div>`;
+}
 function dayLabel(ds){const t=todayYmd();if(ds===t)return 'Today';if(ds===addYmd(t,1))return 'Tomorrow';return parseYmd(ds).toLocaleDateString([], {weekday:'long',month:'short',day:'numeric'});}
 function apptCard(a){const h=home(a.homeId);if(!h)return '';const v=a.visitId&&D.visits.find(x=>x.id===a.visitId);
   const badge=a.status==='done'?'<span class="badge b-done">DONE</span>':a.status==='skipped'?'<span class="badge b-todo">SKIPPED</span>':v?'<span class="badge b-prog">IN PROGRESS</span>':a.date<todayYmd()?'<span class="badge b-urgent">OVERDUE</span>':'';
@@ -1042,6 +1074,7 @@ function vVisits(){
   return topbar('Visits',new Date().toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'}))+`<main>
   ${me?`<div class="toggle" role="group" aria-label="Whose visits" style="display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:12px">${[['mine','My visits'],['all','Everyone']].map(([k,l])=>`<button data-act="scope" data-v="${k}" style="flex:1;border:none;border-radius:999px;padding:9px;font-weight:600;cursor:pointer;min-height:40px;${(S.scope||'mine')===k?'background:var(--dark);color:#fff':'background:none;color:var(--mut)'}">${l}</button>`).join('')}</div>`:''}
   ${repliesSection()}
+  ${remindersSection()}
   ${overdue.length?`<h2 class="sec" style="color:var(--red)">Overdue (${overdue.length})</h2>${overdue.map(apptCard).join('')}`:''}
   <h2 class="sec">Today</h2>${today.length?today.map(apptCard).join(''):'<p class="note" style="margin:0 2px 8px">No visits scheduled today.</p>'}
   ${open.length?`<h2 class="sec">Other visits in progress</h2>${open.map(vcard).join('')}`:''}
@@ -1116,6 +1149,14 @@ async function publishPending(){
     const {error}=await sb.from('client_docs').upsert([{id:d.id,home_id:d.home_id,kind:d.kind,data:d.data}]); if(error) throw error;
     SY.pub[d.id]=h; await saveSY();
   }
+  // upkeep reminders (kind 'upkeep'); needs the upkeep SQL step, so a failure here never stops the rest of sync
+  for(const h of D.homes){
+    const data={reminders:(h.reminders||[]).filter(r=>r.label&&r.next).map(r=>({id:r.id,label:r.label,every:+r.every||12,next:r.next,last:r.last||'',who:r.who||'us'})),biz:bizInfo()};
+    const id='up-'+h.id, hv=hsh(JSON.stringify(data)); if(SY.pub[id]===hv||(!data.reminders.length&&!SY.pub[id])) continue;
+    const {error}=await sb.from('client_docs').upsert([{id,home_id:h.id,kind:'upkeep',data}]);
+    if(error){SY.upErr=error.message||'error';console.warn('upkeep publish',error);await saveSY();break;}
+    SY.upErr=''; SY.pub[id]=hv; await saveSY();
+  }
 }
 async function pullResponses(){
   let q=sb.from('client_responses').select('*'); if(SY.respPull) q=q.gte('created_at',SY.respPull);
@@ -1123,6 +1164,9 @@ async function pullResponses(){
   SY.respSeen=SY.respSeen||{}; let changed=false;
   for(const r of data||[]){
     if(SY.respSeen[r.id]) continue; SY.respSeen[r.id]=1;
+    if(r.visit_id==='upkeep'){const h=home(r.home_id),rid=String(r.item_id).split('@')[0],rm=h&&(h.reminders||[]).find(x=>x.id===rid);
+      if(rm){if(r.answer==='done'){rm.last=String(r.created_at).slice(0,10);rm.next=addMonthsYmd(rm.last,+rm.every||12);delete rm.req;}else if(r.answer==='schedule'){rm.req=true;}
+        rm.reply={answer:r.answer,at:r.created_at,seen:false};changed=true;}}
     const v=D.visits.find(x=>x.id===r.visit_id); if(v){v.responses=v.responses||{};v.responses[r.item_id]=r.answer;v.clientReplies=v.clientReplies||{};v.clientReplies[r.item_id]={answer:r.answer,at:r.created_at,seen:false};changed=true;}
     if(!SY.respPull||r.created_at>SY.respPull) SY.respPull=r.created_at;
   }
@@ -1131,8 +1175,9 @@ async function pullResponses(){
 }
 function newReplies(){const out=[];D.visits.forEach(v=>Object.entries(v.clientReplies||{}).forEach(([iid,r])=>{if(!r.seen){const it=v.items.find(i=>i.id===iid);if(it)out.push({v,it,r});}}));return out;}
 function repliesSection(){
-  const n=newReplies(); if(!n.length) return '';
-  return `<h2 class="sec" style="color:var(--green)">Client replies (${n.length})</h2>${n.map(({v,it,r})=>{const h=home(v.homeId)||{client:''};return `<button class="listbtn" data-act="openreply" data-v="${v.id}" style="border-color:${r.answer==='approved'?'var(--green)':'var(--line)'}"><div class="row"><h3>${esc(h.client)}</h3><span class="badge ${r.answer==='approved'?'b-done':'b-todo'}">${r.answer==='approved'?'APPROVED':'NOT NOW'}</span></div><p>${esc(it.label)}</p><p>${r.answer==='approved'?'Tap to add the price to their next statement.':'Tap to view.'}</p></button>`}).join('')}`;
+  const n=newReplies(), u=[]; D.homes.forEach(h=>(h.reminders||[]).forEach(r=>{if(r.reply&&!r.reply.seen)u.push({h,r});}));
+  if(!n.length&&!u.length) return '';
+  return `<h2 class="sec" style="color:var(--green)">Client replies (${n.length+u.length})</h2>${u.map(({h,r})=>`<button class="listbtn" data-act="remseen" data-v="${h.id}|${r.id}" style="border-color:var(--green)"><div class="row"><h3>${esc(h.client)}</h3><span class="badge b-done">${r.reply.answer==='done'?'DONE BY CLIENT':'PLEASE SCHEDULE'}</span></div><p>${esc(r.label)}</p><p>${r.reply.answer==='done'?`They had it done. Next due ${parseYmd(r.next).toLocaleDateString([], {month:'short',day:'numeric',year:'numeric'})}. Tap to dismiss.`:'They asked you to take care of it. Tap to dismiss.'}</p></button>`).join('')}${n.map(({v,it,r})=>{const h=home(v.homeId)||{client:''};return `<button class="listbtn" data-act="openreply" data-v="${v.id}" style="border-color:${r.answer==='approved'?'var(--green)':'var(--line)'}"><div class="row"><h3>${esc(h.client)}</h3><span class="badge ${r.answer==='approved'?'b-done':'b-todo'}">${r.answer==='approved'?'APPROVED':'NOT NOW'}</span></div><p>${esc(it.label)}</p><p>${r.answer==='approved'?'Tap to add the price to their next statement.':'Tap to view.'}</p></button>`}).join('')}`;
 }
 function portalEditor(h){
   return `<h2 class="sec">Client portal</h2><div class="card">
@@ -1170,6 +1215,7 @@ function vHome(){
   ${scheduleEditor(h)}
   ${portalEditor(h)}
   ${profileEditor(h)}
+  ${reminderEditor(h)}
   <h2 class="sec">Checklist for this home</h2>
   <div class="card"><p class="note" style="margin:0 0 8px">Start from a template, then rename, remove or add items to fit this house.</p>
    <div style="display:flex;gap:8px;flex-wrap:wrap">${Object.entries(TEMPLATES).map(([k,t])=>`<button class="btn btn-sm ${h.tpl===k?'btn-dark':'btn-out'}" data-act="tpl" data-v="${k}">${t.name}</button>`).join('')}</div></div>
@@ -1255,8 +1301,15 @@ document.addEventListener('click',async e=>{
     case 'addarea':{const n=$('#newarea').value.trim();if(!n)return;DRAFT.checklist.push({area:n,label:''});break;}
     case 'delup': DRAFT.upkeep.splice(+v,1);break;
     case 'addup': DRAFT.upkeep.push('');break;
+    case 'addrem':{const sel=$('#rem-preset').value;if(!sel){toast('Choose a task from the list first');return;}
+      const [l,m]=sel==='custom'?['',6]:REM_PRESETS[+sel];DRAFT.reminders=DRAFT.reminders||[];
+      DRAFT.reminders.push({id:uid(),label:l,every:m,next:addYmd(todayYmd(),30),last:'',who:'us'});toast('Added. Set the real next due date.');break;}
+    case 'delrem': DRAFT.reminders.splice(+v,1);break;
+    case 'remdone':{const {h,r}=findRem(v);if(!r)return;r.last=todayYmd();r.next=addMonthsYmd(r.last,+r.every||12);delete r.req;await save();toast(`Done. Next due ${parseYmd(r.next).toLocaleDateString([], {month:'short',day:'numeric',year:'numeric'})}`);break;}
+    case 'remsnooze':{const {r}=findRem(v);if(!r)return;r.next=addYmd(todayYmd(),14);await save();toast('We\'ll remind you in 2 weeks');break;}
+    case 'remseen':{const {r}=findRem(v);if(r&&r.reply){r.reply.seen=true;await save();}break;}
     case 'savehome':{const h=DRAFT;if(!h.client.trim()||!h.address.trim()){toast('Add a client name and address');return;}
-      h.checklist=h.checklist.filter(c=>c.label.trim());delete h.isNew;const ix=D.homes.findIndex(x=>x.id===h.id);if(ix>=0)D.homes[ix]=h;else D.homes.push(h);genAppts();await save();toast('Home saved');S.view='list';S.tab='homes';break;}
+      h.checklist=h.checklist.filter(c=>c.label.trim());h.reminders=(h.reminders||[]).filter(r=>r.label.trim()).map(r=>({...r,label:r.label.trim(),every:+r.every||12,next:r.next||todayYmd()}));delete h.isNew;const ix=D.homes.findIndex(x=>x.id===h.id);if(ix>=0)D.homes[ix]=h;else D.homes.push(h);genAppts();await save();toast('Home saved');S.view='list';S.tab='homes';break;}
     case 'delhome': if(confirmDel('Delete this home? Past visit reports are kept.')){D.homes=D.homes.filter(x=>x.id!==DRAFT.id);await save();S.view='list';S.tab='homes';}break;
     case 'addcharge':{ensureBilling();const d=$('#cd-'+v).value.trim(),amt=parseFloat($('#ca-'+v).value);if(!d||!(amt>0)){toast('Add a description and amount');return;}
       D.charges.push({id:uid(),homeId:v,date:new Date().toISOString(),desc:d,amount:amt,status:'unbilled'});await save();toast('Charge added');break;}
@@ -1302,11 +1355,13 @@ document.addEventListener('input',async e=>{
   else if(t.dataset.invcap!==undefined&&DRAFT){DRAFT.inventory[+t.dataset.invcap].caption=t.value;}
   else if(t.dataset.ci!==undefined&&DRAFT){DRAFT.checklist[+t.dataset.ci].label=t.value;}
   else if(t.dataset.ui!==undefined&&DRAFT){DRAFT.upkeep[+t.dataset.ui]=t.value;}
+  else if(t.dataset.rem!==undefined&&DRAFT){const r=DRAFT.reminders[+t.dataset.rem];r[t.dataset.rk]=t.dataset.rk==='every'?+t.value:t.value;}
   else if(t.dataset.s){D.settings[t.dataset.s]=t.value;clearTimeout(window._sv);window._sv=setTimeout(save,400);}
 });
 document.addEventListener('change',async e=>{
   const t=e.target;
   if(t.dataset.import&&t.files[0]){try{await importAll(t.files[0]);toast('Backup restored');render();}catch(_){toast('That file is not a valid backup');}return;}
+  if(t.dataset.rem!==undefined&&DRAFT){const r=DRAFT.reminders[+t.dataset.rem];r[t.dataset.rk]=t.dataset.rk==='every'?+t.value:t.value;return;}
   if(t.dataset.f&&DRAFT&&t.tagName==='SELECT'){DRAFT[t.dataset.f]=t.value;return;}
   if(t.dataset.f&&DRAFT&&t.type==='date'){DRAFT[t.dataset.f]=t.value;return;}
   if(t.dataset.fc&&DRAFT){DRAFT[t.dataset.fc]=t.checked;return;}

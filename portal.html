@@ -60,6 +60,20 @@ const URLS={},LOADING={};
 async function loadPhoto(id){if(URLS[id]||LOADING[id])return;LOADING[id]=1;const {data,error}=await sb.storage.from('photos').download(id+'.jpg');if(!error&&data){URLS[id]=URL.createObjectURL(data);document.querySelectorAll(`img[data-pid="${id}"]`).forEach(i=>i.src=URLS[id]);}}
 const img=(p,cap)=>`<figure><img class="ph" data-pid="${p.id}" ${URLS[p.id]?`src="${URLS[p.id]}"`:''} alt="${esc(cap||'Photo')}" data-act="lb" role="button" tabindex="0"><figcaption>${esc(cap||'')}${p.time?' · '+esc(p.time):''}</figcaption></figure>`;
 const reports=hid=>P.docs.filter(d=>d.kind==='report'&&d.home_id===hid).sort((a,b)=>b.data.date.localeCompare(a.data.date));
+const upkeepOf=hid=>{const d=P.docs.find(x=>x.kind==='upkeep'&&x.home_id===hid);return d?(d.data.reminders||[]).slice().sort((a,b)=>a.next.localeCompare(b.next)):[];};
+const pYmd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d);};
+const daysTo=s=>{const t=new Date();t.setHours(0,0,0,0);return Math.round((pYmd(s)-t)/864e5);};
+const everyTxt=m=>(m=+m)===1?'every month':m===12?'once a year':m===24?'every 2 years':`every ${m} months`;
+const upDue=hid=>upkeepOf(hid).filter(r=>daysTo(r.next)<=30&&!P.answers['upkeep|'+r.id+'@'+r.next]);
+function upCard(hid,r){
+  const n=daysTo(r.next), key=r.id+'@'+r.next, a=P.answers['upkeep|'+key];
+  const when=n<0?'OVERDUE':n===0?'DUE TODAY':n<=30?`DUE IN ${n} DAY${n===1?'':'S'}`:'DUE '+pYmd(r.next).toLocaleDateString([], {month:'short',day:'numeric',year:'numeric'}).toUpperCase();
+  const who=r.who==='us'?'We take care of this for you.':r.who==='vendor'?'Your service company takes care of this.':'This one is yours to do.';
+  return `<div class="card" style="${n<=30&&!a?(n<0?'border-color:var(--red)':'border-color:var(--org)'):''}"><div class="row"><h3 style="margin:0;font-size:17px">${esc(r.label)}</h3><span class="badge ${n<0?'b-urg':n<=30?'b-soon':'b-gray'}">${when}</span></div>
+   <p class="note" style="margin:6px 0 ${n<=30?'12px':'0'}">${who} Recommended ${everyTxt(r.every)}.${r.last?' Last done '+pYmd(r.last).toLocaleDateString([], {month:'long',day:'numeric',year:'numeric'})+'.':''}</p>
+   ${n<=30?(a?`<b>${a==='done'?'✓ Thanks! We\'ve noted that it\'s done.':'✓ Got it. We\'ll schedule this and confirm with you.'}</b>`:
+     `<div class="acts">${r.who==='us'?`<button class="btn dark" data-act="upk" data-h="${hid}" data-i="${key}" data-v="schedule">Please schedule it</button><button class="btn out" data-act="upk" data-h="${hid}" data-i="${key}" data-v="done">Already done</button>`:`<button class="btn dark" data-act="upk" data-h="${hid}" data-i="${key}" data-v="done">It's been done</button><button class="btn out" data-act="upk" data-h="${hid}" data-i="${key}" data-v="schedule">Can you handle it?</button>`}</div>`):''}</div>`;
+}
 const statements=hid=>P.docs.filter(d=>d.kind==='statement'&&d.home_id===hid).sort((a,b)=>b.data.date.localeCompare(a.data.date));
 const answerFor=(r,iid)=>P.answers[r.data.visitId+'|'+iid]||(r.data.answers||{})[iid];
 const flaggedOf=r=>r.data.items.filter(i=>i.status==='soon'||i.status==='urgent');
@@ -96,7 +110,7 @@ function vLogin(){
 }
 function vHomeList(){
   return `<header><p class="k">HOME WATCH PORTAL</p><h1>Your homes</h1><p>${esc(P.user.email)}</p></header><main>
-  ${P.homeIds.map(hid=>{const r=reports(hid)[0];const pend=reports(hid).flatMap(x=>flaggedOf(x).filter(i=>!answerFor(x,i.id))).length;return `<button class="item" data-act="home" data-v="${hid}"><div class="row"><h3>${esc(addrOf(hid))}</h3>${pend?`<span class="badge b-soon">${pend} TO REVIEW</span>`:''}</div><p>${r?'Last visit '+dfmt(r.data.date):'No reports yet'}</p></button>`;}).join('')}
+  ${P.homeIds.map(hid=>{const r=reports(hid)[0];const pend=reports(hid).flatMap(x=>flaggedOf(x).filter(i=>!answerFor(x,i.id))).length+upDue(hid).length;return `<button class="item" data-act="home" data-v="${hid}"><div class="row"><h3>${esc(addrOf(hid))}</h3>${pend?`<span class="badge b-soon">${pend} TO REVIEW</span>`:''}</div><p>${r?'Last visit '+dfmt(r.data.date):'No reports yet'}</p></button>`;}).join('')}
   <button class="btn out block" data-act="signout" style="margin-top:20px">Sign out</button></main>`;
 }
 function vHome(){
@@ -107,8 +121,10 @@ function vHome(){
   return `<header>${P.homeIds.length>1?'<button class="back" data-act="homes">‹ All homes</button>':''}<p class="k">${esc((b.biz||'').toUpperCase())}</p><h1>${esc(addrOf(hid))}</h1><p>${last?'Last checked '+dfmt(last.data.date)+(last.data.by?' by '+esc(last.data.by):''):'Your first report will appear here after our next visit.'}</p></header><main>
   ${last?`<div class="card" style="background:${flaggedOf(last).some(i=>i.status==='urgent')?'var(--redbg)':flaggedOf(last).length?'var(--orgbg)':'var(--greenbg)'};border:none"><b style="font-size:18px">${flaggedOf(last).some(i=>i.status==='urgent')?'Action needed':'Your home is secure'}</b><p style="margin:6px 0 0;line-height:1.5">${flaggedOf(last).length?`At our last visit we noted ${flaggedOf(last).length} item${flaggedOf(last).length>1?'s':''} needing attention.`:'Everything checked out at our last visit.'}</p><button class="btn dark" style="margin-top:12px" data-act="report" data-v="${last.id}">View latest report</button></div>`:''}
   ${pending.length?`<h2>Needs your OK (${pending.length})</h2>${pending.map(({r,i})=>recCard(r,i)).join('')}`:''}
+  ${upDue(hid).length?`<h2>Upkeep coming due (${upDue(hid).length})</h2>${upDue(hid).map(r=>upCard(hid,r)).join('')}`:''}
   ${due.length?`<h2>Amount due</h2>${due.map(s=>`<button class="item" data-act="stmt" data-v="${s.id}" style="border-color:var(--org)"><div class="row"><h3>${esc(s.data.period)}</h3><b>${money(s.data.total)}</b></div><p>Statement ${esc(s.data.num)} · tap to view and pay</p></button>`).join('')}`:''}
   <h2>Visit reports</h2>${rs.length?rs.map(r=>{const f=flaggedOf(r).length;return `<button class="item" data-act="report" data-v="${r.id}"><div class="row"><h3>${dfmt(r.data.date)}</h3><span class="badge ${f?'b-soon':'b-ok'}">${f?f+' NOTED':'ALL GOOD'}</span></div><p>${esc(r.data.started)}–${esc(r.data.finished||'')}${r.data.by?' · '+esc(r.data.by):''}</p></button>`}).join(''):'<p class="note" style="margin:0 4px">No reports yet.</p>'}
+  ${upkeepOf(hid).filter(r=>!upDue(hid).includes(r)).length?`<h2>Upkeep schedule</h2>${upkeepOf(hid).filter(r=>!upDue(hid).some(x=>x.id===r.id)).map(r=>upCard(hid,r)).join('')}`:''}
   ${ss.length?`<h2>Statements</h2>${ss.map(s=>`<button class="item" data-act="stmt" data-v="${s.id}"><div class="row"><h3>${esc(s.data.period)}</h3><span class="badge ${s.data.status==='paid'||!s.data.total?'b-ok':'b-soon'}">${s.data.status==='paid'||!s.data.total?'PAID':'DUE '+money(s.data.total)}</span></div><p>Statement ${esc(s.data.num)}</p></button>`).join('')}`:''}
   <p class="note" style="margin:24px 4px 0">Questions? ${[b.phone,b.email].filter(Boolean).map(esc).join(' · ')||'Contact your home watch team.'}</p>
   ${P.homeIds.length===1?'<button class="btn out block" data-act="signout" style="margin-top:20px">Sign out</button>':''}</main>${lb()}`;
@@ -188,6 +204,9 @@ document.addEventListener('click',async e=>{
   else if(a==='pdf'){const r=P.docs.find(d=>d.id===v);if(!r||(PDFS[v]&&PDFS[v].busy))return;PDFS[v]={busy:true};render();
     try{const blob=await makePDF(r);PDFS[v]={url:URL.createObjectURL(blob),name:pdfName(r.data)};}
     catch(err){delete PDFS[v];toast(err&&err.message==='load'?'Could not load the PDF tool. Check your internet connection and try again.':'Sorry, we couldn\'t create the PDF. Please try again.');}}
+  else if(a==='upk'){const {error}=await sb.from('client_responses').insert({home_id:b.dataset.h,visit_id:'upkeep',item_id:b.dataset.i,answer:v});
+    if(error){toast('Sorry, that didn\'t go through. Please try again or call us.');return;}
+    P.answers['upkeep|'+b.dataset.i]=v;toast(v==='done'?'Thanks! We\'ve noted it.':'Got it. We\'ll schedule it and confirm with you.');}
   else if(a==='lb'){P.lb=b.dataset.pid;}
   else if(a==='lbclose'){P.lb=null;}
   else if(a==='answer'){const r=P.docs.find(d=>d.id===b.dataset.r);const {error}=await sb.from('client_responses').insert({home_id:r.home_id,visit_id:r.data.visitId,item_id:b.dataset.i,answer:v});
