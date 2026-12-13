@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TwoHome Services | Home watch for Florida and Indiana</title>
+<meta name="description" content="Family-run home watch for people who split the year between Florida and Indiana. Photo reports after every visit, upkeep reminders and a client portal.">
+<link rel="icon" type="image/png" href="../icons/favicon-64.png">
+<meta name="claude:search" content="A one-page website for a family-run home watch business serving homes in Florida and Indiana. It explains how the service works, what each visit includes, the photo reports and client portal, monthly plans and pricing, and how to get started. Deep teal and peach design with an illustrated hero of two homes, one in the snow and one under palm trees.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F6F2EA,#0B252C);--card:light-dark(#FFFFFF,#123640);--ink:light-dark(#0E2F38,#EEF3F2);--mut:light-dark(#4C5F64,#B5CACC);--deep:#0E2F38;--deep2:#17414C;--peach:#F0A374;--teal:light-dark(#1D6B76,#7CC2C9);--line:light-dark(#DCD6CB,#24505B)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.08;margin:0}
+h2{font-size:clamp(30px,4.2vw,46px);max-width:20ch}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(44px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mut);max-width:62ch;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid transparent}
+.btn.pri{background:var(--peach);color:#0E2F38}.btn.ghost{border-color:currentColor}
+a:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(--peach);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:9;background:#0E2F38;color:#F6F2EA;padding:12px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+nav .logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;text-decoration:none;margin-right:auto}
+nav .links{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
+nav .links a{text-decoration:none;opacity:.85;padding:10px 0}
+nav .links a:hover{opacity:1}
+@media(max-width:720px){nav .links{display:none}}
+</style>
+<nav><div class="wrap">
+ <a class="logo" href="#top" aria-label="TwoHome Services, home"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#17414C"/><path d="M28 24 38 15 48 24V40H28Z" fill="#3E8A93"/><path d="M11 34 23 23 35 34V50H11Z" fill="#F0A374"/><rect x="20" y="40" width="6" height="10" fill="#0E2F38"/><rect x="10" y="50" width="42" height="3" fill="#F0A374"/></svg>TwoHome Services</a>
+ <div class="links"><a href="#how">How it works</a><a href="#reports">Reports</a><a href="#plans">Plans</a><a href="#about">About us</a><a href="#faq">FAQ</a></div>
+ <a class="btn pri" href="#contact" style="min-height:42px;padding:0 18px">Get started</a>
+</div></nav>
+
+<style>
+.hero{background:#0E2F38;color:#F6F2EA;padding-top:clamp(36px,5vw,72px);padding-bottom:0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(38px,5.4vw,60px);max-width:14ch}
+.hero .lead{color:#C9DCDB;font-size:clamp(17px,1.6vw,20px)}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero .facts{display:flex;gap:28px;flex-wrap:wrap;margin:34px 0 clamp(36px,5vw,64px);color:#C9DCDB;font-size:15px}
+.hero .facts b{display:block;color:#F6F2EA;font-family:'Space Grotesk',sans-serif;font-size:24px}
+.hero svg.scene{width:100%;height:auto;display:block;align-self:end}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .facts{margin-bottom:20px}}
+</style>
+<header class="band hero" id="top"><div class="wrap">
+ <div>
+  <h1>One trusted team for both of your homes</h1>
+  <p class="lead">Family-run home watch for people who split the year between Florida and Indiana. While you’re away, we check the house you’re not in, send a photo report after every visit, and handle the small upkeep before it becomes a big repair.</p>
+  <div class="ctas"><a class="btn pri" href="#contact">Book a free walk-through</a><a class="btn ghost" href="#plans">See plans</a></div>
+  <div class="facts"><span><b>Both states</b>Southwest Florida and the Indianapolis area</span><span><b>Every visit</b>Time-stamped photo report</span><span><b>From $119</b>per month</span></div>
+ </div>
+ <svg class="scene" viewBox="0 0 640 470" role="img" aria-label="Illustration of two homes: a snowy Indiana house on the left and a Florida house with palm trees on the right, joined by a dotted flight path, with a phone showing a report between them">
+  <defs>
+   <linearGradient id="skyL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F4C58"/><stop offset="1" stop-color="#3A6B76"/></linearGradient>
+   <linearGradient id="skyR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3B58A"/><stop offset="1" stop-color="#F7D9B9"/></linearGradient>
+   <clipPath id="cl"><rect x="0" y="40" width="320" height="430" rx="0"/></clipPath><clipPath id="cr"><rect x="320" y="40" width="320" height="430"/></clipPath>
+  </defs>
+  <g clip-path="url(#cl)">
+   <rect x="0" y="40" width="320" height="430" fill="url(#skyL)"/>
+   <g fill="#F6F2EA" opacity=".85"><circle cx="40" cy="90" r="3"/><circle cx="110" cy="70" r="2.5"/><circle cx="200" cy="110" r="3"/><circle cx="260" cy="80" r="2"/><circle cx="70" cy="160" r="2.5"/><circle cx="280" cy="170" r="3"/><circle cx="150" cy="140" r="2"/></g>
+   <path d="M0 300 Q80 270 170 292 T320 286 V470 H0Z" fill="#5E8A93"/>
+   <path d="M30 175 70 120 110 175Z M8 230 70 140 132 230Z" fill="#244F58"/><path d="M60 230h20v30H60z" fill="#3B2F2A"/>
+   <path d="M70 120 84 139H56Z M70 140 92 172H48Z" fill="#F6F2EA" opacity=".9"/>
+   <rect x="128" y="236" width="156" height="104" fill="#D8C7B0"/><rect x="128" y="236" width="156" height="10" fill="#C3B096"/>
+   <path d="M116 240 206 168 296 240Z" fill="#7C3B2C"/><path d="M116 240 206 168 296 240 284 240 206 180 128 240Z" fill="#F6F2EA"/>
+   <rect x="232" y="186" width="18" height="34" fill="#7C3B2C"/><rect x="229" y="181" width="24" height="9" fill="#F6F2EA"/>
+   <rect x="148" y="262" width="36" height="32" fill="#F7D58A"/><rect x="228" y="262" width="36" height="32" fill="#F7D58A"/><path d="M166 262v32M148 278h36M246 262v32M228 278h36" stroke="#C3B096" stroke-width="3"/>
+   <rect x="192" y="286" width="28" height="54" fill="#0E2F38"/>
+   <path d="M0 340 Q100 325 200 340 T320 336 V470 H0Z" fill="#EEF3F2"/><path d="M0 380 Q140 362 320 378 V470 H0Z" fill="#DCE7E8"/>
+   <text x="20" y="440" font-family="Inter,sans-serif" font-size="15" font-weight="600" fill="#0E2F38">Indianapolis area</text>
+  </g>
+  <g clip-path="url(#cr)">
+   <rect x="320" y="40" width="320" height="430" fill="url(#skyR)"/>
+   <circle cx="560" cy="112" r="34" fill="#FBE7C8"/>
+   <path d="M320 330 Q420 316 520 328 T640 324 V470 H320Z" fill="#7FB7A0"/>
+   <path d="M320 392 Q470 372 640 388 V470 H320Z" fill="#E8D6B4"/>
+   <rect x="400" y="250" width="176" height="92" fill="#F6F2EA"/><path d="M388 254 488 196 588 254Z" fill="#C86B4A"/><path d="M388 254 488 196 588 254 576 254 488 206 400 254Z" fill="#A9553A"/>
+   <rect x="420" y="274" width="38" height="30" fill="#7CC2C9"/><rect x="520" y="274" width="38" height="30" fill="#7CC2C9"/><rect x="474" y="290" width="28" height="52" fill="#0E2F38"/>
+   <path d="M352 390 C356 330 360 280 372 232" stroke="#6B4E3A" stroke-width="9" fill="none" stroke-linecap="round"/>
+   <g fill="#2F7A5A"><path d="M372 232 C340 222 318 236 310 252 C334 236 352 236 372 232Z"/><path d="M372 232 C352 206 328 204 314 210 C340 214 356 222 372 232Z"/><path d="M372 232 C384 204 408 196 426 200 C402 208 388 218 372 232Z"/><path d="M372 232 C400 226 420 236 430 252 C408 240 390 236 372 232Z"/><path d="M372 232 C368 206 374 188 386 178 C380 198 378 214 372 232Z"/></g>
+   <path d="M616 394 C612 350 606 316 598 290" stroke="#6B4E3A" stroke-width="7" fill="none" stroke-linecap="round"/>
+   <g fill="#3B8A66"><path d="M598 290 C574 282 558 292 552 304 C570 292 584 292 598 290Z"/><path d="M598 290 C612 270 632 266 646 272 C626 276 612 282 598 290Z"/><path d="M598 290 C620 288 636 298 642 312 C624 300 610 296 598 290Z"/></g>
+   <text x="620" y="440" text-anchor="end" font-family="Inter,sans-serif" font-size="15" font-weight="600" fill="#0E2F38">Southwest Florida</text>
+  </g>
+  <path d="M206 150 C260 20 420 20 488 170" stroke="#F0A374" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round" fill="none"/>
+  <g transform="translate(470 152) rotate(28)"><path d="M0 0 18 -5 22 0 18 5Z" fill="#F0A374"/></g>
+  <g transform="translate(262 120)">
+   <rect x="6" y="10" width="112" height="214" rx="18" fill="#000" opacity=".22"/>
+   <rect width="116" height="220" rx="18" fill="#06181D"/><rect x="7" y="8" width="102" height="204" rx="12" fill="#F6F2EA"/>
+   <rect x="7" y="8" width="102" height="46" rx="12" fill="#0E2F38"/><rect x="7" y="40" width="102" height="14" fill="#0E2F38"/>
+   <text x="16" y="27" font-family="Inter,sans-serif" font-size="8" font-weight="600" fill="#F0A374">VISIT REPORT</text><text x="16" y="42" font-family="Inter,sans-serif" font-size="9" font-weight="600" fill="#F6F2EA">Your home is secure</text>
+   <rect x="16" y="64" width="40" height="30" rx="4" fill="#C9D8D5"/><rect x="60" y="64" width="40" height="30" rx="4" fill="#E9C4AE"/>
+   <g font-family="Inter,sans-serif" font-size="7.5" fill="#0E2F38"><text x="16" y="112">Doors and locks</text><text x="16" y="130">AC and humidity</text><text x="16" y="148">Under sinks</text><text x="16" y="166">Gutters</text></g>
+   <g font-family="Inter,sans-serif" font-size="6.5" font-weight="700"><rect x="78" y="105" width="22" height="10" rx="5" fill="#DCEFE6"/><text x="83" y="112.5" fill="#1D6247">OK</text><rect x="72" y="123" width="28" height="10" rx="5" fill="#DDEBF2"/><text x="75" y="130.5" fill="#1F566E">DONE</text><rect x="78" y="141" width="22" height="10" rx="5" fill="#DCEFE6"/><text x="83" y="148.5" fill="#1D6247">OK</text><rect x="72" y="159" width="28" height="10" rx="5" fill="#FBE3D3"/><text x="74" y="166.5" fill="#9A4512">SOON</text></g>
+   <rect x="16" y="182" width="84" height="20" rx="10" fill="#0E2F38"/><text x="58" y="195" text-anchor="middle" font-family="Inter,sans-serif" font-size="7.5" font-weight="600" fill="#F6F2EA">Approve repair</text>
+  </g>
+ </svg>
+</div></header>
+
+<style>
+#how .seasons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:34px}
+.season{border-radius:22px;padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:10px}
+.season h3{font-size:clamp(22px,2.4vw,28px)}
+.season.n{background:#0E2F38;color:#F6F2EA}.season.n p{color:#C9DCDB}
+.season.s{background:var(--peach);color:#0E2F38}
+.season ul{margin:6px 0 0;padding-left:20px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px}
+.step{border-top:3px solid var(--ink);padding-top:14px}
+.step b{font-family:'Space Grotesk',sans-serif;font-size:20px;display:block;margin-bottom:6px}
+.step p{color:var(--mut);font-size:16px}
+@media(max-width:860px){#how .seasons,.steps{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:861px) and (max-width:1100px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="how"><div class="wrap">
+ <h2>We watch the home you’re not in</h2>
+ <p class="lead">One company that knows both of your houses, holds both sets of keys, and switches its visits to match your travel dates. No juggling two caretakers a thousand miles apart.</p>
+ <div class="seasons">
+  <div class="season n"><h3>While you’re in Florida, we watch Indiana</h3><p>Freezes are the big risk in an empty northern house. We check that:</p><ul><li>Heat is on and pipes are safe</li><li>The sump pump is running</li><li>Snow and ice are handled, and packages brought in</li></ul></div>
+  <div class="season s"><h3>While you’re up north, we watch Florida</h3><p>Humidity, leaks and storms are what hurt a closed-up Florida home. We check:</p><ul><li>The AC, drain line and humidity</li><li>For leaks and pests</li><li>Hurricane prep and after-storm visits</li></ul></div>
+ </div>
+ <div class="steps">
+  <div class="step"><b>Free walk-through</b><p>We tour your home with you and take a photo inventory of how everything looks normally.</p></div>
+  <div class="step"><b>Your own checklist</b><p>We build a checklist around your house, from the pool to the sump pump. Change it any time.</p></div>
+  <div class="step"><b>One simple agreement</b><p>Pick a plan, set an emergency spending limit and hand us a key. Codes are never written on paper.</p></div>
+  <div class="step"><b>Visits and reports</b><p>We visit on schedule, handle the small upkeep, and send a report after every visit.</p></div>
+ </div>
+</div></section>
+
+<style>
+#reports{background:var(--card)}
+#reports .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+#reports img{width:100%;height:auto;border-radius:18px;box-shadow:0 24px 60px rgba(14,47,56,.22);display:block}
+.feat{display:grid;gap:20px;margin-top:28px}
+.feat b{font-family:'Space Grotesk',sans-serif;font-size:19px;display:block}
+.feat p{color:var(--mut);font-size:16px}
+.small{font-size:13px;color:var(--mut);margin-top:10px}
+@media(max-width:860px){#reports .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="reports"><div class="wrap">
+ <div>
+  <h2>Proof you can see, after every visit</h2>
+  <p class="lead">You’ll never wonder whether someone checked the house. Every visit ends with a report in your own client portal.</p>
+  <div class="feat">
+   <div><b>Time-stamped photos</b><p>Arrival and departure photos, plus anything we serviced or flagged, each stamped with the date, time and address.</p></div>
+   <div><b>Every item, clearly marked</b><p>OK, Serviced, Soon or Urgent, with a note on what we found and what we did.</p></div>
+   <div><b>Approve repairs with one tap</b><p>When something needs a professional, you see the photo and our note, then choose Yes or Not now.</p></div>
+   <div><b>Upkeep reminders and a full PDF</b><p>Furnace tune-ups, fridge filters and pest control are tracked for you, and each report downloads as a PDF for your records or your insurer.</p></div>
+  </div>
+ </div>
+ <figure style="margin:0"><img src="report.jpg" alt="Sample visit report showing the visit times, a summary of items OK, serviced and needing attention, time-stamped photos, exterior, interior and water checklists, and an Approve or Decline button for a recommended gutter repair" width="900" height="982"><figcaption class="small">Sample report for a demonstration home.</figcaption></figure>
+</div></section>
+
+<style>
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:34px;align-items:stretch}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:10px}
+.plan h3{font-size:20px}
+.plan .p{font-family:'Space Grotesk',sans-serif;font-size:46px;font-weight:700;line-height:1}
+.plan .p small{font-family:Inter,sans-serif;font-size:15px;font-weight:400;color:var(--mut)}
+.plan p{color:var(--mut);font-size:16px}
+.plan.top{background:#0E2F38;color:#F6F2EA;border-color:#0E2F38}.plan.top p,.plan.top .p small{color:#C9DCDB}.plan.top .p{color:var(--peach)}
+.tag{align-self:flex-start;background:var(--peach);color:#0E2F38;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600}
+.addons{margin-top:30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 28px}
+.addons div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:10px 0;font-size:16px}
+.addons b{white-space:nowrap}
+.offer{margin-top:34px;background:var(--peach);color:#0E2F38;border-radius:22px;padding:clamp(22px,3vw,34px);display:flex;gap:18px 40px;align-items:center;flex-wrap:wrap}
+.offer h3{font-size:clamp(24px,3vw,32px)}
+.offer p{max-width:60ch}
+@media(max-width:1000px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}.addons{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.plans,.addons{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="plans"><div class="wrap">
+ <h2>Simple monthly plans</h2>
+ <p class="lead">Small upkeep (bulbs, filters, detector batteries, softener salt) is included on every visit, with parts at cost.</p>
+ <div class="plans">
+  <div class="plan"><h3>Check-In</h3><div class="p">$119<small> /month</small></div><p>Two visits a month. For condos, newer homes and lower-risk stretches.</p></div>
+  <div class="plan"><h3>Weekly Watch</h3><div class="p">$179<small> /month</small></div><p>A visit every week. The right fit for most empty homes.</p></div>
+  <div class="plan"><h3>Concierge</h3><div class="p">$279<small> /month</small></div><p>Weekly visits, two hours of errands or vendor meetings, and opening and closing included.</p></div>
+  <div class="plan top"><span class="tag">Made for snowbirds</span><h3>Two-Home Plan</h3><div class="p">$189<small> /month</small></div><p>Weekly visits to whichever home is empty, all year, plus opening and closing both homes. 12-month agreement.</p></div>
+ </div>
+ <div class="addons">
+  <div><span>Open or close a home</span><b>$95</b></div>
+  <div><span>Extra storm or freeze check</span><b>$75</b></div>
+  <div><span>Meet a repair person or delivery</span><b>$45/hr</b></div>
+  <div><span>Small handyman tasks</span><b>$55/hr + parts</b></div>
+  <div><span>Groceries before you arrive</span><b>$45/hr + cost</b></div>
+  <div><span>Pet drop-in / overnight</span><b>$25 / $70</b></div>
+ </div>
+ <div class="offer"><h3>10% off for our first 10 families</h3><p>Founding clients get 10% off any plan for the first 12 months, a free walk-through and photo inventory of each home, and a direct line to an owner.</p><a class="btn" style="background:#0E2F38;color:#F6F2EA" href="#contact">Claim a founding spot</a></div>
+</div></section>
+
+<style>
+#about{background:#0E2F38;color:#F6F2EA}
+#about .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+#about .lead{color:#C9DCDB}
+.why{display:grid;gap:16px}
+.why div{background:#17414C;border-radius:18px;padding:20px 22px}
+.why b{font-family:'Space Grotesk',sans-serif;font-size:19px;display:block;margin-bottom:4px}
+.why p{color:#C9DCDB;font-size:16px}
+@media(max-width:860px){#about .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="about"><div class="wrap">
+ <div>
+  <h2>A family business, started for our own family</h2>
+  <p class="lead">We’re three brothers from the Indianapolis area. Our grandparents spend their winters in Florida, and we saw how much worry an empty house causes, and how hard it is to find one company you trust in both places. So we built one.</p>
+  <p class="lead">When you call, you reach an owner. The same small team knows both of your homes, and everything we do is in writing.</p>
+ </div>
+ <div class="why">
+  <div><b>Both homes, one team</b><p>One agreement, one set of people, one portal for both of your houses.</p></div>
+  <div><b>Everything in writing</b><p>A clear service agreement covering what each visit includes, how your keys and codes are protected, and a spending limit you set for emergencies.</p></div>
+  <div><b>Upkeep, not just a walk-through</b><p>We handle the small things on every visit so the house stays healthy. Licensed work goes to a vendor you approve.</p></div>
+ </div>
+</div></section>
+
+<style>
+#faq .list{margin-top:26px;max-width:860px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:18px 36px 18px 0;font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:500;position:relative;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';position:absolute;right:4px;top:14px;font-size:26px;color:var(--teal)}
+details[open] summary::after{content:'−'}
+details p{color:var(--mut);padding:0 0 18px;max-width:70ch}
+</style>
+<section class="band" id="faq"><div class="wrap">
+ <h2>Common questions</h2>
+ <div class="list" id="faqList"></div>
+</div></section>
+
+<style>
+#contact{background:var(--card)}
+#contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.cbox{background:#0E2F38;color:#F6F2EA;border-radius:22px;padding:clamp(22px,3vw,34px);display:grid;gap:16px}
+.cbox span{display:block;color:#C9DCDB;font-size:14px}
+.cbox b{font-family:'Space Grotesk',sans-serif;font-size:24px}
+.next{display:grid;gap:14px;margin-top:26px}
+.next div{display:flex;gap:14px;align-items:flex-start}
+.next i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--peach);color:#0E2F38;font-style:normal;font-weight:700;display:flex;align-items:center;justify-content:center}
+@media(max-width:860px){#contact .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="contact"><div class="wrap">
+ <div>
+  <h2>Book your free walk-through</h2>
+  <p class="lead">Tell us where your homes are and when you travel. We’ll set up a time to walk through the house with you, with no obligation.</p>
+  <div class="next">
+   <div><i>1</i><p>Call or text us, or send an email with your homes’ cities and travel dates.</p></div>
+   <div><i>2</i><p>We walk through your home with you and build your checklist.</p></div>
+   <div><i>3</i><p>You pick a plan, sign one agreement, and get your first report.</p></div>
+  </div>
+ </div>
+ <div class="cbox">
+  <div><span>Call or text</span><b><a href="tel:+15550100100" style="text-decoration:none">(555) 010-0100</a></b></div>
+  <div><span>Email</span><b><a href="mailto:hello@example.com" style="text-decoration:none">hello@example.com</a></b></div>
+  <div><span>Service areas</span><b style="font-size:19px">Southwest Florida · Indianapolis area</b></div>
+  <p style="font-size:13px;color:#C9DCDB">Sample contact details shown until the business phone and email are set up.</p>
+  <a class="btn pri" href="../portal.html">Client sign-in</a>
+ </div>
+</div></section>
+
+<style>
+footer{background:#0A242B;color:#B5CACC;font-size:14px}
+footer .wrap{display:flex;gap:12px 28px;flex-wrap:wrap;justify-content:space-between}
+</style>
+<footer class="band" style="padding-block:28px"><div class="wrap">
+ <span>© 2026 TwoHome Services LLC · Home watch for Florida and Indiana</span>
+ <span>Home watch visits are not home inspections.</span>
+</div></footer>
+
+<script>
+{
+const faq=[
+ ['What does a visit include?','We walk through the inside and outside of your home using the checklist we built with you: doors, windows and locks, signs of leaks, mold, pests or storm damage, the AC or furnace, the water heater, running water, the thermostat, and anything specific to your home. Small upkeep like bulbs, filters and detector batteries is included.'],
+ ['How will I know you were there?','Every visit has time-stamped arrival and departure photos and a report in your client portal, and each report can be downloaded as a PDF.'],
+ ['What happens if you find a problem?','If it’s urgent we call you right away. If we can’t reach you, we act within the emergency spending limit you set. For anything that needs a licensed professional, you approve a vendor first.'],
+ ['Do you do repairs?','We handle small upkeep. Plumbing, electrical, HVAC and roofing work goes to licensed vendors you approve. We can meet them at the house so you don’t have to be there.'],
+ ['How are my keys and codes protected?','Keys are tagged with a code, never your address. Alarm and lockbox codes are never written on paper.'],
+ ['Do I have to sign a long contract?','Monthly plans can be cancelled with notice. The Two-Home Plan is a 12-month agreement because it covers both homes all year.'],
+ ['How do I pay?','You get a monthly statement in your portal, and plans are paid automatically by card or bank transfer. We never store your card details.']
+];
+document.getElementById('faqList').innerHTML=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+}
+</script>
+</body>
+</html>
