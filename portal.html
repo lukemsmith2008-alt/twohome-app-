@@ -154,6 +154,7 @@ function vHome(){
   ${upkeepOf(hid).filter(r=>!upDue(hid).includes(r)).length?`<h2>Upkeep schedule</h2>${upkeepOf(hid).filter(r=>!upDue(hid).some(x=>x.id===r.id)).map(r=>upCard(hid,r)).join('')}`:''}
   ${ss.length?`<h2>Statements</h2>${ss.map(s=>`<button class="item" data-act="stmt" data-v="${s.id}"><div class="row"><h3>${esc(s.data.period)}</h3><span class="badge ${s.data.status==='paid'||!s.data.total?'b-ok':'b-soon'}">${s.data.status==='paid'||!s.data.total?'PAID':'DUE '+money(s.data.total)}</span></div><p>Statement ${esc(s.data.num)}</p></button>`).join('')}`:''}
   <p class="note" style="margin:24px 4px 0">Questions? ${[b.phone,b.email].filter(Boolean).map(esc).join(' · ')||'Contact your home watch team.'}</p>
+  <button class="btn block" data-act="welcome" style="background:none;color:var(--teal);margin-top:8px">How the portal works</button>
   ${P.homeIds.length===1?'<button class="btn out block" data-act="signout" style="margin-top:20px">Sign out</button>':''}</main>${lb()}`;
 }
 function recCard(r,i){
@@ -194,12 +195,33 @@ function vStmt(){
   </main>`;
 }
 const lb=()=>P.lb&&URLS[P.lb]?`<div class="lb" role="dialog" aria-label="Photo"><img src="${URLS[P.lb]}" alt="Photo"><button class="btn out" data-act="lbclose" style="background:#fff">Close</button></div>`:'';
+/* First sign-in welcome. Remembered per email on this device; reopen any time from "How the portal works". */
+const wKey=()=>'th-welcomed-'+(P.user&&P.user.email||'').toLowerCase();
+const welcomed=()=>{try{return localStorage.getItem(wKey())==='1';}catch(e){return true;}};
+const setWelcomed=()=>{try{localStorage.setItem(wKey(),'1');}catch(e){}};
+function vWelcome(){
+  const d=P.docs.find(x=>x.data&&x.data.biz)||{}, b=(d.data&&d.data.biz)||{}, biz=b.biz||'TwoHome Services';
+  const client=(P.docs.find(x=>x.data&&x.data.client)||{data:{}}).data.client;
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
+  const step=(n,t,s)=>`<div style="display:flex;gap:14px;align-items:flex-start;padding:14px 0;${n>1?'border-top:1px solid var(--line)':''}"><div style="flex:none;width:34px;height:34px;border-radius:50%;background:var(--peach);color:var(--dark);font-weight:700;display:flex;align-items:center;justify-content:center">${n}</div><div><b style="font-size:17px">${t}</b><p class="note" style="margin:4px 0 0;line-height:1.5">${s}</p></div></div>`;
+  return `<header><p class="k">${esc(biz.toUpperCase())}</p><h1>Welcome${client?', '+esc(client):''}</h1><p>This is your home’s page. Here’s what you’ll find in it.</p></header><main>
+  <div class="card" style="padding-top:6px">
+   ${step(1,'A report after every visit','When we leave your home, a report appears here with time-stamped photos and every item we checked.')}
+   ${step(2,'Approve work with one tap','If something needs a repair, you’ll see our note and photo under “Needs your OK.” Tap Yes or Not now.')}
+   ${step(3,'Upkeep reminders','Things like a furnace tune-up or fridge filter show up before they’re due. Ask us to handle it, or tell us it’s done.')}
+   ${step(4,'Statements','Your monthly statement and anything extra we did are listed with the amount and how to pay.')}
+  </div>
+  <div class="card"><b>Keep it handy</b><p class="note" style="margin:6px 0 0;line-height:1.5">${ios?'In Safari, tap the Share button, then “Add to Home Screen.”':'In your browser menu, choose “Add to Home screen” or “Install app.”'} The portal will open like an app.</p></div>
+  <div class="card"><b>We’re a call away</b><p class="note" style="margin:6px 0 0;line-height:1.5">${b.phone||b.email?`Questions any time: ${[b.phone,b.email].filter(Boolean).map(esc).join(' · ')}`:'Questions any time? Call or text your home watch team.'}</p></div>
+  <button class="btn pri block" data-act="welcomedone" style="margin-top:8px">Show me my home</button></main>`;
+}
 function render(){
   let h;
   if(!sb) h=`<main><div class="card">The portal can't load right now. Please check your internet connection and refresh.</div></main>`;
   else if(P.loading) h=`<main><p class="note">Loading…</p></main>`;
   else if(!P.user) h=vLogin();
   else if(!P.homeIds.length) h=`<header><p class="k">HOME WATCH PORTAL</p><h1>Almost there</h1><p>${esc(P.user.email)}</p></header><main><div class="card"><p style="margin:0;line-height:1.55">We couldn't find a home linked to this email yet. Please contact your home watch team and make sure they have this exact email address on file.</p>${P.err?`<p class="note" style="margin:10px 0 0">Technical detail for your team: ${esc(P.err)}</p>`:''}<button class="btn dark" style="margin-top:14px" data-act="reload">Check again</button></div><button class="btn out block" data-act="signout">Sign out</button></main>`;
+  else if(P.view==='welcome'||!welcomed()) h=vWelcome();
   else if(P.view==='report') h=vReport(); else if(P.view==='stmt') h=vStmt();
   else if(P.view==='home'&&P.homeId) h=vHome(); else h=vHomeList();
   $('#app').innerHTML=h;
@@ -235,6 +257,8 @@ document.addEventListener('click',async e=>{
   else if(a==='signout'){await sb.auth.signOut();P.user=null;P.docs=[];P.homeIds=[];P.view='home';P.homeId=null;}
   else if(a==='reload'){P.loading=true;render();await load();P.loading=false;}
   else if(a==='homes'){P.view='home';P.homeId=null;}
+  else if(a==='welcomedone'){setWelcomed();P.view='home';window.scrollTo(0,0);}
+  else if(a==='welcome'){P.view='welcome';window.scrollTo(0,0);}
   else if(a==='home'){P.view='home';P.homeId=v;}
   else if(a==='report'){P.view='report';P.docId=v;window.scrollTo(0,0);}
   else if(a==='stmt'){P.view='stmt';P.docId=v;window.scrollTo(0,0);}
