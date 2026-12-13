@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0E2F38">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwoHome">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest-portal.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/favicon-64.png">
 <title>Your Home Watch Portal</title>
 <style>
 :root{--dark:#0E2F38;--sand:#F6F2EA;--mist:#E7EFEC;--card:#FCFBF8;--line:#DCD6CB;--txt:#1C2B30;--mut:#55666B;--teal:#1D6B76;--org:#B8541C;--orgbg:#FFF1E6;--red:#B42318;--redbg:#FDECEA;--green:#1E7B4F;--greenbg:#E6F4EC;--peach:#F0A374}
@@ -275,6 +282,7 @@ document.addEventListener('click',async e=>{
     P.answers[r.data.visitId+'|'+b.dataset.i]=v;toast(v==='approved'?'Thank you! We\'ll confirm the price before doing the work.':'Got it. We\'ll keep an eye on it.');}
   render();
 });
+if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('./sw.js').catch(()=>{});
 (async()=>{
   if(sb){await readRecoveryLink();
     if(P.mode!=='newpw'){const {data}=await sb.auth.getSession();P.user=data&&data.session?data.session.user:null;if(P.user){try{await load();}catch(e){}}}}

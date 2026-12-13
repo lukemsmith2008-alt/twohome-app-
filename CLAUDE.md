@@ -10,7 +10,8 @@ The owner is not a developer, so explain changes in plain language.
 - `report-pdf.js` draws the visit report PDF (`renderReportPDF(jsPDF, R, getPhoto)`). Both the team app (`buildPDF` → `reportModel(v)`) and the portal use it, so clients get the identical PDF. Change the report layout there, not in `index.html`.
 - `jspdf.umd.min.js` is a same-origin copy of jsPDF 2.5.1 for the portal, which loads it (and `report-pdf.js`) only when a client taps "View full PDF report". The team app still has jsPDF inline.
 - `portal.html` is the client-facing portal (Phase 3).
-- `sw.js` is the service worker: network-first with a 4 s timeout, falling back to the cache. Bump `CACHE` when the cached file list changes (now `twohome-v3`, including `report-pdf.js`).
+- `sw.js` is the service worker: network-first with a 4 s timeout, falling back to the cache. Bump `CACHE` when the cached file list changes (now `twohome-v4`: app files, `report-pdf.js`, `portal.html`, manifests, icons). Both pages register it.
+- Home-screen install: `manifest-team.webmanifest` (index.html, "TwoHome Team") and `manifest-portal.webmanifest` (portal.html, "TwoHome"), icons in `icons/` (drawn two-house mark on #0E2F38).
 - Local storage is IndexedDB `twohome-pilot`, with stores `kv` (`data` = all records, `sync` = sync state) and `photos` (blobs).
 - Cloud is Supabase project `hbgsyaofudiuajobwfaa` (East US). The publishable key is in `index.html` and is public by design; row-level security protects the data.
   - Table `team(email, name, role owner|member)` with helper functions `is_team()` and `is_owner()`.
