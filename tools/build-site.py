@@ -160,16 +160,16 @@ page('index.html', 'Hearth | Home watch and concierge in Indianapolis',
      'Hearth is a family-run home watch and concierge service in Indianapolis. We check your home while you’re away, handle the small things, and send a photo report after every visit.',
      f'''<section class="hero"><div class="wrap">
  <h1>Someone’s keeping an eye on home</h1>
- <p class="lead">Hearth is a family-run home watch and concierge service in Indianapolis. While you’re away, we check your house on a set schedule, take care of the small things, and send you a photo report after every visit.</p>
- <div class="ctas"><a class="btn lamp" href="contact.html">Book a free walk-through</a><a class="btn line" href="plans.html">See plans and pricing</a></div>
+ <p class="lead">Hearth is a family-run home watch and concierge service in Indianapolis. While you’re away, we check your house against a checklist built around it, take care of the small things, and send you a photo report after every visit.</p>
+ <div class="ctas"><a class="btn lamp" href="contact.html">Book a free walk-through</a><a class="btn line" href="#yours">How we tailor every visit</a></div>
  </div>
  {STREET}
 </section>
 
 <section class="band tight"><div class="wrap facts">
+ <div><b>A checklist built around your home</b><span>You tell us what matters, and we check it on every visit</span></div>
  <div><b>A photo report after every visit</b><span>Time-stamped photos and notes in your own client portal</span></div>
- <div><b>Plans from $119 a month</b><span>Month to month, no long contracts</span></div>
- <div><b>You’ll talk to an owner</b><span>A small family team, and the same faces at your door</span></div>
+ <div><b>The same family team every time</b><span>You’ll talk to an owner, and the same faces visit your home</span></div>
 </div></section>
 
 <section class="band" style="padding-top:clamp(24px,4vw,48px)"><div class="wrap">
@@ -185,10 +185,25 @@ page('index.html', 'Hearth | Home watch and concierge in Indianapolis',
  </div>
 </div></section>
 
+<section class="band dark" id="yours"><div class="wrap split al-top">
+ <div>
+  <h2>Your home, your checklist</h2>
+  <p class="lead">No two houses are the same, so no two checklists are either. At your walk-through, you tell us what you worry about and what matters most. We add it to your checklist, check it on every visit, and report on it by name.</p>
+  <p class="lead">Your checklist can change any time, whether it’s a new appliance, a season change or something you just remembered.</p>
+ </div>
+ <div class="tailor" role="list" aria-label="Examples of what clients ask us to check">
+  <div role="listitem"><q>The basement took on water last spring.</q><span>Sump pump tested and basement walls checked on every visit</span></div>
+  <div role="listitem"><q>There’s a freezer full of food in the garage.</q><span>Freezer running and cold, with a photo of the thermometer</span></div>
+  <div role="listitem"><q>The back gate doesn’t always latch.</q><span>Gate checked and latched before we leave</span></div>
+  <div role="listitem"><q>Please water the fiddle-leaf fig.</q><span>Plants watered on the schedule you choose</span></div>
+  <div role="listitem"><q>The piano and the paintings are in the front room.</q><span>Room temperature and humidity noted, blinds kept closed</span></div>
+ </div>
+</div></section>
+
 <section class="band stone"><div class="wrap split">
  <div>
-  <h2>You’ll always know how the house is doing</h2>
-  <p class="lead">Every visit ends with a report in your client portal. If something needs attention, you’ll see a photo and our note, and you decide what happens next.</p>
+  <h2>A report that follows your checklist</h2>
+  <p class="lead">Every visit ends with a report in your client portal, organized around the same list you helped build. If something needs attention, you’ll see a photo and our note, and you decide what happens next.</p>
   <div class="feat">
    <div><b>Time-stamped photos</b><p>Arrival and departure photos, plus anything we serviced or flagged.</p></div>
    <div><b>Every item marked clearly</b><p>OK, Serviced, Soon or Urgent, with a short note on what we found.</p></div>
@@ -203,22 +218,28 @@ page('index.html', 'Hearth | Home watch and concierge in Indianapolis',
  <h2>Getting started takes about a week</h2>
  <ol class="steps">
   <li><b>Free walk-through</b><p>We tour your home with you and photograph how everything looks normally.</p></li>
-  <li><b>Your own checklist</b><p>We build a checklist around your house, from the sump pump to the back gate.</p></li>
+  <li><b>Your own checklist</b><p>You tell us what matters most, and we build your checklist around it.</p></li>
   <li><b>One clear agreement</b><p>Pick a plan, set an emergency spending limit and hand us a key.</p></li>
   <li><b>Visits and reports</b><p>We visit on schedule and send a report after every visit.</p></li>
  </ol>
 </div></section>
 
 <section class="band stone"><div class="wrap">
- <h2>Simple monthly plans</h2>
- <p class="lead">Every plan includes your custom checklist, a report after every visit and small upkeep, with parts at cost.</p>
- {plans_table()}
- <div class="ctas"><a class="btn ink" href="plans.html">Compare plans and add-ons</a></div>
+ <h2>What sets Hearth apart</h2>
+ <div class="cols">
+  <div><b>Built around your home</b><p>Your checklist starts with what you care about, not a generic form, and every report follows it.</p></div>
+  <div><b>Proof, every visit</b><p>Time-stamped photos and clear notes, so you never have to wonder whether someone checked.</p></div>
+  <div><b>The same people, every time</b><p>A small family team that learns your house and notices when something changes.</p></div>
+  <div><b>More than a walk-through</b><p>Bulbs, filters, detector batteries and softener salt are handled on visits, so the house stays healthy.</p></div>
+  <div><b>You approve every repair</b><p>See the photo and the quote, then choose. You see every receipt.</p></div>
+  <div><b>Simple and flexible</b><p>Month to month, with no long contracts. Pause when you’re home.</p></div>
+ </div>
+ <div class="ctas"><a class="btn ink" href="plans.html">See plans and pricing</a></div>
 </div></section>
 
 <section class="band"><div class="wrap split al-top">
- <div><h2>A family business, started for our own family</h2></div>
- <div><p class="lead" style="margin-top:0">We’re three brothers from Indianapolis. Our grandparents spend their winters in Florida, and we saw how much worry an empty house back home can cause. So we started looking after it ourselves, and now we do the same for other families.</p>
+ <div><h2>Family-run, right here in Indianapolis</h2></div>
+ <div><p class="lead" style="margin-top:0">Hearth is a family-run business. We take care of every home the way we’d want our own family’s home looked after, with care, attention to detail and honest communication.</p>
  <p class="lead">When you call, you reach one of us. The same small team visits your home every time, and everything we do is in writing.</p>
  <div class="ctas"><a class="btn line" href="about.html">More about us</a></div></div>
 </div></section>
@@ -241,7 +262,7 @@ page('home-watch.html', 'Home watch | Hearth, Indianapolis',
 
 <section class="band"><div class="wrap">
  <h2>What every visit includes</h2>
- <p class="lead">This is our standard checklist. At your walk-through we add anything specific to your home, and you can change it any time.</p>
+ <p class="lead">This is where your checklist starts. At your walk-through, you tell us what matters in your home, from the basement that once flooded to the plants that need water, and we add it. Your report follows the same list, and you can change it any time.</p>
  <div class="areas">
   <div><h3>Outside</h3><ul><li>Doors, windows and locks</li><li>Roof, gutters and downspouts, from the ground</li><li>Signs of storm damage or break-in</li><li>Snow, ice and fallen branches</li><li>Packages, flyers and door hangers removed</li></ul></div>
   <div><h3>Inside</h3><ul><li>Every room walked through</li><li>Ceilings and walls checked for water stains</li><li>Signs of mold, pests or animals</li><li>Smoke and carbon monoxide detectors</li><li>Lights rotated so the house looks lived in</li></ul></div>
@@ -357,8 +378,8 @@ towns = ''.join(f'<li>{t}</li>' for t in TOWNS)
 page('about.html', 'About us | Hearth, Indianapolis',
      'Hearth is a family-run home watch and concierge business started by three brothers in Indianapolis.',
      f'''<section class="pagehero"><div class="wrap">
- <h1>A family business, started for our own family</h1>
- <p class="lead">We’re three brothers from Indianapolis. Our grandparents spend their winters in Florida, and we saw how much worry an empty house back home can cause, and how hard it is to find someone you trust to keep an eye on it. So we started doing it ourselves.</p>
+ <h1>A family-run business in Indianapolis</h1>
+ <p class="lead">Hearth is run by our family, here in Indianapolis. Finding someone you trust with your house is hard, and we want to be that someone: careful with your home, clear about what we find, and easy to reach.</p>
 </div></section>
 
 <section class="band"><div class="wrap">

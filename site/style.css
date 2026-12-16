@@ -236,3 +236,10 @@ details p{color:var(--mute);padding:0 0 20px;max-width:68ch}
 }
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.street .warm,.street .glow{opacity:1}}
+
+/* tailored checklist examples */
+.tailor{display:grid;gap:0;border-top:1px solid #334056}
+.tailor div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding:18px 0;border-bottom:1px solid #334056}
+.tailor q{font:500 19px/1.35 var(--serif);color:#F4F5F2;quotes:'“' '”'}
+.tailor span{color:var(--frost);font-size:15.5px;padding-left:18px;border-left:2px solid var(--lamp)}
+@media(max-width:560px){.tailor div{grid-template-columns:minmax(0,1fr);gap:8px}}
