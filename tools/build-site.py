@@ -160,7 +160,7 @@ page('index.html', 'Hearth | Home watch and concierge in Indianapolis',
      'Hearth is a family-run home watch and concierge service in Indianapolis. We look after your home while you’re away, catch problems early, and send a detailed report after every visit.',
      f'''<section class="hero"><div class="wrap">
  <h1>Someone’s keeping an eye on home</h1>
- <p class="lead">Hearth is a family-run home watch and concierge service in Indianapolis. While you’re away, we look after your house as carefully as if it were our own. We check it against a checklist built around it, catch problems before they become costly, and send you a detailed report after every visit.</p>
+ <p class="lead">Hearth is a family-run home watch and concierge service in Indianapolis. While you’re away, we look after your house as carefully as if it were our own. We follow a checklist built around your needs and preferences, catch problems before they become costly, and send you a detailed report after every visit.</p>
  <div class="ctas"><a class="btn lamp" href="contact.html">Book a free walk-through</a><a class="btn line" href="#yours">How we tailor every visit</a></div>
  </div>
  {STREET}
