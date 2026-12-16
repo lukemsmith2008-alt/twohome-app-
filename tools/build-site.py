@@ -148,6 +148,7 @@ FAQ = [
     ('What does a visit include?', 'We walk through the inside and outside of your home using a checklist we build with you: doors, windows and locks, signs of leaks, mold, pests or storm damage, the furnace or AC, the water heater and sump pump, running water, the thermostat, and anything specific to your house. Routine upkeep like bulbs, filters and detector batteries is included.'),
     ('How will I know you were there?', 'Every visit has time-stamped arrival and departure photos and a report in your client portal. Each report can be downloaded as a PDF for your records or your insurance company.'),
     ('What happens if you find a problem?', 'If it’s urgent, we call you right away. If we can’t reach you, we act within the emergency spending limit you set in your agreement. For anything that needs a licensed professional, you approve the vendor first, and we can meet them at the house.'),
+    ('Is a visit the same as a home inspection?', 'No. Our visits are thorough visual checks of your home. If you need a full licensed inspection, such as when buying or selling, we can help you find a licensed inspector.'),
     ('Do you do repairs?', 'We take care of routine upkeep. Plumbing, electrical, heating and cooling, and roofing work goes to licensed professionals you approve. You see every quote and every receipt.'),
     ('What does the concierge service cover?', 'Errands, groceries before you arrive, letting in deliveries and service people, getting the house ready for guests, and seasonal help. You can add it by the hour or choose the Concierge plan.'),
     ('How are my keys and codes protected?', 'Keys are tagged with a code, never your name or address. Alarm and lockbox codes are never written on paper.'),
@@ -313,14 +314,9 @@ page('home-watch.html', 'Home watch | Hearth, Indianapolis area',
  <p class="lead" style="margin-top:32px">If there’s an emergency and we can’t reach you, we act within the spending limit you set in your agreement.</p>
 </div></section>
 
-<section class="band stone"><div class="wrap split al-top">
- <div><h2>What home watch isn’t</h2><p class="lead">Being clear about this protects you and us.</p></div>
- <ul class="notlist">
-  <li>It isn’t a home inspection. Our visits are visual checks, not a licensed inspection.</li>
-  <li>It isn’t a security or alarm-monitoring service. We visit on a schedule, not around the clock.</li>
-  <li>It isn’t property management. We don’t manage rentals, tenants or rent.</li>
-  <li>It isn’t a repair service. Licensed work goes to professionals you approve.</li>
- </ul>
+<section class="band stone"><div class="wrap">
+ <h2>Common questions</h2>
+ {faq([FAQ[0], FAQ[3], FAQ[4], FAQ[2]])}
 </div></section>
 {closer()}''')
 
@@ -390,7 +386,7 @@ page('plans.html', 'Plans and pricing | Hearth, Indianapolis area',
 
 <section class="band"><div class="wrap">
  <h2>Questions about pricing</h2>
- {faq([FAQ[3], FAQ[6], FAQ[7], ('What if I’m only gone for a few weeks?', 'Choose any plan for the months you’re away, then pause it when you’re home. For a single trip, ask us about a short-term schedule.')])}
+ {faq([FAQ[4], FAQ[7], FAQ[8], ('What if I’m only gone for a few weeks?', 'Choose any plan for the months you’re away, then pause it when you’re home. For a single trip, ask us about a short-term schedule.')])}
 </div></section>
 {closer()}''')
 
