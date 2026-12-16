@@ -231,6 +231,19 @@ page('index.html', 'Hearth | Home watch and concierge in the Indianapolis area',
 
 
 
+<section class="band dark" id="vendors"><div class="wrap">
+ <h2>Need a repair? We’ll help you find the right pro</h2>
+ <p class="lead">When something needs more than routine upkeep, you don’t have to find someone from out of town or take a day off to let them in.</p>
+ <ol class="steps five">
+  <li><b>We tell you what we found</b><p>Photos and a clear note in your report.</p></li>
+  <li><b>We help you find a pro</b><p>A licensed plumber, HVAC company, electrician, roofer or cleaner, or someone you already use.</p></li>
+  <li><b>You approve the quote</b><p>Nothing happens without your OK, except a true emergency within the limit you set.</p></li>
+  <li><b>We let them in</b><p>We meet them at the house and stay while they work.</p></li>
+  <li><b>We check the work</b><p>We look it over on our next visit and note it in your report.</p></li>
+ </ol>
+ <p class="lead small" style="margin-top:28px">You hire the professional directly. Time we spend waiting with a vendor is billed at our hourly rate unless your plan includes it.</p>
+</div></section>
+
 <section class="band"><div class="wrap">
  <h2>What sets Hearth apart</h2>
  <div class="cols">
@@ -294,7 +307,7 @@ page('home-watch.html', 'Home watch | Hearth, Indianapolis area',
  <ol class="steps">
   <li><b>We document it</b><p>Photos and a clear note go into your report.</p></li>
   <li><b>We tell you</b><p>Urgent problems get a phone call right away. Everything else is in your report.</p></li>
-  <li><b>You decide</b><p>You approve a licensed vendor and the quote, and we can meet them at the house.</p></li>
+  <li><b>You decide</b><p>We help you find a licensed professional, or use your own. You approve the quote, and we can meet them at the house.</p></li>
   <li><b>We follow up</b><p>We check the work on our next visit and note it in your report.</p></li>
  </ol>
  <p class="lead" style="margin-top:32px">If there’s an emergency and we can’t reach you, we act within the spending limit you set in your agreement.</p>
@@ -328,6 +341,7 @@ page('concierge.html', 'Concierge | Hearth, Indianapolis area',
   <div><h3>Errands</h3><ul><li>Mail and package pickup</li><li>Returns, dry cleaning and prescriptions</li><li>Shipping things to you while you’re away</li><li>Dropping off or picking up keys</li></ul></div>
   <div><h3>Seasonal help</h3><ul><li>Patio furniture in and out</li><li>Holiday decorations up and down</li><li>Starting a parked car so the battery stays charged</li><li>Watering plants</li></ul></div>
   <div><h3>Guests and family</h3><ul><li>Getting the house ready for visiting family</li><li>Fresh groceries and supplies</li><li>Letting guests in and showing them around</li></ul></div>
+  <div><h3>Repairs and vendors</h3><ul><li>Help finding a licensed professional</li><li>Collecting quotes for you to approve</li><li>Meeting them at the house and locking up after</li><li>Checking the work afterward</li></ul></div>
   <div><h3>Pets</h3><ul><li>Drop-in visits for feeding and fresh water</li><li>A quick note and photo after each visit</li></ul></div>
  </div>
 </div></section>
