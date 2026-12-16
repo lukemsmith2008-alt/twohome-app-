@@ -2,280 +2,142 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TwoHome Services | Home watch in the Indianapolis area</title>
-<meta name="description" content="Family-run home watch for the Indianapolis area. We check your home while you’re away, with a photo report after every visit, upkeep reminders and a client portal.">
-<link rel="icon" type="image/png" href="../icons/favicon-64.png">
-<meta name="claude:search" content="A one-page website for a family-run home watch business serving homes in the Indianapolis area. It explains how the service works, what each visit includes, the photo reports and client portal, monthly plans and pricing, and how to get started. Deep teal and peach design with an illustrated hero of a snowy Indiana home and a phone showing a visit report.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#F6F2EA,#0B252C);--card:light-dark(#FFFFFF,#123640);--ink:light-dark(#0E2F38,#EEF3F2);--mut:light-dark(#4C5F64,#B5CACC);--deep:#0E2F38;--deep2:#17414C;--peach:#F0A374;--teal:light-dark(#1D6B76,#7CC2C9);--line:light-dark(#DCD6CB,#24505B)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.08;margin:0}
-h2{font-size:clamp(30px,4.2vw,46px);max-width:20ch}
-p{margin:0}
-a{color:inherit}
-.band{padding-block:clamp(44px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.lead{color:var(--mut);max-width:62ch;margin-top:14px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid transparent}
-.btn.pri{background:var(--peach);color:#0E2F38}.btn.ghost{border-color:currentColor}
-a:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(--peach);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hearth | Home watch and concierge in Indianapolis</title>
+<meta name="description" content="Hearth is a family-run home watch and concierge service in Indianapolis. We check your home while you’re away, handle the small things, and send a photo report after every visit.">
+<meta name="theme-color" content="#1A2230">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<style>
-nav{position:sticky;top:0;z-index:9;background:#0E2F38;color:#F6F2EA;padding:12px max(5vw,16px)}
-nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-nav .logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;text-decoration:none;margin-right:auto}
-nav .links{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
-nav .links a{text-decoration:none;opacity:.85;padding:10px 0}
-nav .links a:hover{opacity:1}
-@media(max-width:720px){nav .links{display:none}}
-</style>
-<nav><div class="wrap">
- <a class="logo" href="#top" aria-label="TwoHome Services, home"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#17414C"/><path d="M28 24 38 15 48 24V40H28Z" fill="#3E8A93"/><path d="M11 34 23 23 35 34V50H11Z" fill="#F0A374"/><rect x="20" y="40" width="6" height="10" fill="#0E2F38"/><rect x="10" y="50" width="42" height="3" fill="#F0A374"/></svg>TwoHome Services</a>
- <div class="links"><a href="#how">How it works</a><a href="#reports">Reports</a><a href="#plans">Plans</a><a href="#about">About us</a><a href="#faq">FAQ</a></div>
- <a class="btn pri" href="#contact" style="min-height:42px;padding:0 18px">Get started</a>
-</div></nav>
-
-<style>
-.hero{background:#0E2F38;color:#F6F2EA;padding-top:clamp(36px,5vw,72px);padding-bottom:0;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero h1{font-size:clamp(38px,5.4vw,60px);max-width:14ch}
-.hero .lead{color:#C9DCDB;font-size:clamp(17px,1.6vw,20px)}
-.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.hero .facts{display:flex;gap:28px;flex-wrap:wrap;margin:34px 0 clamp(36px,5vw,64px);color:#C9DCDB;font-size:15px}
-.hero .facts b{display:block;color:#F6F2EA;font-family:'Space Grotesk',sans-serif;font-size:24px}
-.hero svg.scene{width:100%;height:auto;display:block;align-self:end}
-@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .facts{margin-bottom:20px}}
-</style>
-<header class="band hero" id="top"><div class="wrap">
- <div>
-  <h1>Your Indianapolis home, looked after while you’re away</h1>
-  <p class="lead">Family-run home watch for the Indianapolis area. Whether you winter somewhere warm or travel for weeks at a time, we check your empty house, send a photo report after every visit, and handle the small upkeep before it becomes a big repair.</p>
-  <div class="ctas"><a class="btn pri" href="#contact">Book a free walk-through</a><a class="btn ghost" href="#plans">See plans</a></div>
-  <div class="facts"><span><b>Indianapolis area</b>Indy and the surrounding suburbs</span><span><b>Every visit</b>Time-stamped photo report</span><span><b>From $119</b>per month</span></div>
- </div>
- <svg class="scene" viewBox="0 40 400 430" role="img" aria-label="Illustration of a snowy Indiana house at dusk beside a phone showing a visit report">
-  <defs>
-   <linearGradient id="skyL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F4C58"/><stop offset="1" stop-color="#3A6B76"/></linearGradient>
-   <linearGradient id="skyR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3B58A"/><stop offset="1" stop-color="#F7D9B9"/></linearGradient>
-   <clipPath id="cl"><rect x="0" y="40" width="400" height="430"/></clipPath><clipPath id="cr"><rect x="320" y="40" width="320" height="430"/></clipPath>
-  </defs>
-  <g clip-path="url(#cl)">
-   <rect x="0" y="40" width="400" height="430" fill="url(#skyL)"/>
-   <g fill="#F6F2EA" opacity=".85"><circle cx="40" cy="90" r="3"/><circle cx="110" cy="70" r="2.5"/><circle cx="200" cy="110" r="3"/><circle cx="260" cy="80" r="2"/><circle cx="70" cy="160" r="2.5"/><circle cx="280" cy="170" r="3"/><circle cx="350" cy="95" r="2.5"/><circle cx="385" cy="150" r="2"/><circle cx="330" cy="60" r="2"/><circle cx="150" cy="140" r="2"/></g>
-   <path d="M0 300 Q80 270 170 292 T400 282 V470 H0Z" fill="#5E8A93"/>
-   <path d="M30 175 70 120 110 175Z M8 230 70 140 132 230Z" fill="#244F58"/><path d="M60 230h20v30H60z" fill="#3B2F2A"/>
-   <path d="M70 120 84 139H56Z M70 140 92 172H48Z" fill="#F6F2EA" opacity=".9"/>
-   <rect x="128" y="236" width="156" height="104" fill="#D8C7B0"/><rect x="128" y="236" width="156" height="10" fill="#C3B096"/>
-   <path d="M116 240 206 168 296 240Z" fill="#7C3B2C"/><path d="M116 240 206 168 296 240 284 240 206 180 128 240Z" fill="#F6F2EA"/>
-   <rect x="232" y="186" width="18" height="34" fill="#7C3B2C"/><rect x="229" y="181" width="24" height="9" fill="#F6F2EA"/>
-   <rect x="148" y="262" width="36" height="32" fill="#F7D58A"/><rect x="228" y="262" width="36" height="32" fill="#F7D58A"/><path d="M166 262v32M148 278h36M246 262v32M228 278h36" stroke="#C3B096" stroke-width="3"/>
-   <rect x="192" y="286" width="28" height="54" fill="#0E2F38"/>
-   <path d="M0 340 Q100 325 200 340 T400 334 V470 H0Z" fill="#EEF3F2"/><path d="M0 380 Q160 362 400 376 V470 H0Z" fill="#DCE7E8"/>
-   <text x="20" y="440" font-family="Inter,sans-serif" font-size="15" font-weight="600" fill="#0E2F38">Indianapolis area</text>
-  </g>
-  <g transform="translate(272 118)">
-   <rect x="6" y="10" width="112" height="214" rx="18" fill="#000" opacity=".22"/>
-   <rect width="116" height="220" rx="18" fill="#06181D"/><rect x="7" y="8" width="102" height="204" rx="12" fill="#F6F2EA"/>
-   <rect x="7" y="8" width="102" height="46" rx="12" fill="#0E2F38"/><rect x="7" y="40" width="102" height="14" fill="#0E2F38"/>
-   <text x="16" y="27" font-family="Inter,sans-serif" font-size="8" font-weight="600" fill="#F0A374">VISIT REPORT</text><text x="16" y="42" font-family="Inter,sans-serif" font-size="9" font-weight="600" fill="#F6F2EA">Your home is secure</text>
-   <rect x="16" y="64" width="40" height="30" rx="4" fill="#C9D8D5"/><rect x="60" y="64" width="40" height="30" rx="4" fill="#E9C4AE"/>
-   <g font-family="Inter,sans-serif" font-size="7.5" fill="#0E2F38"><text x="16" y="112">Doors and locks</text><text x="16" y="130">AC and humidity</text><text x="16" y="148">Under sinks</text><text x="16" y="166">Gutters</text></g>
-   <g font-family="Inter,sans-serif" font-size="6.5" font-weight="700"><rect x="78" y="105" width="22" height="10" rx="5" fill="#DCEFE6"/><text x="83" y="112.5" fill="#1D6247">OK</text><rect x="72" y="123" width="28" height="10" rx="5" fill="#DDEBF2"/><text x="75" y="130.5" fill="#1F566E">DONE</text><rect x="78" y="141" width="22" height="10" rx="5" fill="#DCEFE6"/><text x="83" y="148.5" fill="#1D6247">OK</text><rect x="72" y="159" width="28" height="10" rx="5" fill="#FBE3D3"/><text x="74" y="166.5" fill="#9A4512">SOON</text></g>
-   <rect x="16" y="182" width="84" height="20" rx="10" fill="#0E2F38"/><text x="58" y="195" text-anchor="middle" font-family="Inter,sans-serif" font-size="7.5" font-weight="600" fill="#F6F2EA">Approve repair</text>
-  </g>
- </svg>
+<a href="#main" class="btn lamp" style="position:absolute;left:-9999px" onfocus="this.style.left='12px';this.style.top='12px';this.style.zIndex=99" onblur="this.style.left='-9999px'">Skip to content</a>
+<header class="top"><div class="wrap">
+ <a class="brand" href="index.html" aria-label="Hearth home watch and concierge, home page"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 19.5 20 6l15 13.5" fill="none" stroke="#F4F5F2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 16.5V34h22V16.5" fill="none" stroke="#F4F5F2" stroke-width="2.4" stroke-linejoin="round"/><path d="M20 31.5c-3.5 0-5.8-2.3-5.8-5.4 0-3.1 2.5-4.6 3.5-7.8 1.5 1.3 2.1 2.9 1.9 4.5 1-.6 1.8-1.8 2-3.1 2.3 1.9 4.2 4.1 4.2 6.6 0 2.9-2.3 5.2-5.8 5.2z" fill="#F2C46D"/></svg><div><b>Hearth</b><span>Home watch &amp; concierge</span></div></a>
+ <nav class="menu" id="menu" aria-label="Main"><a href="home-watch.html">Home watch</a><a href="concierge.html">Concierge</a><a href="plans.html">Plans & pricing</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="../portal.html">Client sign-in</a></nav>
+ <a class="btn lamp" href="contact.html">Book a walk-through</a>
+ <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
 </div></header>
-
-<style>
-#how .seasons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:34px}
-.season{border-radius:22px;padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:10px}
-.season h3{font-size:clamp(22px,2.4vw,28px)}
-.season.n{background:#0E2F38;color:#F6F2EA}.season.n p{color:#C9DCDB}
-.season.s{background:var(--peach);color:#0E2F38}
-.season ul{margin:6px 0 0;padding-left:20px}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px}
-.step{border-top:3px solid var(--ink);padding-top:14px}
-.step b{font-family:'Space Grotesk',sans-serif;font-size:20px;display:block;margin-bottom:6px}
-.step p{color:var(--mut);font-size:16px}
-@media(max-width:860px){#how .seasons,.steps{grid-template-columns:minmax(0,1fr)}}
-@media(min-width:861px) and (max-width:1100px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
-<section class="band" id="how"><div class="wrap">
- <h2>An empty house can’t call you when something goes wrong</h2>
- <p class="lead">We check your home on a set schedule while you’re away, and we work around your travel dates. When you leave, we close the house up. Before you get back, we get it ready.</p>
- <div class="seasons">
-  <div class="season n"><h3>Winter: freezes are the big risk</h3><p>A furnace that quits in January can mean burst pipes and a flooded basement. We check that:</p><ul><li>The heat is on and the pipes are safe</li><li>The sump pump is running</li><li>Snow and ice are handled, and packages brought in</li></ul></div>
-  <div class="season s"><h3>Year-round: leaks and the little things</h3><p>Slow leaks and failed equipment do the most damage when no one is home. We check:</p><ul><li>Under sinks, the water heater and running water</li><li>For signs of leaks, pests or storm damage</li><li>Doors, windows, locks and the thermostat</li></ul></div>
+<main id="main">
+<section class="hero"><div class="wrap">
+ <h1>Someone’s keeping an eye on home</h1>
+ <p class="lead">Hearth is a family-run home watch and concierge service in Indianapolis. While you’re away, we check your house on a set schedule, take care of the small things, and send you a photo report after every visit.</p>
+ <div class="ctas"><a class="btn lamp" href="contact.html">Book a free walk-through</a><a class="btn line" href="plans.html">See plans and pricing</a></div>
  </div>
- <div class="steps">
-  <div class="step"><b>Free walk-through</b><p>We tour your home with you and take a photo inventory of how everything looks normally.</p></div>
-  <div class="step"><b>Your own checklist</b><p>We build a checklist around your house, from the pool to the sump pump. Change it any time.</p></div>
-  <div class="step"><b>One simple agreement</b><p>Pick a plan, set an emergency spending limit and hand us a key. Codes are never written on paper.</p></div>
-  <div class="step"><b>Visits and reports</b><p>We visit on schedule, handle the small upkeep, and send a report after every visit.</p></div>
+ <svg class="street" viewBox="0 0 1200 290" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A quiet snowy street at night. One house has its windows lit.">
+ <defs><radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#F2C46D" stop-opacity=".55"/><stop offset="1" stop-color="#F2C46D" stop-opacity="0"/></radialGradient></defs>
+ <g fill="#C3CDD8" opacity=".55"><circle cx="80" cy="30" r="1.6"/><circle cx="210" cy="64" r="1.2"/><circle cx="330" cy="22" r="1.4"/><circle cx="560" cy="48" r="1.2"/><circle cx="700" cy="18" r="1.6"/><circle cx="860" cy="58" r="1.3"/><circle cx="990" cy="26" r="1.5"/><circle cx="1120" cy="70" r="1.2"/></g>
+ <!-- trees -->
+ <g stroke="#2E3A4D" stroke-width="3" stroke-linecap="round" fill="none"><path d="M60 250V150M60 185l-22-22M60 172l20-24M60 205l18-14"/><path d="M1140 250V140M1140 178l-24-26M1140 165l22-22M1140 200l-18-16"/></g>
+ <!-- house 1 -->
+ <path d="M120 250V170l70-52 70 52v80Z" fill="#27313F"/><path d="M110 176l80-60 80 60" fill="none" stroke="#E8ECEF" stroke-width="6" stroke-linejoin="round"/>
+ <rect x="146" y="190" width="26" height="24" fill="#1D2532"/><rect x="208" y="190" width="26" height="24" fill="#1D2532"/>
+ <!-- house 2: the lit one -->
+ <circle class="glow" cx="440" cy="196" r="170" fill="url(#g)"/>
+ <path d="M330 250V158l110-78 110 78v92Z" fill="#2C3748"/><path d="M318 166l122-88 122 88" fill="none" stroke="#E8ECEF" stroke-width="7" stroke-linejoin="round"/>
+ <rect x="482" y="92" width="22" height="40" fill="#2C3748"/><rect x="478" y="88" width="30" height="7" fill="#E8ECEF"/>
+ <g fill="#1D2532"><rect x="362" y="176" width="40" height="34"/><rect x="478" y="176" width="40" height="34"/><rect x="420" y="120" width="40" height="30"/><rect x="424" y="206" width="32" height="44"/></g>
+ <g class="warm" fill="#F2C46D"><rect x="362" y="176" width="40" height="34"/><rect x="478" y="176" width="40" height="34"/><rect x="420" y="120" width="40" height="30"/></g>
+ <g class="warm" stroke="#2C3748" stroke-width="3"><path d="M382 176v34M362 193h40M498 176v34M478 193h40M440 120v30"/></g>
+ <circle class="warm" cx="450" cy="229" r="2.2" fill="#F2C46D"/>
+ <!-- house 3 -->
+ <path d="M640 250V186l58-44 58 44v64Z" fill="#252F3D"/><path d="M630 192l68-52 68 52" fill="none" stroke="#E8ECEF" stroke-width="6" stroke-linejoin="round"/>
+ <rect x="684" y="200" width="28" height="24" fill="#1D2532"/>
+ <!-- house 4 -->
+ <path d="M820 250V164h150v86Z" fill="#29333F"/><path d="M806 168l89-62 89 62" fill="#29333F"/><path d="M806 168l89-62 89 62" fill="none" stroke="#E8ECEF" stroke-width="6" stroke-linejoin="round"/>
+ <g fill="#1D2532"><rect x="846" y="184" width="30" height="28"/><rect x="914" y="184" width="30" height="28"/></g>
+ <!-- snow ground -->
+ <path d="M0 246Q300 232 600 244T1200 238V290H0Z" fill="#E8ECEF"/>
+</svg>
+</section>
+
+<section class="band tight"><div class="wrap facts">
+ <div><b>A photo report after every visit</b><span>Time-stamped photos and notes in your own client portal</span></div>
+ <div><b>Plans from $119 a month</b><span>Month to month, no long contracts</span></div>
+ <div><b>You’ll talk to an owner</b><span>A small family team, and the same faces at your door</span></div>
+</div></section>
+
+<section class="band" style="padding-top:clamp(24px,4vw,48px)"><div class="wrap">
+ <h2>Two ways we look after your home</h2>
+ <p class="lead">Most clients start with home watch while they travel. Concierge help is there for everything around it, whether you’re away for the winter or just short on time.</p>
+ <div class="duo">
+  <article class="svc"><h3>Home watch</h3><p class="mute">Regular visits to an empty home, so small problems are caught before they become expensive ones.</p>
+   <ul><li>Inside and outside checks on a set schedule</li><li>Heat, pipes, sump pump and water checked in winter</li><li>Bulbs, filters and detector batteries handled</li><li>Storm and freeze checks when the weather turns</li><li>A report after every visit</li></ul>
+   <a class="more" href="home-watch.html">What every visit includes</a></article>
+  <article class="svc"><h3>Concierge</h3><p class="mute">The errands and in-person tasks a home needs, whether you’re across the country or across town.</p>
+   <ul><li>Groceries stocked and the house ready before you arrive</li><li>Letting in deliveries, cleaners and service people</li><li>Mail, packages and errands</li><li>Seasonal help, from patio furniture to holiday lights</li><li>Opening and closing the house for the season</li></ul>
+   <a class="more" href="concierge.html">See concierge services</a></article>
  </div>
 </div></section>
 
-<style>
-#reports{background:var(--card)}
-#reports .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
-#reports img{width:100%;height:auto;border-radius:18px;box-shadow:0 24px 60px rgba(14,47,56,.22);display:block}
-.feat{display:grid;gap:20px;margin-top:28px}
-.feat b{font-family:'Space Grotesk',sans-serif;font-size:19px;display:block}
-.feat p{color:var(--mut);font-size:16px}
-.small{font-size:13px;color:var(--mut);margin-top:10px}
-@media(max-width:860px){#reports .wrap{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band" id="reports"><div class="wrap">
+<section class="band stone"><div class="wrap split">
  <div>
-  <h2>Proof you can see, after every visit</h2>
-  <p class="lead">You’ll never wonder whether someone checked the house. Every visit ends with a report in your own client portal.</p>
+  <h2>You’ll always know how the house is doing</h2>
+  <p class="lead">Every visit ends with a report in your client portal. If something needs attention, you’ll see a photo and our note, and you decide what happens next.</p>
   <div class="feat">
-   <div><b>Time-stamped photos</b><p>Arrival and departure photos, plus anything we serviced or flagged, each stamped with the date, time and address.</p></div>
-   <div><b>Every item, clearly marked</b><p>OK, Serviced, Soon or Urgent, with a note on what we found and what we did.</p></div>
-   <div><b>Approve repairs with one tap</b><p>When something needs a professional, you see the photo and our note, then choose Yes or Not now.</p></div>
-   <div><b>Upkeep reminders and a full PDF</b><p>Furnace tune-ups, fridge filters and pest control are tracked for you, and each report downloads as a PDF for your records or your insurer.</p></div>
+   <div><b>Time-stamped photos</b><p>Arrival and departure photos, plus anything we serviced or flagged.</p></div>
+   <div><b>Every item marked clearly</b><p>OK, Serviced, Soon or Urgent, with a short note on what we found.</p></div>
+   <div><b>Approve repairs with one tap</b><p>See the quote, then choose Approve or Decline. Nothing happens without your OK, except true emergencies within the limit you set.</p></div>
+   <div><b>Upkeep reminders</b><p>Furnace tune-ups, softener salt and filter changes are tracked so nothing slips.</p></div>
   </div>
  </div>
- <figure style="margin:0"><img src="report.jpg" alt="Sample visit report showing the visit times, a summary of items OK, serviced and needing attention, time-stamped photos, exterior, interior and water checklists, and an Approve or Decline button for a recommended gutter repair" width="900" height="982"><figcaption class="small">Sample report for a demonstration home.</figcaption></figure>
+ <figure style="margin:0;justify-self:end;width:100%;max-width:520px">
+<div class="report" role="img" aria-label="Sample visit report for a demonstration home. Most items are OK, two were serviced, and the gutter needs attention soon, with Approve and Decline buttons.">
+ <div class="rh"><small>Hearth visit report</small><h3>Sample home, Weekly Watch</h3><p>Tuesday, January 12 · Arrived 9:02 AM · Left 9:46 AM · 8 photos</p>
+  <div class="tally"><div><b>6</b>All good</div><div><b>2</b>Serviced today</div><div><b>1</b>Needs attention soon</div></div></div>
+ <div class="note"><b>Your home is warm and dry.</b> We replaced the furnace filter, ran the water and brought in two packages. One item needs your OK below.</div>
+ <div class="row"><span>Doors, windows and locks</span><i class="chip c-ok">OK</i></div>
+ <div class="row"><span>Furnace running, house at 62°F<small>Filter replaced (photo)</small></span><i class="chip c-svc">Serviced</i></div>
+ <div class="row"><span>Sump pump and basement</span><i class="chip c-ok">OK</i></div>
+ <div class="row"><span>Faucets run, toilets flushed</span><i class="chip c-svc">Serviced</i></div>
+ <div class="row"><span>Gutters<small>Ice building up at the back corner (photo)</small></span><i class="chip c-soon">Soon</i></div>
+ <div class="ask"><p><b>Needs your OK:</b> clear the ice dam at the back gutter. Licensed vendor quote: $185.</p><div><i>Approve</i><i>Decline</i></div></div>
+</div>
+<figcaption class="caption">Sample report for a demonstration home</figcaption></figure>
 </div></section>
 
-<style>
-.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:34px;align-items:stretch}
-.plan{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:10px}
-.plan h3{font-size:20px}
-.plan .p{font-family:'Space Grotesk',sans-serif;font-size:46px;font-weight:700;line-height:1}
-.plan .p small{font-family:Inter,sans-serif;font-size:15px;font-weight:400;color:var(--mut)}
-.plan p{color:var(--mut);font-size:16px}
-.plan.top{background:#0E2F38;color:#F6F2EA;border-color:#0E2F38}.plan.top p,.plan.top .p small{color:#C9DCDB}.plan.top .p{color:var(--peach)}
-.tag{align-self:flex-start;background:var(--peach);color:#0E2F38;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600}
-.addons{margin-top:30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 28px}
-.addons div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:10px 0;font-size:16px}
-.addons b{white-space:nowrap}
-.offer{margin-top:34px;background:var(--peach);color:#0E2F38;border-radius:22px;padding:clamp(22px,3vw,34px);display:flex;gap:18px 40px;align-items:center;flex-wrap:wrap}
-.offer h3{font-size:clamp(24px,3vw,32px)}
-.offer p{max-width:60ch}
-@media(max-width:1000px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}.addons{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.plans,.addons{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band" id="plans"><div class="wrap">
+<section class="band"><div class="wrap">
+ <h2>Getting started takes about a week</h2>
+ <ol class="steps">
+  <li><b>Free walk-through</b><p>We tour your home with you and photograph how everything looks normally.</p></li>
+  <li><b>Your own checklist</b><p>We build a checklist around your house, from the sump pump to the back gate.</p></li>
+  <li><b>One clear agreement</b><p>Pick a plan, set an emergency spending limit and hand us a key.</p></li>
+  <li><b>Visits and reports</b><p>We visit on schedule and send a report after every visit.</p></li>
+ </ol>
+</div></section>
+
+<section class="band stone"><div class="wrap">
  <h2>Simple monthly plans</h2>
- <p class="lead">Small upkeep (bulbs, filters, detector batteries, softener salt) is included on every visit, with parts at cost.</p>
- <div class="plans">
-  <div class="plan"><h3>Check-In</h3><div class="p">$119<small> /month</small></div><p>Two visits a month. For condos, newer homes and lower-risk stretches.</p></div>
-  <div class="plan"><h3>Weekly Watch</h3><div class="p">$179<small> /month</small></div><p>A visit every week. The right fit for most empty homes.</p></div>
-  <div class="plan"><h3>Concierge</h3><div class="p">$279<small> /month</small></div><p>Weekly visits, two hours of errands or vendor meetings, and opening and closing included.</p></div>
-  <div class="plan top"><span class="tag">Made for snowbirds</span><h3>Snowbird Season</h3><div class="p">$189<small> /month</small></div><p>Weekly visits the whole time you’re away, plus closing up the house when you leave and getting it ready before you return.</p></div>
- </div>
- <div class="addons">
-  <div><span>Open or close a home</span><b>$95</b></div>
-  <div><span>Extra storm or freeze check</span><b>$75</b></div>
-  <div><span>Meet a repair person or delivery</span><b>$45/hr</b></div>
-  <div><span>Small handyman tasks</span><b>$55/hr + parts</b></div>
-  <div><span>Groceries before you arrive</span><b>$45/hr + cost</b></div>
-  <div><span>Pet drop-in / overnight</span><b>$25 / $70</b></div>
- </div>
- <div class="offer"><h3>10% off for our first 10 families</h3><p>Founding clients get 10% off any plan for the first 12 months, a free walk-through and photo inventory of each home, and a direct line to an owner.</p><a class="btn" style="background:#0E2F38;color:#F6F2EA" href="#contact">Claim a founding spot</a></div>
+ <p class="lead">Every plan includes your custom checklist, a report after every visit and small upkeep, with parts at cost.</p>
+ <table class="plans"><thead><tr><th style="width:36%">Plan</th><th>What’s included</th><th style="width:16%">Price</th></tr></thead><tbody><tr><td><span class="name">Check-In</span><span class="who">For condos, newer homes and lower-risk stretches.</span></td><td>Two visits a month</td><td><span class="price">$119<small> a month</small></span></td></tr><tr><td><span class="name">Weekly Watch</span><span class="who">The right fit for most empty homes.</span></td><td>A visit every week</td><td><span class="price">$179<small> a month</small></span></td></tr><tr class=pick><td><span class="name">Snowbird Season</span><span class="who">For the months you spend somewhere warm.</span><span class="tag">Made for snowbirds</span></td><td>Weekly visits, plus closing the house when you leave and getting it ready before you return</td><td><span class="price">$189<small> a month</small></span></td></tr><tr><td><span class="name">Concierge</span><span class="who">For homes that need more than a check.</span></td><td>Weekly visits, two hours of errands or vendor meetings each month, and opening and closing included</td><td><span class="price">$279<small> a month</small></span></td></tr></tbody></table>
+ <div class="ctas"><a class="btn ink" href="plans.html">Compare plans and add-ons</a></div>
 </div></section>
 
-<style>
-#about{background:#0E2F38;color:#F6F2EA}
-#about .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
-#about .lead{color:#C9DCDB}
-.why{display:grid;gap:16px}
-.why div{background:#17414C;border-radius:18px;padding:20px 22px}
-.why b{font-family:'Space Grotesk',sans-serif;font-size:19px;display:block;margin-bottom:4px}
-.why p{color:#C9DCDB;font-size:16px}
-@media(max-width:860px){#about .wrap{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band" id="about"><div class="wrap">
- <div>
-  <h2>A family business, started for our own family</h2>
-  <p class="lead">We’re three brothers from the Indianapolis area. Our grandparents spend their winters in Florida, and we saw how much worry an empty house back home causes, and how hard it is to find someone you trust to keep an eye on it. So we started doing it ourselves.</p>
-  <p class="lead">When you call, you reach an owner. The same small team visits your home every time, and everything we do is in writing.</p>
- </div>
- <div class="why">
-  <div><b>Local and personal</b><p>The same few people visit your home every time, and they know it as well as you do.</p></div>
-  <div><b>Everything in writing</b><p>A clear service agreement covering what each visit includes, how your keys and codes are protected, and a spending limit you set for emergencies.</p></div>
-  <div><b>Upkeep, not just a walk-through</b><p>We handle the small things on every visit so the house stays healthy. Licensed work goes to a vendor you approve.</p></div>
- </div>
+<section class="band"><div class="wrap split al-top">
+ <div><h2>A family business, started for our own family</h2></div>
+ <div><p class="lead" style="margin-top:0">We’re three brothers from Indianapolis. Our grandparents spend their winters in Florida, and we saw how much worry an empty house back home can cause. So we started looking after it ourselves, and now we do the same for other families.</p>
+ <p class="lead">When you call, you reach one of us. The same small team visits your home every time, and everything we do is in writing.</p>
+ <div class="ctas"><a class="btn line" href="about.html">More about us</a></div></div>
 </div></section>
 
-<style>
-#faq .list{margin-top:26px;max-width:860px}
-details{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;list-style:none;padding:18px 36px 18px 0;font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:500;position:relative;min-height:44px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:'+';position:absolute;right:4px;top:14px;font-size:26px;color:var(--teal)}
-details[open] summary::after{content:'−'}
-details p{color:var(--mut);padding:0 0 18px;max-width:70ch}
-</style>
-<section class="band" id="faq"><div class="wrap">
+<section class="band stone"><div class="wrap">
  <h2>Common questions</h2>
- <div class="list" id="faqList"></div>
+ <div class="faq"><details><summary>What does a visit include?</summary><p>We walk through the inside and outside of your home using a checklist we build with you: doors, windows and locks, signs of leaks, mold, pests or storm damage, the furnace or AC, the water heater and sump pump, running water, the thermostat, and anything specific to your house. Small upkeep like bulbs, filters and detector batteries is included.</p></details><details><summary>How will I know you were there?</summary><p>Every visit has time-stamped arrival and departure photos and a report in your client portal. Each report can be downloaded as a PDF for your records or your insurance company.</p></details><details><summary>What happens if you find a problem?</summary><p>If it’s urgent, we call you right away. If we can’t reach you, we act within the emergency spending limit you set in your agreement. For anything that needs a licensed professional, you approve the vendor first, and we can meet them at the house.</p></details><details><summary>Do you do repairs?</summary><p>We take care of small upkeep. Plumbing, electrical, heating and cooling, and roofing work goes to licensed professionals you approve. You see every quote and every receipt.</p></details><details><summary>What does the concierge service cover?</summary><p>Errands, groceries before you arrive, letting in deliveries and service people, getting the house ready for guests, and seasonal help. You can add it by the hour or choose the Concierge plan.</p></details></div>
+ <p style="margin-top:22px"><a href="about.html#faq">See all questions</a></p>
 </div></section>
-
-<style>
-#contact{background:var(--card)}
-#contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
-.cbox{background:#0E2F38;color:#F6F2EA;border-radius:22px;padding:clamp(22px,3vw,34px);display:grid;gap:16px}
-.cbox span{display:block;color:#C9DCDB;font-size:14px}
-.cbox b{font-family:'Space Grotesk',sans-serif;font-size:24px}
-.next{display:grid;gap:14px;margin-top:26px}
-.next div{display:flex;gap:14px;align-items:flex-start}
-.next i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--peach);color:#0E2F38;font-style:normal;font-weight:700;display:flex;align-items:center;justify-content:center}
-@media(max-width:860px){#contact .wrap{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band" id="contact"><div class="wrap">
- <div>
-  <h2>Book your free walk-through</h2>
-  <p class="lead">Tell us where your homes are and when you travel. We’ll set up a time to walk through the house with you, with no obligation.</p>
-  <div class="next">
-   <div><i>1</i><p>Call or text us, or send an email with your homes’ cities and travel dates.</p></div>
-   <div><i>2</i><p>We walk through your home with you and build your checklist.</p></div>
-   <div><i>3</i><p>You pick a plan, sign one agreement, and get your first report.</p></div>
-  </div>
- </div>
- <div class="cbox">
-  <div><span>Call or text</span><b><a href="tel:+15550100100" style="text-decoration:none">(555) 010-0100</a></b></div>
-  <div><span>Email</span><b><a href="mailto:hello@example.com" style="text-decoration:none">hello@example.com</a></b></div>
-  <div><span>Service areas</span><b style="font-size:19px">Indianapolis and surrounding suburbs</b></div>
-  <p style="font-size:13px;color:#C9DCDB">Sample contact details shown until the business phone and email are set up.</p>
-  <a class="btn pri" href="../portal.html">Client sign-in</a>
- </div>
+<section class="band dark closer"><div class="wrap">
+ <div><h2>See if Hearth is right for your home</h2><p class="lead">Book a free walk-through. We’ll tour the house with you, talk through your travel, and suggest a plan. There’s no obligation.</p></div>
+ <div class="ctas" style="margin:0"><a class="btn lamp" href="contact.html">Book a walk-through</a><a class="btn line" href="tel:+15550100100">Call (555) 010-0100</a></div>
 </div></section>
-
-<style>
-footer{background:#0A242B;color:#B5CACC;font-size:14px}
-footer .wrap{display:flex;gap:12px 28px;flex-wrap:wrap;justify-content:space-between}
-</style>
-<footer class="band" style="padding-block:28px"><div class="wrap">
- <span>© 2026 TwoHome Services LLC · Home watch in the Indianapolis area</span>
- <span>Home watch visits are not home inspections.</span>
+</main>
+<footer class="foot"><div class="wrap">
+ <div><a class="brand" href="index.html" style="margin:0 0 14px"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 19.5 20 6l15 13.5" fill="none" stroke="#F4F5F2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 16.5V34h22V16.5" fill="none" stroke="#F4F5F2" stroke-width="2.4" stroke-linejoin="round"/><path d="M20 31.5c-3.5 0-5.8-2.3-5.8-5.4 0-3.1 2.5-4.6 3.5-7.8 1.5 1.3 2.1 2.9 1.9 4.5 1-.6 1.8-1.8 2-3.1 2.3 1.9 4.2 4.1 4.2 6.6 0 2.9-2.3 5.2-5.8 5.2z" fill="#F2C46D"/></svg><div><b>Hearth</b><span>Home watch &amp; concierge</span></div></a>
+  <p>A family-run home watch and concierge service for Indianapolis and the surrounding towns.</p></div>
+ <nav aria-label="Footer"><a href="home-watch.html">Home watch</a><a href="concierge.html">Concierge</a><a href="plans.html">Plans & pricing</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="../portal.html">Client sign-in</a></nav>
+ <div style="display:grid;gap:8px;align-content:start"><a href="tel:+15550100100">(555) 010-0100</a><a href="mailto:hello@example.com">hello@example.com</a><span>Indianapolis, Indiana</span></div>
+ <div class="fine"><span>© 2026 Hearth Home Watch &amp; Concierge</span><span>Home watch visits are visual checks, not home inspections.</span><span>Sample phone and email shown until our business line is set up.</span></div>
 </div></footer>
-
-<script>
-{
-const faq=[
- ['What does a visit include?','We walk through the inside and outside of your home using the checklist we built with you: doors, windows and locks, signs of leaks, mold, pests or storm damage, the AC or furnace, the water heater, running water, the thermostat, and anything specific to your home. Small upkeep like bulbs, filters and detector batteries is included.'],
- ['How will I know you were there?','Every visit has time-stamped arrival and departure photos and a report in your client portal, and each report can be downloaded as a PDF.'],
- ['What happens if you find a problem?','If it’s urgent we call you right away. If we can’t reach you, we act within the emergency spending limit you set. For anything that needs a licensed professional, you approve a vendor first.'],
- ['Do you do repairs?','We handle small upkeep. Plumbing, electrical, HVAC and roofing work goes to licensed vendors you approve. We can meet them at the house so you don’t have to be there.'],
- ['How are my keys and codes protected?','Keys are tagged with a code, never your address. Alarm and lockbox codes are never written on paper.'],
- ['Do I have to sign a long contract?','No. Plans are month to month and can be cancelled with notice.'],
- ['How do I pay?','You get a monthly statement in your portal, and plans are paid automatically by card or bank transfer. We never store your card details.']
-];
-document.getElementById('faqList').innerHTML=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
-}
-</script>
+<div class="bar"><a class="btn line" href="tel:+15550100100">Call us</a><a class="btn lamp" href="contact.html">Book a walk-through</a></div>
+<script src="site.js"></script>
 </body>
 </html>
