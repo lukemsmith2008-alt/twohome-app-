@@ -243,3 +243,14 @@ details p{color:var(--mute);padding:0 0 20px;max-width:68ch}
 .tailor q{font:500 19px/1.35 var(--serif);color:#F4F5F2;quotes:'“' '”'}
 .tailor span{color:var(--frost);font-size:15.5px;padding-left:18px;border-left:2px solid var(--lamp)}
 @media(max-width:560px){.tailor div{grid-template-columns:minmax(0,1fr);gap:8px}}
+
+/* hero motion: snow, chimney smoke, scroll depth */
+.hero{position:relative}
+.hero>.wrap,.hero>.street{position:relative;z-index:1}
+.snow{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.street .smoke circle{opacity:0;transform-box:fill-box;transform-origin:center;animation:puff 6s ease-out infinite}
+.street .smoke circle:nth-child(2){animation-delay:2s}
+.street .smoke circle:nth-child(3){animation-delay:4s}
+@keyframes puff{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:.22}100%{opacity:0;transform:translate(16px,-64px) scale(3)}}
+.street .px{will-change:transform}
+@media (prefers-reduced-motion:reduce){.snow{display:none}.street .smoke circle{opacity:0}}

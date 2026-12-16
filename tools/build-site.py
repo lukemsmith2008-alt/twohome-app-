@@ -76,8 +76,9 @@ def closer(h='See if Hearth is right for your home', p='Book a free walk-through
 
 
 STREET = '''<svg class="street" viewBox="0 0 1200 290" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A quiet snowy street at night. One house has its windows lit.">
- <defs><radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#F2C46D" stop-opacity=".55"/><stop offset="1" stop-color="#F2C46D" stop-opacity="0"/></radialGradient></defs>
- <g fill="#C3CDD8" opacity=".55"><circle cx="80" cy="30" r="1.6"/><circle cx="210" cy="64" r="1.2"/><circle cx="330" cy="22" r="1.4"/><circle cx="560" cy="48" r="1.2"/><circle cx="700" cy="18" r="1.6"/><circle cx="860" cy="58" r="1.3"/><circle cx="990" cy="26" r="1.5"/><circle cx="1120" cy="70" r="1.2"/></g>
+ <defs><radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#F2C46D" stop-opacity=".55"/><stop offset="1" stop-color="#F2C46D" stop-opacity="0"/></radialGradient><filter id="soft" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="2.5"/></filter></defs>
+ <g class="px" data-k=".35"><circle cx="1060" cy="58" r="34" fill="#E8ECEF" opacity=".06"/><circle cx="1060" cy="58" r="18" fill="#E8ECEF" opacity=".85"/>
+ <g fill="#C3CDD8" opacity=".55"><circle cx="80" cy="30" r="1.6"/><circle cx="210" cy="64" r="1.2"/><circle cx="330" cy="22" r="1.4"/><circle cx="560" cy="48" r="1.2"/><circle cx="700" cy="18" r="1.6"/><circle cx="860" cy="58" r="1.3"/><circle cx="990" cy="26" r="1.5"/><circle cx="1120" cy="70" r="1.2"/></g></g>
  <!-- trees -->
  <g stroke="#2E3A4D" stroke-width="3" stroke-linecap="round" fill="none"><path d="M60 250V150M60 185l-22-22M60 172l20-24M60 205l18-14"/><path d="M1140 250V140M1140 178l-24-26M1140 165l22-22M1140 200l-18-16"/></g>
  <!-- house 1 -->
@@ -87,6 +88,7 @@ STREET = '''<svg class="street" viewBox="0 0 1200 290" preserveAspectRatio="xMid
  <circle class="glow" cx="440" cy="196" r="170" fill="url(#g)"/>
  <path d="M330 250V158l110-78 110 78v92Z" fill="#2C3748"/><path d="M318 166l122-88 122 88" fill="none" stroke="#E8ECEF" stroke-width="7" stroke-linejoin="round"/>
  <rect x="482" y="92" width="22" height="40" fill="#2C3748"/><rect x="478" y="88" width="30" height="7" fill="#E8ECEF"/>
+ <g class="smoke" fill="#C3CDD8" filter="url(#soft)"><circle cx="493" cy="82" r="5"/><circle cx="493" cy="82" r="5"/><circle cx="493" cy="82" r="5"/></g>
  <g fill="#1D2532"><rect x="362" y="176" width="40" height="34"/><rect x="478" y="176" width="40" height="34"/><rect x="420" y="120" width="40" height="30"/><rect x="424" y="206" width="32" height="44"/></g>
  <g class="warm" fill="#F2C46D"><rect x="362" y="176" width="40" height="34"/><rect x="478" y="176" width="40" height="34"/><rect x="420" y="120" width="40" height="30"/></g>
  <g class="warm" stroke="#2C3748" stroke-width="3"><path d="M382 176v34M362 193h40M498 176v34M478 193h40M440 120v30"/></g>
@@ -158,7 +160,7 @@ def faq(items):
 # ---------------- Home ----------------
 page('index.html', 'Hearth | Home watch and concierge in Indianapolis',
      'Hearth is a family-run home watch and concierge service in Indianapolis. We look after your home while you’re away, catch problems early, and send a detailed report after every visit.',
-     f'''<section class="hero"><div class="wrap">
+     f'''<section class="hero"><canvas class="snow" aria-hidden="true"></canvas><div class="wrap">
  <h1>Someone’s keeping an eye on home</h1>
  <p class="lead">Hearth is a family-run home watch and concierge service in Indianapolis. While you’re away, we look after your house as carefully as if it were our own. We follow a checklist built around your needs and preferences, catch problems before they become costly, and send you a detailed report after every visit.</p>
  <div class="ctas"><a class="btn lamp" href="contact.html">Book a free walk-through</a><a class="btn line" href="#yours">How we tailor every visit</a></div>
