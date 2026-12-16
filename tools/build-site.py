@@ -190,6 +190,16 @@ page('index.html', 'Hearth | Home watch and concierge in the Indianapolis area',
  </div>
 </div></section>
 
+<section class="band stone"><div class="wrap">
+ <h2>Getting started</h2>
+ <ol class="steps">
+  <li><b>Free walk-through</b><p>We tour your home with you and photograph how everything looks normally.</p></li>
+  <li><b>Your own checklist</b><p>You tell us what matters most, and we build your checklist around it.</p></li>
+  <li><b>One clear agreement</b><p>Pick a plan, set an emergency spending limit and hand us a key.</p></li>
+  <li><b>Visits and reports</b><p>We visit on schedule and send a report after every visit.</p></li>
+ </ol>
+</div></section>
+
 <section class="band dark" id="yours"><div class="wrap split al-top">
  <div>
   <h2>Your home, your checklist</h2>
@@ -219,17 +229,9 @@ page('index.html', 'Hearth | Home watch and concierge in the Indianapolis area',
  {REPORT}
 </div></section>
 
-<section class="band"><div class="wrap">
- <h2>Getting started takes about a week</h2>
- <ol class="steps">
-  <li><b>Free walk-through</b><p>We tour your home with you and photograph how everything looks normally.</p></li>
-  <li><b>Your own checklist</b><p>You tell us what matters most, and we build your checklist around it.</p></li>
-  <li><b>One clear agreement</b><p>Pick a plan, set an emergency spending limit and hand us a key.</p></li>
-  <li><b>Visits and reports</b><p>We visit on schedule and send a report after every visit.</p></li>
- </ol>
-</div></section>
 
-<section class="band stone"><div class="wrap">
+
+<section class="band"><div class="wrap">
  <h2>What sets Hearth apart</h2>
  <div class="cols">
   <div><b>Built around your home</b><p>Your checklist starts with what you care about, not a generic form, and every report follows it.</p></div>
@@ -242,14 +244,14 @@ page('index.html', 'Hearth | Home watch and concierge in the Indianapolis area',
  <div class="ctas"><a class="btn ink" href="plans.html">See plans and pricing</a></div>
 </div></section>
 
-<section class="band"><div class="wrap split al-top">
+<section class="band stone"><div class="wrap split al-top">
  <div><h2>Family-run, right here in the Indianapolis area</h2></div>
  <div><p class="lead" style="margin-top:0">Hearth is a family-run business. We take care of every home the way we’d want our own family’s home looked after, with care, attention to detail and honest communication.</p>
  <p class="lead">When you call, you reach one of us. The same small team visits your home every time, and everything we do is in writing.</p>
  <div class="ctas"><a class="btn line" href="about.html">More about us</a></div></div>
 </div></section>
 
-<section class="band stone"><div class="wrap">
+<section class="band"><div class="wrap">
  <h2>Common questions</h2>
  {faq(FAQ[:5])}
  <p style="margin-top:22px"><a href="about.html#faq">See all questions</a></p>
