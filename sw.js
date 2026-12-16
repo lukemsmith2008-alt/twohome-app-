@@ -1,5 +1,5 @@
-// TwoHome offline support: keeps a copy of the app so it opens without signal.
-const CACHE = 'twohome-v4';
+// Hearth offline support: keeps a copy of the app so it opens without signal.
+const CACHE = 'hearth-v5';
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './index.html', './supabase.js', './report-pdf.js', './portal.html', './manifest-team.webmanifest', './manifest-portal.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png']))); });
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {

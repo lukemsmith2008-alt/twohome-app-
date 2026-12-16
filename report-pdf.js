@@ -1,4 +1,4 @@
-/* TwoHome visit report PDF, shared by the team app (index.html) and the client portal (portal.html).
+/* Hearth visit report PDF, shared by the team app (index.html) and the client portal (portal.html).
    renderReportPDF(jsPDF, R, getPhoto) draws the report and returns a PDF Blob.
    R is a plain report object:
      { id, dateLabel, address, client, plan, started, finished, duration, by, nextVisit,
@@ -7,7 +7,7 @@
        biz:{biz,phone,email}, approveText }
    getPhoto(id) resolves to a JPEG data URL (or null if the photo is not available). */
 (function(){
-const C={dark:'#0E2F38',teal:'#1D6B76',org:'#B8541C',orgbg:'#FFF1E6',red:'#B42318',redbg:'#FDECEA',green:'#1E7B4F',greenbg:'#E6F4EC',mist:'#E7EFEC',line:'#DCD6CB',txt:'#1C2B30',mut:'#55666B',sand:'#F6F2EA',peach:'#F0A374',pale:'#C9D8DA'};
+const C={dark:'#1A2230',teal:'#2B5876',org:'#B8541C',orgbg:'#FFF1E6',red:'#B42318',redbg:'#FDECEA',green:'#1E7B4F',greenbg:'#E6F4EC',mist:'#E6E9EE',line:'#D3D2CA',txt:'#1E2533',mut:'#566070',sand:'#F4F5F2',peach:'#F2C46D',pale:'#C3CDD8'};
 const flaggedOf=R=>R.items.filter(i=>i.status==='soon'||i.status==='urgent');
 function headline(R){const fl=flaggedOf(R);if(fl.some(i=>i.status==='urgent'))return {t:'Action needed',s:'We found an urgent issue at your home and will call you to discuss next steps.',bg:C.redbg,fg:C.red};
   if(fl.length)return {t:'Your home is secure',s:`We noticed ${fl.length} item${fl.length>1?'s':''} that will need attention soon. Details and photos are below.`,bg:C.orgbg,fg:C.org};
@@ -18,14 +18,14 @@ async function photoBlobToData(blob){
   if(!blob) return null;
   const bmp=await createImageBitmap(blob);
   const W=1000,H=750; const cv=document.createElement('canvas');cv.width=W;cv.height=H;
-  const g=cv.getContext('2d'); g.fillStyle='#EEF2F1'; g.fillRect(0,0,W,H);
+  const g=cv.getContext('2d'); g.fillStyle='#EEF0F3'; g.fillRect(0,0,W,H);
   const sc=Math.min(W/bmp.width,H/bmp.height); const w=bmp.width*sc,h=bmp.height*sc;
   g.drawImage(bmp,(W-w)/2,(H-h)/2,w,h);
   return cv.toDataURL('image/jpeg',.8);
 }
 
 async function renderReportPDF(jsPDF,R,getPhoto){
-  const biz=R.biz||{}; const bizName=biz.biz||'TwoHome Services';
+  const biz=R.biz||{}; const bizName=biz.biz||'Hearth Home Watch & Concierge';
   const doc=new jsPDF({unit:'pt',format:'letter'}); const W=612,H=792,M=46,CW=W-2*M, BOT=H-56;
   let y=0;
   const fill=c=>doc.setFillColor(c), col=c=>doc.setTextColor(c), draw=c=>doc.setDrawColor(c);

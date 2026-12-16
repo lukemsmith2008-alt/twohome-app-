@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="TwoHome Team">
+<meta name="apple-mobile-web-app-title" content="Hearth Team">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest-team.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icons/favicon-64.png">
-<meta name="theme-color" content="#0E2F38">
-<title>TwoHome Field App (Pilot)</title>
+<meta name="theme-color" content="#1A2230">
+<title>Hearth Team</title>
 <style>
-:root{--dark:#0E2F38;--sand:#F6F2EA;--mist:#E7EFEC;--card:#FCFBF8;--line:#DCD6CB;--txt:#1C2B30;--mut:#55666B;--teal:#1D6B76;--org:#B8541C;--orgbg:#FFF1E6;--red:#B42318;--redbg:#FDECEA;--green:#1E7B4F;--greenbg:#E6F4EC}
+:root{--dark:#1A2230;--sand:#F4F5F2;--mist:#E6E9EE;--card:#FCFCFA;--line:#D3D2CA;--txt:#1E2533;--mut:#566070;--teal:#2B5876;--org:#B8541C;--orgbg:#FFF1E6;--red:#B42318;--redbg:#FDECEA;--green:#1E7B4F;--greenbg:#E6F4EC}
 *{box-sizing:border-box}
-body{margin:0;background:#D9D4CA;font-family:-apple-system,Inter,Segoe UI,Roboto,Arial,sans-serif;color:var(--txt);-webkit-text-size-adjust:100%}
+body{margin:0;background:#DADCE0;font-family:-apple-system,Inter,Segoe UI,Roboto,Arial,sans-serif;color:var(--txt);-webkit-text-size-adjust:100%}
 button,input,textarea,select{font:inherit;color:inherit}
 .shell{max-width:520px;margin:0 auto;min-height:100vh;background:var(--sand)}
 header.top{background:var(--dark);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 18px 14px;position:sticky;top:0;z-index:5}
 header.top h1{font-size:19px;margin:0;font-weight:700}
-header.top p{margin:4px 0 0;font-size:13px;color:#A9C4C8}
+header.top p{margin:4px 0 0;font-size:13px;color:#C3CDD8}
 .back{background:none;border:none;color:#fff;font-size:15px;padding:6px 0;cursor:pointer;min-height:40px}
 main{padding:14px 14px 110px}
 nav.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:var(--card);border-top:1px solid var(--line);display:flex;z-index:6;padding-bottom:env(safe-area-inset-bottom)}
@@ -35,7 +35,7 @@ nav.tabs svg{width:22px;height:22px}
 .b-urgent{background:var(--redbg);color:var(--red)}.b-soon{background:var(--orgbg);color:var(--org)}
 h2.sec{font-size:13px;letter-spacing:1px;color:var(--teal);margin:18px 2px 8px;text-transform:uppercase}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:999px;padding:12px 18px;font-weight:600;font-size:15px;cursor:pointer;min-height:46px;text-decoration:none}
-.btn-pri{background:var(--org);color:#fff}.btn-dark{background:var(--dark);color:#fff}.btn-out{background:transparent;border:2px solid var(--dark);color:var(--dark)}
+.btn-pri{background:#F2C46D;color:var(--dark)}.btn-dark{background:var(--dark);color:#fff}.btn-out{background:transparent;border:2px solid var(--dark);color:var(--dark)}
 .btn-sm{padding:8px 14px;min-height:38px;font-size:13.5px}
 .btn-block{width:100%}.btn:disabled{opacity:.45;cursor:not-allowed}
 .btn-danger{background:transparent;border:2px solid var(--red);color:var(--red)}
@@ -53,7 +53,7 @@ textarea,input[type=text],input[type=tel],input[type=email],input[type=number],s
 .photos{display:flex;gap:8px;flex-wrap:wrap}
 .ph{width:72px;height:72px;border-radius:10px;object-fit:cover;background:var(--mist);display:block;border:1px solid var(--line)}
 .thumb{position:relative;border:none;padding:0;background:none;cursor:pointer}
-.thumb .tag{position:absolute;left:4px;top:4px;background:rgba(14,47,56,.85);color:#fff;font-size:9px;font-weight:700;padding:2px 5px;border-radius:5px}
+.thumb .tag{position:absolute;left:4px;top:4px;background:rgba(26,34,48,.85);color:#fff;font-size:9px;font-weight:700;padding:2px 5px;border-radius:5px}
 .thumb .x{position:absolute;right:-6px;top:-6px;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font-size:13px;line-height:24px;text-align:center;font-weight:700}
 .addph{width:72px;height:72px;border-radius:10px;border:1.5px dashed var(--teal);display:flex;align-items:center;justify-content:center;color:var(--teal);font-size:12px;font-weight:600;cursor:pointer;text-align:center}
 .addph input{display:none}
@@ -73,8 +73,8 @@ textarea,input[type=text],input[type=tel],input[type=email],input[type=number],s
 .lb button.del{background:var(--red);color:#fff}
 /* report */
 .rep-head{background:var(--dark);color:#fff;border-radius:14px;padding:18px;margin-bottom:12px}
-.rep-head h2{margin:6px 0;font-size:21px}.rep-head p{margin:0;color:#C9D8DA;font-size:13.5px;line-height:1.5}
-.score{display:flex;gap:10px;margin-top:12px}.score div{flex:1;background:#163E49;border-radius:10px;padding:10px;text-align:center;font-size:12px;color:#C9D8DA}.score b{display:block;font-size:22px;color:#fff}
+.rep-head h2{margin:6px 0;font-size:21px}.rep-head p{margin:0;color:#C3CDD8;font-size:13.5px;line-height:1.5}
+.score{display:flex;gap:10px;margin-top:12px}.score div{flex:1;background:#232D3D;border-radius:10px;padding:10px;text-align:center;font-size:12px;color:#C3CDD8}.score b{display:block;font-size:22px;color:#fff}
 .rec{background:var(--orgbg);border:1px solid #E9B48F;border-radius:12px;padding:12px;margin-bottom:10px}.rec.urg{background:var(--redbg);border-color:#F1A7A0}
 .rec h4{margin:0 0 4px;font-size:15px}.rec p{margin:0 0 8px;font-size:14px;line-height:1.45}
 .gal{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -503,7 +503,7 @@ async function dbDel(store,key){return new Promise((res)=>{const t=DB.transactio
 async function dbAll(store){return new Promise((res)=>{const out={};const r=DB.transaction(store).objectStore(store).openCursor();r.onsuccess=()=>{const c=r.result;if(c){out[c.key]=c.value;c.continue();}else res(out);};});}
 
 /* ================= Data ================= */
-let D={settings:{biz:'TwoHome Services',me:'',phone:'',email:''},homes:[],visits:[]};
+let D={settings:{biz:'Hearth Home Watch & Concierge',me:'',phone:'',email:''},homes:[],visits:[]};
 const URLS={}; // photo id -> object URL
 const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
 async function save(){await dbPut('kv','data',D);try{schedulePush();}catch(e){}}
@@ -629,7 +629,7 @@ function vReport(){
   const allP=[...v.proof.arrival,...v.items.flatMap(i=>i.photos),...v.proof.walk,...v.proof.departure];
   const img=p=>URLS[p.id]?`<img src="${URLS[p.id]}" alt="Photo">`:'';
   return topbar('Client report',`${h.client} · ${dfmt(v.date)}`,'toVisit')+`<main>
-  <div class="rep-head"><span class="badge" style="background:#F0A374;color:var(--dark)">${esc(st.biz.toUpperCase())} · VISIT REPORT</span>
+  <div class="rep-head"><span class="badge" style="background:#F2C46D;color:var(--dark)">${esc(st.biz.toUpperCase())} · VISIT REPORT</span>
    <h2>${esc(h.address)}</h2><p>${dfmt(v.date)} · Arrived ${v.started} · Left ${v.finished}${(v.by||st.me)?`<br>Checked by ${esc(v.by||st.me)}`:''} · ${allP.length} time-stamped photos</p>
    <div class="score"><div><b>${ok.length+done.length}</b>All good</div><div><b>${done.length}</b>Serviced</div><div><b>${fl.length}</b>Need attention</div></div></div>
   <div class="card"><p style="margin:0;font-size:15px;line-height:1.55">${fl.some(i=>i.status==='urgent')?'<b>Action needed:</b> we found an urgent issue and will call you.':fl.length?`<b>Your home is secure.</b> We noticed ${fl.length} thing${fl.length>1?'s':''} that will need attention soon. Reply YES and we'll take care of ${fl.length>1?'them':'it'}.`:'<b>Your home is secure and everything checked out.</b>'}</p></div>
@@ -680,12 +680,12 @@ async function photoData(id){
   const r=await dbGet('photos',id); if(!r) return null;
   const bmp=await createImageBitmap(r.blob);
   const W=1000,H=750; const cv=document.createElement('canvas');cv.width=W;cv.height=H;
-  const g=cv.getContext('2d'); g.fillStyle='#EEF2F1'; g.fillRect(0,0,W,H);
+  const g=cv.getContext('2d'); g.fillStyle='#EEF0F3'; g.fillRect(0,0,W,H);
   const sc=Math.min(W/bmp.width,H/bmp.height); const w=bmp.width*sc,h=bmp.height*sc;
   g.drawImage(bmp,(W-w)/2,(H-h)/2,w,h);
   return cv.toDataURL('image/jpeg',.8);
 }
-const C={dark:'#0E2F38',teal:'#1D6B76',org:'#B8541C',orgbg:'#FFF1E6',red:'#B42318',redbg:'#FDECEA',green:'#1E7B4F',greenbg:'#E6F4EC',mist:'#E7EFEC',line:'#DCD6CB',txt:'#1C2B30',mut:'#55666B',sand:'#F6F2EA',peach:'#F0A374',pale:'#C9D8DA'};
+const C={dark:'#1A2230',teal:'#2B5876',org:'#B8541C',orgbg:'#FFF1E6',red:'#B42318',redbg:'#FDECEA',green:'#1E7B4F',greenbg:'#E6F4EC',mist:'#E6E9EE',line:'#D3D2CA',txt:'#1E2533',mut:'#566070',sand:'#F4F5F2',peach:'#F2C46D',pale:'#C3CDD8'};
 function nextVisit(v,h){const d={weekly:7,concierge:7,twohome:7,biweekly:14,monthly:30}[h.plan];if(!d)return '';const n=new Date(v.date);n.setDate(n.getDate()+d);return n.toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'});}
 function duration(v){if(!v.startISO||!v.finishISO)return '';const m=Math.max(1,Math.round((new Date(v.finishISO)-new Date(v.startISO))/60000));return m<60?`${m} min`:`${Math.floor(m/60)} hr ${m%60} min`;}
 function headline(v){const fl=flagged(v);if(fl.some(i=>i.status==='urgent'))return {t:'Action needed',s:'We found an urgent issue at your home and will call you to discuss next steps.',bg:C.redbg,fg:C.red};
@@ -821,13 +821,13 @@ let LOCKED=false, PINBUF='', LAST_HIDDEN=0;
 async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('twohome:'+t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
 function vLock(){
   const dots=[0,1,2,3,4,5].slice(0,Math.max(4,PINBUF.length)).map(i=>`<span style="width:14px;height:14px;border-radius:50%;display:inline-block;margin:0 6px;background:${i<PINBUF.length?'#fff':'transparent'};border:2px solid #fff"></span>`).join('');
-  const k=n=>`<button data-act="pin" data-v="${n}" style="width:76px;height:76px;border-radius:50%;border:none;background:#163E49;color:#fff;font-size:28px;font-weight:600;cursor:pointer" aria-label="${n==='del'?'Delete':n}">${n==='del'?'⌫':n}</button>`;
+  const k=n=>`<button data-act="pin" data-v="${n}" style="width:76px;height:76px;border-radius:50%;border:none;background:#232D3D;color:#fff;font-size:28px;font-weight:600;cursor:pointer" aria-label="${n==='del'?'Delete':n}">${n==='del'?'⌫':n}</button>`;
   return `<div style="min-height:100vh;background:var(--dark);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:24px">
-   <div style="text-align:center"><p style="margin:0;color:#F0A374;font-weight:700;letter-spacing:1.5px;font-size:13px">${esc(D.settings.biz.toUpperCase())}</p><h1 style="margin:8px 0 0;font-size:22px">Enter your PIN</h1></div>
+   <div style="text-align:center"><p style="margin:0;color:#F2C46D;font-weight:700;letter-spacing:1.5px;font-size:13px">${esc(D.settings.biz.toUpperCase())}</p><h1 style="margin:8px 0 0;font-size:22px">Enter your PIN</h1></div>
    <div aria-live="polite">${dots}</div>
    <div style="display:grid;grid-template-columns:repeat(3,76px);gap:16px">${[1,2,3,4,5,6,7,8,9].map(k).join('')}<span></span>${k(0)}${k('del')}</div>
    <button data-act="pinok" class="btn btn-pri" style="min-width:200px">Unlock</button>
-   <p style="font-size:12.5px;color:#A9C4C8;max-width:300px;text-align:center;line-height:1.5">Forgot your PIN? It can't be recovered. Reinstalling the app and restoring a backup is the only way back in.</p></div>`;
+   <p style="font-size:12.5px;color:#C3CDD8;max-width:300px;text-align:center;line-height:1.5">Forgot your PIN? It can't be recovered. Reinstalling the app and restoring a backup is the only way back in.</p></div>`;
 }
 document.addEventListener('visibilitychange',()=>{ if(!D.settings.pinHash) return;
   if(document.hidden) LAST_HIDDEN=Date.now(); else if(LAST_HIDDEN&&Date.now()-LAST_HIDDEN>5*60*1000){LOCKED=true;PINBUF='';render();} });
@@ -943,8 +943,8 @@ async function readRecoveryLink(){
 function vLogin(){
   if(AUTH.mode==='forgot'||AUTH.mode==='newpw'){const f=AUTH.mode==='forgot';
     return `<div style="min-height:100vh;background:var(--dark);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:28px;gap:18px">
-    <div><p style="margin:0;color:#F0A374;font-weight:700;letter-spacing:1.5px;font-size:13px">${esc((D.settings.biz||'TwoHome Services').toUpperCase())}</p><h1 style="margin:8px 0 0;font-size:26px">${f?'Reset your password':'Choose a new password'}</h1>
-    <p style="color:#C9D8DA;font-size:14px;line-height:1.5;margin:8px 0 0">${f?'Enter your team email. We\'ll email you a link to choose a new password.':'At least 8 characters.'}</p></div>
+    <div><p style="margin:0;color:#F2C46D;font-weight:700;letter-spacing:1.5px;font-size:13px">${esc((D.settings.biz||'Hearth Home Watch & Concierge').toUpperCase())}</p><h1 style="margin:8px 0 0;font-size:26px">${f?'Reset your password':'Choose a new password'}</h1>
+    <p style="color:#C3CDD8;font-size:14px;line-height:1.5;margin:8px 0 0">${f?'Enter your team email. We\'ll email you a link to choose a new password.':'At least 8 characters.'}</p></div>
     <div style="background:var(--card);color:var(--txt);border-radius:16px;padding:18px">
     ${f?`<label class="f" for="au-email" style="margin-top:0">Email</label><input id="au-email" type="email" autocomplete="email" value="${esc(AUTH.email||'')}">`
       :`<label class="f" for="au-pass" style="margin-top:0">New password</label><input id="au-pass" type="password" autocomplete="new-password"><label class="f" for="au-pass2">Confirm new password</label><input id="au-pass2" type="password" autocomplete="new-password">
@@ -953,8 +953,8 @@ function vLogin(){
     <button class="btn btn-pri btn-block" style="margin-top:14px" data-act="${f?'sendreset':'setpw'}">${f?'Email me a reset link':'Save new password'}</button>
     ${f?`<button class="btn btn-block" style="margin-top:6px;background:none;color:var(--teal)" data-act="tosignin">Back to sign in</button>`:''}</div></div>`;}
   return `<div style="min-height:100vh;background:var(--dark);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:28px;gap:18px">
-  <div><p style="margin:0;color:#F0A374;font-weight:700;letter-spacing:1.5px;font-size:13px">${esc((D.settings.biz||'TwoHome Services').toUpperCase())}</p><h1 style="margin:8px 0 0;font-size:26px">${AUTH.mode==='in'?'Sign in':'Create your account'}</h1>
-  <p style="color:#C9D8DA;font-size:14px;line-height:1.5;margin:8px 0 0">${AUTH.mode==='in'?'Use the email and password for your team account.':'Use the email your team owner added. Choose a password of at least 8 characters.'}</p></div>
+  <div><p style="margin:0;color:#F2C46D;font-weight:700;letter-spacing:1.5px;font-size:13px">${esc((D.settings.biz||'Hearth Home Watch & Concierge').toUpperCase())}</p><h1 style="margin:8px 0 0;font-size:26px">${AUTH.mode==='in'?'Sign in':'Create your account'}</h1>
+  <p style="color:#C3CDD8;font-size:14px;line-height:1.5;margin:8px 0 0">${AUTH.mode==='in'?'Use the email and password for your team account.':'Use the email your team owner added. Choose a password of at least 8 characters.'}</p></div>
   <div style="background:var(--card);color:var(--txt);border-radius:16px;padding:18px">
    <label class="f" for="au-email" style="margin-top:0">Email</label><input id="au-email" type="email" autocomplete="email" value="${esc(AUTH.email||'')}">
    <label class="f" for="au-pass">Password</label><input id="au-pass" type="password" autocomplete="${AUTH.mode==='in'?'current-password':'new-password'}">
@@ -964,16 +964,16 @@ function vLogin(){
    <button class="btn btn-pri btn-block" style="margin-top:14px" data-act="auth">${AUTH.mode==='in'?'Sign in':'Create account'}</button>
    ${AUTH.mode==='in'?`<button class="btn btn-block" style="margin-top:6px;background:none;color:var(--teal)" data-act="forgot">Forgot your password?</button>`:''}
    <button class="btn btn-block" style="margin-top:6px;background:none;color:var(--teal)" data-act="authmode">${AUTH.mode==='in'?'New team member? Create an account':'Already have an account? Sign in'}</button></div>
-  ${!navigator.onLine?'<p style="color:#F0A374;font-size:14px">You are offline. Connect to the internet to sign in.</p>':''}
-  <button class="btn btn-block" style="background:none;color:#C9D8DA;border:2px solid #5E8790" data-act="export">Download a backup of this phone's data</button></div>`;
+  ${!navigator.onLine?'<p style="color:#F2C46D;font-size:14px">You are offline. Connect to the internet to sign in.</p>':''}
+  <button class="btn btn-block" style="background:none;color:#C3CDD8;border:2px solid #5A6A80" data-act="export">Download a backup of this phone's data</button></div>`;
 }
 function vNotTeam(){
   return `<div style="min-height:100vh;background:var(--dark);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:28px;gap:16px">
-  <h1 style="margin:0;font-size:24px">This is the team app</h1><p style="color:#C9D8DA;line-height:1.55;margin:0">You're signed in as <b>${esc(USER.email)}</b>.</p>
+  <h1 style="margin:0;font-size:24px">This is the team app</h1><p style="color:#C3CDD8;line-height:1.55;margin:0">You're signed in as <b>${esc(USER.email)}</b>.</p>
   <div style="background:var(--card);color:var(--txt);border-radius:16px;padding:16px"><b>Are you a client?</b><p style="margin:6px 0 12px;line-height:1.5">Your reports and photos are in the client portal. Use the same email and password there.</p><a class="btn btn-pri btn-block" href="portal.html">Open the client portal</a></div>
-  <p style="color:#C9D8DA;line-height:1.55;margin:0"><b>Team member?</b> Ask the owner to add this email in <b>Settings › Team</b>, then tap "Check again."</p>
-  ${SYNC_ERR?`<p style="color:#F0A374;font-size:13px">Details: ${esc(SYNC_ERR)}</p>`:''}
-  <button class="btn btn-pri" data-act="recheck">Check again</button><button class="btn" style="background:none;color:#C9D8DA;border:2px solid #5E8790" data-act="export">Download a backup of this phone's data</button><button class="btn" style="background:none;color:#fff;border:2px solid #5E8790" data-act="signout">Sign out</button></div>`;
+  <p style="color:#C3CDD8;line-height:1.55;margin:0"><b>Team member?</b> Ask the owner to add this email in <b>Settings › Team</b>, then tap "Check again."</p>
+  ${SYNC_ERR?`<p style="color:#F2C46D;font-size:13px">Details: ${esc(SYNC_ERR)}</p>`:''}
+  <button class="btn btn-pri" data-act="recheck">Check again</button><button class="btn" style="background:none;color:#C3CDD8;border:2px solid #5A6A80" data-act="export">Download a backup of this phone's data</button><button class="btn" style="background:none;color:#fff;border:2px solid #5A6A80" data-act="signout">Sign out</button></div>`;
 }
 async function doAuth(){
   const email=$('#au-email').value.trim(), pw=$('#au-pass').value; AUTH.email=email;
@@ -1141,7 +1141,7 @@ function completeApptFor(v){ensureSched();const a=D.appts.find(x=>x.visitId===v.
 
 /* ================= CLIENT PORTAL PUBLISHING (Phase 3) ================= */
 const PORTAL_URL=location.origin+location.pathname.replace(/[^/]*$/,'')+'portal.html';
-function bizInfo(){const s=D.settings;return {biz:s.biz||'TwoHome Services',phone:s.phone||'',email:s.email||'',payLink:s.payLink||'',autopayLink:s.autopayLink||''};}
+function bizInfo(){const s=D.settings;return {biz:s.biz||'Hearth Home Watch & Concierge',phone:s.phone||'',email:s.email||'',payLink:s.payLink||'',autopayLink:s.autopayLink||''};}
 function reportSnapshot(v){
   const h=home(v.homeId)||{}; const P=a=>(a||[]).map(p=>({id:p.id,time:p.time||'',tag:p.tag||''}));
   return {visitId:v.id,date:v.date,started:v.started,finished:v.finished,by:v.by||'',address:h.address||'',client:h.client||'',plan:PLANS[h.plan]||'',
@@ -1215,7 +1215,7 @@ function portalEditor(h){
 }
 async function sharePortal(hid){
   const h=home(hid)||DRAFT; const first=(h.client||'').split(/[ &,]/)[0];
-  const text=`Hi ${first}, you can now see all of your home watch reports and photos anytime here: ${PORTAL_URL}\n\nTap "First time here? Create your account" and use this email: ${(h.clientEmails||'').split(',')[0].trim()}\n\n- ${D.settings.biz||'TwoHome Services'}`;
+  const text=`Hi ${first}, you can now see all of your home watch reports and photos anytime here: ${PORTAL_URL}\n\nTap "First time here? Create your account" and use this email: ${(h.clientEmails||'').split(',')[0].trim()}\n\n- ${D.settings.biz||'Hearth Home Watch & Concierge'}`;
   try{ if(navigator.share) await navigator.share({text,title:'Your home watch portal'}); else {await navigator.clipboard.writeText(text);toast('Message copied');} }catch(e){}
 }
 
@@ -1278,7 +1278,7 @@ async function exportAll(){
   const ph=await dbAll('photos'); const photos={};
   for(const [k,v] of Object.entries(ph)){photos[k]={time:v.time,label:v.label,data:await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(v.blob);})};}
   const blob=new Blob([JSON.stringify({v:1,data:D,photos})],{type:'application/json'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`twohome-backup-${new Date().toISOString().slice(0,10)}.json`;document.body.appendChild(a);a.click();a.remove();
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`hearth-backup-${new Date().toISOString().slice(0,10)}.json`;document.body.appendChild(a);a.click();a.remove();
 }
 async function importAll(file){
   const j=JSON.parse(await file.text()); if(!j.data) throw new Error('bad');
@@ -1414,6 +1414,7 @@ document.addEventListener('change',async e=>{
 (async function init(){
   try{
     DB=await idb(); const saved=await dbGet('kv','data'); if(saved) D=saved; ensureBilling(); ensureSched();
+    if(D.settings&&(!D.settings.biz||D.settings.biz==='TwoHome Services')){D.settings.biz='Hearth Home Watch & Concierge';save();} // brand change: TwoHome -> Hearth
     const ph=await dbAll('photos'); for(const [k,v] of Object.entries(ph)) URLS[k]=URL.createObjectURL(v.blob);
     if(navigator.storage&&navigator.storage.persist) navigator.storage.persist();
   }catch(e){ document.body.insertAdjacentHTML('afterbegin','<p style="background:#FDECEA;padding:12px;margin:0">This browser can\'t save data here. Open the app from its web address (not as a file) in Safari or Chrome.</p>'); DB=null; }

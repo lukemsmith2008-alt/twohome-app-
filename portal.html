@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0E2F38">
+<meta name="theme-color" content="#1A2230">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="TwoHome">
+<meta name="apple-mobile-web-app-title" content="Hearth">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest-portal.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icons/favicon-64.png">
-<title>Your Home Watch Portal</title>
+<title>Hearth | Client portal</title>
 <style>
-:root{--dark:#0E2F38;--sand:#F6F2EA;--mist:#E7EFEC;--card:#FCFBF8;--line:#DCD6CB;--txt:#1C2B30;--mut:#55666B;--teal:#1D6B76;--org:#B8541C;--orgbg:#FFF1E6;--red:#B42318;--redbg:#FDECEA;--green:#1E7B4F;--greenbg:#E6F4EC;--peach:#F0A374}
+:root{--dark:#1A2230;--sand:#F4F5F2;--mist:#E6E9EE;--card:#FCFCFA;--line:#D3D2CA;--txt:#1E2533;--mut:#566070;--teal:#2B5876;--org:#B8541C;--orgbg:#FFF1E6;--red:#B42318;--redbg:#FDECEA;--green:#1E7B4F;--greenbg:#E6F4EC;--peach:#F2C46D}
 *{box-sizing:border-box}
 body{margin:0;background:var(--sand);font-family:-apple-system,Inter,Segoe UI,Roboto,Arial,sans-serif;color:var(--txt);font-size:17px;-webkit-text-size-adjust:100%}
 button,input{font:inherit}
@@ -21,13 +21,13 @@ button,input{font:inherit}
 header{background:var(--dark);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 20px 20px}
 header .k{margin:0;color:var(--peach);font-weight:700;letter-spacing:1.5px;font-size:13px}
 header h1{margin:6px 0 0;font-size:24px;line-height:1.2}
-header p{margin:6px 0 0;color:#C9D8DA;font-size:15px}
+header p{margin:6px 0 0;color:#C3CDD8;font-size:15px}
 .back{background:none;border:none;color:#fff;font-size:16px;padding:6px 0;margin-bottom:6px;cursor:pointer;min-height:44px}
 main{padding:16px 16px 60px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
 h2{font-size:14px;letter-spacing:1px;color:var(--teal);text-transform:uppercase;margin:22px 4px 10px}
 .btn{display:inline-flex;align-items:center;justify-content:center;border:none;border-radius:999px;padding:13px 20px;font-weight:600;font-size:16px;cursor:pointer;min-height:48px;text-decoration:none}
-.pri{background:var(--org);color:#fff}.dark{background:var(--dark);color:#fff}.out{background:#fff;border:2px solid var(--dark);color:var(--dark)}.block{width:100%}
+.pri{background:#F2C46D;color:var(--dark)}.dark{background:var(--dark);color:#fff}.out{background:#fff;border:2px solid var(--dark);color:var(--dark)}.block{width:100%}
 label{display:block;font-weight:600;font-size:15px;margin:12px 0 6px}
 input{width:100%;border:1px solid #A9B4B6;border-radius:12px;padding:12px 14px;font-size:17px;background:#fff}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -41,7 +41,7 @@ input{width:100%;border:1px solid #A9B4B6;border-radius:12px;padding:12px 14px;f
 .gal{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .gal figure{margin:0}.gal img,.ph{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:var(--mist);display:block;border:1px solid var(--line)}
 figcaption{font-size:13px;color:var(--mut);margin-top:4px}
-.score{display:flex;gap:10px;margin-top:14px}.score div{flex:1;background:#163E49;border-radius:12px;padding:10px;text-align:center;font-size:13px;color:#C9D8DA}.score b{display:block;font-size:24px;color:#fff}
+.score{display:flex;gap:10px;margin-top:14px}.score div{flex:1;background:#232D3D;border-radius:12px;padding:10px;text-align:center;font-size:13px;color:#C3CDD8}.score b{display:block;font-size:24px;color:#fff}
 ul.list{list-style:none;margin:0;padding:0}ul.list li{padding:9px 0;border-top:1px solid var(--line);font-size:16px}ul.list li:first-child{border-top:none}
 .ok{color:var(--green);font-weight:700}
 .note{color:var(--mut);font-size:14px;line-height:1.5}
@@ -117,14 +117,14 @@ async function readRecoveryLink(){
     if(error){P.mode='forgot';P.msg='That reset link has expired. Enter your email to get a new one.';}else{P.mode='newpw';P.msg='';}}
 }
 function vForgot(){
-  return `<header><p class="k">HOME WATCH PORTAL</p><h1>Reset your password</h1><p>Enter the email you use to sign in. We'll email you a link to choose a new password.</p></header>
+  return `<header><p class="k">HEARTH CLIENT PORTAL</p><h1>Reset your password</h1><p>Enter the email you use to sign in. We'll email you a link to choose a new password.</p></header>
   <main><div class="card"><label for="em">Email</label><input id="em" type="email" autocomplete="email" value="${esc(P.email)}">
   ${P.msg?`<p style="color:${P.ok?'var(--green)':'var(--red)'};margin:12px 0 0">${esc(P.msg)}</p>`:''}
   <button class="btn pri block" style="margin-top:16px" data-act="sendreset">Email me a reset link</button>
   <button class="btn block" style="background:none;color:var(--teal);margin-top:6px" data-act="tosignin">Back to sign in</button></div></main>`;
 }
 function vNewPw(){
-  return `<header><p class="k">HOME WATCH PORTAL</p><h1>Choose a new password</h1><p>At least 8 characters.</p></header>
+  return `<header><p class="k">HEARTH CLIENT PORTAL</p><h1>Choose a new password</h1><p>At least 8 characters.</p></header>
   <main><div class="card"><label for="pw">New password</label><input id="pw" type="password" autocomplete="new-password"><label for="pw2">Confirm new password</label><input id="pw2" type="password" autocomplete="new-password">
   <button type="button" data-act="showpw" style="background:none;border:none;color:var(--teal);font-weight:600;padding:8px 0;min-height:44px;cursor:pointer;font-size:16px">Show password</button>
   ${P.msg?`<p style="color:var(--red);margin:12px 0 0">${esc(P.msg)}</p>`:''}
@@ -133,7 +133,7 @@ function vNewPw(){
 function vLogin(){
   if(P.mode==='forgot') return vForgot();
   if(P.mode==='newpw') return vNewPw();
-  return `<header><p class="k">HOME WATCH PORTAL</p><h1>${P.mode==='in'?'Sign in to see your home':'Create your account'}</h1><p>${P.mode==='in'?'Use the email and password you set up.':'Use the email address your home watch team has on file, and choose a password (at least 8 characters).'}</p></header>
+  return `<header><p class="k">HEARTH CLIENT PORTAL</p><h1>${P.mode==='in'?'Sign in to see your home':'Create your account'}</h1><p>${P.mode==='in'?'Use the email and password you set up.':'Use the email address your home watch team has on file, and choose a password (at least 8 characters).'}</p></header>
   <main><div class="card"><label for="em">Email</label><input id="em" type="email" autocomplete="email" value="${esc(P.email)}"><label for="pw">Password</label><input id="pw" type="password" autocomplete="${P.mode==='in'?'current-password':'new-password'}">
   ${P.mode==='up'?`<label for="pw2">Confirm password</label><input id="pw2" type="password" autocomplete="new-password">`:''}
   <button type="button" data-act="showpw" style="background:none;border:none;color:var(--teal);font-weight:600;padding:8px 0;min-height:44px;cursor:pointer;font-size:16px">Show password</button>
@@ -143,7 +143,7 @@ function vLogin(){
   <button class="btn block" style="background:none;color:var(--teal);margin-top:6px" data-act="mode">${P.mode==='in'?'First time here? Create your account':'Already have an account? Sign in'}</button></div></main>`;
 }
 function vHomeList(){
-  return `<header><p class="k">HOME WATCH PORTAL</p><h1>Your homes</h1><p>${esc(P.user.email)}</p></header><main>
+  return `<header><p class="k">HEARTH CLIENT PORTAL</p><h1>Your homes</h1><p>${esc(P.user.email)}</p></header><main>
   ${P.homeIds.map(hid=>{const r=reports(hid)[0];const pend=reports(hid).flatMap(x=>flaggedOf(x).filter(i=>!answerFor(x,i.id))).length+upDue(hid).length;return `<button class="item" data-act="home" data-v="${hid}"><div class="row"><h3>${esc(addrOf(hid))}</h3>${pend?`<span class="badge b-soon">${pend} TO REVIEW</span>`:''}</div><p>${r?'Last visit '+dfmt(r.data.date):'No reports yet'}</p></button>`;}).join('')}
   <button class="btn out block" data-act="signout" style="margin-top:20px">Sign out</button></main>`;
 }
@@ -207,7 +207,7 @@ const wKey=()=>'th-welcomed-'+(P.user&&P.user.email||'').toLowerCase();
 const welcomed=()=>{try{return localStorage.getItem(wKey())==='1';}catch(e){return true;}};
 const setWelcomed=()=>{try{localStorage.setItem(wKey(),'1');}catch(e){}};
 function vWelcome(){
-  const d=P.docs.find(x=>x.data&&x.data.biz)||{}, b=(d.data&&d.data.biz)||{}, biz=b.biz||'TwoHome Services';
+  const d=P.docs.find(x=>x.data&&x.data.biz)||{}, b=(d.data&&d.data.biz)||{}, biz=b.biz||'Hearth Home Watch & Concierge';
   const client=(P.docs.find(x=>x.data&&x.data.client)||{data:{}}).data.client;
   const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
   const step=(n,t,s)=>`<div style="display:flex;gap:14px;align-items:flex-start;padding:14px 0;${n>1?'border-top:1px solid var(--line)':''}"><div style="flex:none;width:34px;height:34px;border-radius:50%;background:var(--peach);color:var(--dark);font-weight:700;display:flex;align-items:center;justify-content:center">${n}</div><div><b style="font-size:17px">${t}</b><p class="note" style="margin:4px 0 0;line-height:1.5">${s}</p></div></div>`;
@@ -227,7 +227,7 @@ function render(){
   if(!sb) h=`<main><div class="card">The portal can't load right now. Please check your internet connection and refresh.</div></main>`;
   else if(P.loading) h=`<main><p class="note">Loading…</p></main>`;
   else if(!P.user) h=vLogin();
-  else if(!P.homeIds.length) h=`<header><p class="k">HOME WATCH PORTAL</p><h1>Almost there</h1><p>${esc(P.user.email)}</p></header><main><div class="card"><p style="margin:0;line-height:1.55">We couldn't find a home linked to this email yet. Please contact your home watch team and make sure they have this exact email address on file.</p>${P.err?`<p class="note" style="margin:10px 0 0">Technical detail for your team: ${esc(P.err)}</p>`:''}<button class="btn dark" style="margin-top:14px" data-act="reload">Check again</button></div><button class="btn out block" data-act="signout">Sign out</button></main>`;
+  else if(!P.homeIds.length) h=`<header><p class="k">HEARTH CLIENT PORTAL</p><h1>Almost there</h1><p>${esc(P.user.email)}</p></header><main><div class="card"><p style="margin:0;line-height:1.55">We couldn't find a home linked to this email yet. Please contact your home watch team and make sure they have this exact email address on file.</p>${P.err?`<p class="note" style="margin:10px 0 0">Technical detail for your team: ${esc(P.err)}</p>`:''}<button class="btn dark" style="margin-top:14px" data-act="reload">Check again</button></div><button class="btn out block" data-act="signout">Sign out</button></main>`;
   else if(P.view==='welcome'||!welcomed()) h=vWelcome();
   else if(P.view==='report') h=vReport(); else if(P.view==='stmt') h=vStmt();
   else if(P.view==='home'&&P.homeId) h=vHome(); else h=vHomeList();
