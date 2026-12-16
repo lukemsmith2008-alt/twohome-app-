@@ -140,10 +140,10 @@ def addons():
 
 
 FAQ = [
-    ('What does a visit include?', 'We walk through the inside and outside of your home using a checklist we build with you: doors, windows and locks, signs of leaks, mold, pests or storm damage, the furnace or AC, the water heater and sump pump, running water, the thermostat, and anything specific to your house. Small upkeep like bulbs, filters and detector batteries is included.'),
+    ('What does a visit include?', 'We walk through the inside and outside of your home using a checklist we build with you: doors, windows and locks, signs of leaks, mold, pests or storm damage, the furnace or AC, the water heater and sump pump, running water, the thermostat, and anything specific to your house. Routine upkeep like bulbs, filters and detector batteries is included.'),
     ('How will I know you were there?', 'Every visit has time-stamped arrival and departure photos and a report in your client portal. Each report can be downloaded as a PDF for your records or your insurance company.'),
     ('What happens if you find a problem?', 'If it’s urgent, we call you right away. If we can’t reach you, we act within the emergency spending limit you set in your agreement. For anything that needs a licensed professional, you approve the vendor first, and we can meet them at the house.'),
-    ('Do you do repairs?', 'We take care of small upkeep. Plumbing, electrical, heating and cooling, and roofing work goes to licensed professionals you approve. You see every quote and every receipt.'),
+    ('Do you do repairs?', 'We take care of routine upkeep. Plumbing, electrical, heating and cooling, and roofing work goes to licensed professionals you approve. You see every quote and every receipt.'),
     ('What does the concierge service cover?', 'Errands, groceries before you arrive, letting in deliveries and service people, getting the house ready for guests, and seasonal help. You can add it by the hour or choose the Concierge plan.'),
     ('How are my keys and codes protected?', 'Keys are tagged with a code, never your name or address. Alarm and lockbox codes are never written on paper.'),
     ('Do I have to sign a long contract?', 'No. Plans are month to month and can be cancelled with notice.'),
@@ -157,10 +157,10 @@ def faq(items):
 
 # ---------------- Home ----------------
 page('index.html', 'Hearth | Home watch and concierge in Indianapolis',
-     'Hearth is a family-run home watch and concierge service in Indianapolis. We check your home while you’re away, handle the small things, and send a photo report after every visit.',
+     'Hearth is a family-run home watch and concierge service in Indianapolis. We look after your home while you’re away, catch problems early, and send a detailed report after every visit.',
      f'''<section class="hero"><div class="wrap">
  <h1>Someone’s keeping an eye on home</h1>
- <p class="lead">Hearth is a family-run home watch and concierge service in Indianapolis. While you’re away, we check your house against a checklist built around it, take care of the small things, and send you a photo report after every visit.</p>
+ <p class="lead">Hearth is a family-run home watch and concierge service in Indianapolis. While you’re away, we look after your house as carefully as if it were our own. We check it against a checklist built around it, catch problems before they become costly, and send you a detailed report after every visit.</p>
  <div class="ctas"><a class="btn lamp" href="contact.html">Book a free walk-through</a><a class="btn line" href="#yours">How we tailor every visit</a></div>
  </div>
  {STREET}
@@ -168,7 +168,7 @@ page('index.html', 'Hearth | Home watch and concierge in Indianapolis',
 
 <section class="band tight"><div class="wrap facts">
  <div><b>A checklist built around your home</b><span>You tell us what matters, and we check it on every visit</span></div>
- <div><b>A photo report after every visit</b><span>Time-stamped photos and notes in your own client portal</span></div>
+ <div><b>A detailed report after every visit</b><span>Time-stamped photos and notes in your own client portal</span></div>
  <div><b>The same family team every time</b><span>You’ll talk to an owner, and the same faces visit your home</span></div>
 </div></section>
 
@@ -253,7 +253,7 @@ page('index.html', 'Hearth | Home watch and concierge in Indianapolis',
 
 # ---------------- Home watch ----------------
 page('home-watch.html', 'Home watch | Hearth, Indianapolis',
-     'What a Hearth home watch visit includes: inside and outside checks, winter freeze protection, small upkeep and a photo report after every visit.',
+     'What a Hearth home watch visit includes: inside and outside checks, winter freeze protection, routine upkeep and a detailed report after every visit.',
      f'''<section class="pagehero"><div class="wrap">
  <h1>Home watch for the months you’re away</h1>
  <p class="lead">An empty house can’t call you when the furnace quits or a pipe starts to leak. We visit on a set schedule, check the whole house, and tell you exactly what we found.</p>
@@ -268,7 +268,7 @@ page('home-watch.html', 'Home watch | Hearth, Indianapolis',
   <div><h3>Inside</h3><ul><li>Every room walked through</li><li>Ceilings and walls checked for water stains</li><li>Signs of mold, pests or animals</li><li>Smoke and carbon monoxide detectors</li><li>Lights rotated so the house looks lived in</li></ul></div>
   <div><h3>Water</h3><ul><li>Faucets run and toilets flushed</li><li>Under every sink</li><li>Water heater and softener</li><li>Sump pump tested</li><li>Washer hoses and the main shutoff</li></ul></div>
   <div><h3>Heating and cooling</h3><ul><li>Furnace or AC running</li><li>Thermostat at your setting</li><li>Indoor temperature and humidity noted</li><li>Filter changed when due</li></ul></div>
-  <div><h3>Small upkeep, included</h3><ul><li>Light bulbs</li><li>Furnace and fridge filters</li><li>Detector batteries</li><li>Softener salt</li><li>Parts billed at cost</li></ul></div>
+  <div><h3>Routine upkeep, included</h3><ul><li>Light bulbs</li><li>Furnace and fridge filters</li><li>Detector batteries</li><li>Softener salt</li><li>Parts billed at cost</li></ul></div>
   <div><h3>Every time</h3><ul><li>Time-stamped arrival and departure photos</li><li>Photos of anything serviced or flagged</li><li>A report in your client portal</li><li>A downloadable PDF of each report</li></ul></div>
  </div>
 </div></section>
@@ -347,15 +347,15 @@ page('plans.html', 'Plans and pricing | Hearth, Indianapolis',
      'Hearth home watch plans from $119 a month, month to month, plus concierge add-ons and a founding-client discount.',
      f'''<section class="pagehero"><div class="wrap">
  <h1>Plans and pricing</h1>
- <p class="lead">Simple monthly plans, month to month. Every plan includes a checklist built around your home, a report after every visit and small upkeep, with parts at cost.</p>
+ <p class="lead">Simple monthly plans, month to month. Every plan includes a checklist built around your home, a report after every visit and routine upkeep, with parts at cost.</p>
 </div></section>
 
 <section class="band"><div class="wrap">
  <h2>Monthly plans</h2>
  {plans_table()}
  <div class="cols">
-  <div><b>Included in every plan</b><p>A free walk-through and photo inventory, your own checklist, time-stamped photo reports, upkeep reminders and a client portal.</p></div>
-  <div><b>Small upkeep, at cost</b><p>Bulbs, filters, detector batteries and softener salt are handled on visits. You only pay for the parts.</p></div>
+  <div><b>Included in every plan</b><p>A free walk-through and photo inventory, your own checklist, detailed reports with time-stamped photos, upkeep reminders and a client portal.</p></div>
+  <div><b>Routine upkeep, at cost</b><p>Bulbs, filters, detector batteries and softener salt are handled on visits. You only pay for the parts.</p></div>
   <div><b>Month to month</b><p>No long contracts. Change or pause your plan as your travel changes, and cancel with notice.</p></div>
  </div>
 </div></section>
@@ -387,7 +387,7 @@ page('about.html', 'About us | Hearth, Indianapolis',
  <div class="cols">
   <div><b>The same people every time</b><p>A small team visits your home, so we know what normal looks like and notice when something changes.</p></div>
   <div><b>Everything in writing</b><p>One clear agreement covers what each visit includes, how keys and codes are protected, and the emergency spending limit you set.</p></div>
-  <div><b>You approve the work</b><p>We handle small upkeep. Anything bigger goes to a licensed professional you approve, and you see every quote and receipt.</p></div>
+  <div><b>You approve the work</b><p>We handle routine upkeep. Anything bigger goes to a licensed professional you approve, and you see every quote and receipt.</p></div>
  </div>
 </div></section>
 
