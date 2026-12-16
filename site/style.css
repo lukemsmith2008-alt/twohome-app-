@@ -255,15 +255,12 @@ details p{color:var(--mute);padding:0 0 20px;max-width:68ch}
 .street .px{will-change:transform}
 @media (prefers-reduced-motion:reduce){.snow{display:none}.street .smoke circle{opacity:0}}
 
-/* seasons: the street follows the time of year */
-.street .leaf{display:none}
-html:not([data-season=winter]) .street .leaf{display:inline}
-html:not([data-season=winter]) .street .cap{stroke:#4A5870}
-html:not([data-season=winter]) .street .capf{fill:#4A5870}
-html[data-season=spring] .street .ground{fill:#3A5A43}
-html[data-season=summer] .street .ground{fill:#33503B}
-html[data-season=fall] .street .ground{fill:#4B4631}
-html[data-season=spring] .street .c1{fill:#5F8A5E}html[data-season=spring] .street .c2{fill:#6F9A6C}html[data-season=spring] .street .bloom{fill:#E9B0C1}
-html[data-season=summer] .street .c1{fill:#365E40}html[data-season=summer] .street .c2{fill:#41704B}html[data-season=summer] .street .bloom{display:none}
-html[data-season=fall] .street .c1{fill:#B8612E}html[data-season=fall] .street .c2{fill:#D39A3C}html[data-season=fall] .street .bloom{fill:#9C3F27}
-html[data-season=spring] .street .smoke,html[data-season=summer] .street .smoke{display:none}
+/* one year-round scene: leafy trees, grass, drifting clouds, twinkling stars */
+.street .cap{stroke:#4A5870}.street .capf{fill:#4A5870}
+.street .ground{fill:#33503B}
+.street .c1{fill:#365E40}.street .c2{fill:#41704B}.street .bloom{display:none}
+.street .smoke{display:none}
+.street .clouds path{animation:drift 70s linear infinite alternate}
+.street .clouds .cl2{animation-duration:95s;animation-direction:alternate-reverse}
+@keyframes drift{from{transform:translateX(-60px)}to{transform:translateX(120px)}}
+@media (prefers-reduced-motion:reduce){.street .clouds path{animation:none}}

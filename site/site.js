@@ -31,37 +31,22 @@
   });
 })();
 
-// Hero: seasonal motion (snow, petals, fireflies or leaves) and a gentle scroll depth effect.
+// Hero: twinkling stars over the street and a gentle scroll depth effect.
 // Off when the visitor prefers reduced motion.
 (function(){
   var hero=document.querySelector('.hero');
   if(!hero||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var season=document.documentElement.dataset.season||'winter';
   var cv=hero.querySelector('.snow'),ctx=cv&&cv.getContext('2d');
   var layers=[].slice.call(hero.querySelectorAll('.street .px'));
-  var W=0,H=0,parts=[],run=true,t=0,dpr=Math.min(window.devicePixelRatio||1,2);
-  var LEAF=['#C9662F','#D9A13F','#A8452A','#B8612E'];
-  var S={
-    winter:{n:function(){return Math.min(60,W/20);},mk:function(any){var z=Math.random();return{x:Math.random()*W,y:any?Math.random()*H:-6,r:.8+z*2.2,v:.25+z*.9,d:Math.random()*6.28,a:.25+z*.45};},
-      step:function(f){f.y+=f.v;f.d+=.01;f.x+=Math.sin(f.d)*.3;return f.y<H+6;},
-      draw:function(f){ctx.globalAlpha=f.a;ctx.fillStyle='#EEF2F5';ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fill();}},
-    spring:{n:function(){return Math.min(26,W/45);},mk:function(any){var z=Math.random();return{x:Math.random()*W,y:any?Math.random()*H:-8,r:2+z*2.2,v:.25+z*.45,d:Math.random()*6.28,rot:Math.random()*6.28,a:.45+z*.4};},
-      step:function(f){f.y+=f.v;f.d+=.015;f.x+=Math.sin(f.d)*.7+.15;f.rot+=.02;return f.y<H+8;},
-      draw:function(f){ctx.globalAlpha=f.a;ctx.fillStyle='#EDB6C6';ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.rot);ctx.beginPath();ctx.ellipse(0,0,f.r*1.5,f.r*.8,0,0,6.283);ctx.fill();ctx.restore();}},
-    summer:{n:function(){return Math.min(40,W/28);},mk:function(){return{x:Math.random()*W,y:H*(.45+Math.random()*.5),r:1.6+Math.random()*1.4,d:Math.random()*6.28,ph:Math.random()*6.28,sp:.6+Math.random()*.8};},
-      step:function(f){f.d+=.008;f.x+=Math.cos(f.d*1.3)*.35;f.y+=Math.sin(f.d)*.25;if(f.x<-10)f.x=W+10;if(f.x>W+10)f.x=-10;return true;},
-      draw:function(f){var a=Math.max(0,Math.sin(t*.03*f.sp+f.ph));ctx.globalAlpha=a*.9;ctx.fillStyle='#EAF29A';ctx.shadowColor='#EAF29A';ctx.shadowBlur=10;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fill();ctx.shadowBlur=0;}},
-    fall:{n:function(){return Math.min(24,W/48);},mk:function(any){var z=Math.random();return{x:Math.random()*W,y:any?Math.random()*H:-10,r:3+z*3,v:.4+z*.7,d:Math.random()*6.28,rot:Math.random()*6.28,c:LEAF[Math.floor(Math.random()*LEAF.length)],a:.6+z*.35};},
-      step:function(f){f.y+=f.v;f.d+=.02;f.x+=Math.sin(f.d)*1.1;f.rot+=.04;return f.y<H+10;},
-      draw:function(f){ctx.globalAlpha=f.a;ctx.fillStyle=f.c;ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.rot);ctx.beginPath();ctx.ellipse(0,0,f.r*1.6,f.r*.7,0,0,6.283);ctx.fill();ctx.restore();}}
-  }[season]||null;
+  var W=0,H=0,stars=[],run=true,t=0,dpr=Math.min(window.devicePixelRatio||1,2);
   function size(){
     W=hero.clientWidth;H=hero.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
-    parts=[];var n=Math.round(S.n());for(var i=0;i<n;i++)parts.push(S.mk(true));
+    stars=[];var n=Math.round(Math.min(70,W/16));
+    for(var i=0;i<n;i++)stars.push({x:Math.random()*W,y:Math.random()*H*.85,r:.5+Math.random()*1.3,ph:Math.random()*6.28,sp:.4+Math.random()*1.2,b:.25+Math.random()*.55});
   }
   function tick(){
-    if(run){t++;ctx.clearRect(0,0,W,H);
-      for(var i=0;i<parts.length;i++){if(!S.step(parts[i])){parts[i]=S.mk(false);continue;}S.draw(parts[i]);}
+    if(run){t++;ctx.clearRect(0,0,W,H);ctx.fillStyle='#E6ECF2';
+      for(var i=0;i<stars.length;i++){var s=stars[i];ctx.globalAlpha=s.b*(.55+.45*Math.sin(t*.02*s.sp+s.ph));ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.283);ctx.fill();}
       ctx.globalAlpha=1;}
     requestAnimationFrame(tick);
   }
@@ -69,7 +54,7 @@
     var y=Math.min(window.scrollY,H);
     layers.forEach(function(g){g.style.transform='translateY('+(y*parseFloat(g.dataset.k||0)*.6)+'px)';});
   }
-  if(ctx&&S){size();window.addEventListener('resize',size);
+  if(ctx){size();window.addEventListener('resize',size);
     new IntersectionObserver(function(e){run=e[0].isIntersecting;}).observe(hero);
     document.addEventListener('visibilitychange',function(){run=!document.hidden;});
     requestAnimationFrame(tick);}

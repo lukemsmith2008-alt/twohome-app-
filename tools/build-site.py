@@ -54,7 +54,6 @@ def page(fn, title, desc, body, extra_head=''):
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<script>(function(){{var q=new URLSearchParams(location.search).get("season"),m=new Date().getMonth();document.documentElement.dataset.season=/^(winter|spring|summer|fall)$/.test(q)?q:(m<2||m==11?"winter":m<5?"spring":m<8?"summer":"fall");}})();</script>
 {extra_head}</head>
 <body>
 <a href="#main" class="btn lamp" style="position:absolute;left:-9999px" onfocus="this.style.left='12px';this.style.top='12px';this.style.zIndex=99" onblur="this.style.left='-9999px'">Skip to content</a>
@@ -78,7 +77,7 @@ def closer(h='See if Hearth is right for your home', p='Book a free walk-through
 
 STREET = '''<svg class="street" viewBox="0 0 1200 290" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A quiet street at night. One house has its windows lit.">
  <defs><radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#F2C46D" stop-opacity=".55"/><stop offset="1" stop-color="#F2C46D" stop-opacity="0"/></radialGradient><filter id="soft" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="2.5"/></filter></defs>
- <g class="px" data-k=".35"><circle cx="1060" cy="58" r="34" fill="#E8ECEF" opacity=".06"/><circle cx="1060" cy="58" r="18" fill="#E8ECEF" opacity=".85"/>
+ <g class="px" data-k=".35"><g class="clouds" fill="#2A3446"><path class="cl1" d="M140 70q10-22 34-16 10-16 32-8 24-2 26 20 16 4 12 16H136q-14-6 4-12z"/><path class="cl2" d="M760 104q8-18 28-13 9-13 27-7 20-2 22 17 13 3 10 13H756q-12-5 4-10z"/></g><circle cx="1060" cy="58" r="34" fill="#E8ECEF" opacity=".06"/><circle cx="1060" cy="58" r="18" fill="#E8ECEF" opacity=".85"/>
  <g fill="#C3CDD8" opacity=".55"><circle cx="80" cy="30" r="1.6"/><circle cx="210" cy="64" r="1.2"/><circle cx="330" cy="22" r="1.4"/><circle cx="560" cy="48" r="1.2"/><circle cx="700" cy="18" r="1.6"/><circle cx="860" cy="58" r="1.3"/><circle cx="990" cy="26" r="1.5"/><circle cx="1120" cy="70" r="1.2"/></g></g>
  <!-- trees: bare branches in winter, leaves the rest of the year -->
  <g stroke="#2E3A4D" stroke-width="3" stroke-linecap="round" fill="none"><path d="M60 250V150M60 185l-22-22M60 172l20-24M60 205l18-14"/><path d="M1140 250V140M1140 178l-24-26M1140 165l22-22M1140 200l-18-16"/><path d="M596 250V176M596 200l-14-14M596 192l13-15"/></g>
