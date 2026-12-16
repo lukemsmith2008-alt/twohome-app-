@@ -33,9 +33,9 @@ def footer():
     pages = ''.join(f'<a href="{h}">{t}</a>' for h, t in PAGES[1:])
     return f'''<footer class="foot"><div class="wrap">
  <div><a class="brand" href="index.html" style="margin:0 0 14px">{LOGO}<div><b>Hearth</b><span>Home watch &amp; concierge</span></div></a>
-  <p>A family-run home watch and concierge service for Indianapolis and the surrounding towns.</p></div>
+  <p>A family-run home watch and concierge service for the Indianapolis area.</p></div>
  <nav aria-label="Footer">{pages}<a href="../portal.html">Client sign-in</a></nav>
- <div style="display:grid;gap:8px;align-content:start"><a href="tel:{c['tel']}">{c['phone']}</a><a href="mailto:{c['email']}">{c['email']}</a><span>Indianapolis, Indiana</span></div>
+ <div style="display:grid;gap:8px;align-content:start"><a href="tel:{c['tel']}">{c['phone']}</a><a href="mailto:{c['email']}">{c['email']}</a><span>Serving the Indianapolis area</span></div>
  <div class="fine"><span>© 2026 Hearth Home Watch &amp; Concierge</span><span>Home watch visits are visual checks, not home inspections.</span>{sample}</div>
 </div></footer>
 <div class="bar"><a class="btn line" href="tel:{c['tel']}">Call us</a><a class="btn lamp" href="contact.html">Book a walk-through</a></div>
@@ -54,6 +54,7 @@ def page(fn, title, desc, body, extra_head=''):
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script>(function(){{var q=new URLSearchParams(location.search).get("season"),m=new Date().getMonth();document.documentElement.dataset.season=/^(winter|spring|summer|fall)$/.test(q)?q:(m<2||m==11?"winter":m<5?"spring":m<8?"summer":"fall");}})();</script>
 {extra_head}</head>
 <body>
 <a href="#main" class="btn lamp" style="position:absolute;left:-9999px" onfocus="this.style.left='12px';this.style.top='12px';this.style.zIndex=99" onblur="this.style.left='-9999px'">Skip to content</a>
@@ -75,32 +76,35 @@ def closer(h='See if Hearth is right for your home', p='Book a free walk-through
 </div></section>'''
 
 
-STREET = '''<svg class="street" viewBox="0 0 1200 290" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A quiet snowy street at night. One house has its windows lit.">
+STREET = '''<svg class="street" viewBox="0 0 1200 290" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A quiet street at night. One house has its windows lit.">
  <defs><radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#F2C46D" stop-opacity=".55"/><stop offset="1" stop-color="#F2C46D" stop-opacity="0"/></radialGradient><filter id="soft" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="2.5"/></filter></defs>
  <g class="px" data-k=".35"><circle cx="1060" cy="58" r="34" fill="#E8ECEF" opacity=".06"/><circle cx="1060" cy="58" r="18" fill="#E8ECEF" opacity=".85"/>
  <g fill="#C3CDD8" opacity=".55"><circle cx="80" cy="30" r="1.6"/><circle cx="210" cy="64" r="1.2"/><circle cx="330" cy="22" r="1.4"/><circle cx="560" cy="48" r="1.2"/><circle cx="700" cy="18" r="1.6"/><circle cx="860" cy="58" r="1.3"/><circle cx="990" cy="26" r="1.5"/><circle cx="1120" cy="70" r="1.2"/></g></g>
- <!-- trees -->
- <g stroke="#2E3A4D" stroke-width="3" stroke-linecap="round" fill="none"><path d="M60 250V150M60 185l-22-22M60 172l20-24M60 205l18-14"/><path d="M1140 250V140M1140 178l-24-26M1140 165l22-22M1140 200l-18-16"/></g>
+ <!-- trees: bare branches in winter, leaves the rest of the year -->
+ <g stroke="#2E3A4D" stroke-width="3" stroke-linecap="round" fill="none"><path d="M60 250V150M60 185l-22-22M60 172l20-24M60 205l18-14"/><path d="M1140 250V140M1140 178l-24-26M1140 165l22-22M1140 200l-18-16"/><path d="M596 250V176M596 200l-14-14M596 192l13-15"/></g>
+ <g class="leaf"><g class="c1"><circle cx="48" cy="160" r="26"/><circle cx="74" cy="150" r="28"/><circle cx="60" cy="128" r="24"/><circle cx="1128" cy="150" r="27"/><circle cx="1154" cy="142" r="26"/><circle cx="1140" cy="120" r="24"/><circle cx="588" cy="184" r="17"/><circle cx="604" cy="178" r="18"/><circle cx="596" cy="164" r="15"/></g>
+  <g class="c2"><circle cx="66" cy="168" r="14"/><circle cx="40" cy="140" r="12"/><circle cx="1150" cy="162" r="14"/><circle cx="1124" cy="132" r="12"/><circle cx="600" cy="190" r="9"/></g>
+  <g class="bloom"><circle cx="44" cy="150" r="3"/><circle cx="70" cy="136" r="3"/><circle cx="58" cy="118" r="2.6"/><circle cx="82" cy="160" r="2.6"/><circle cx="1132" cy="138" r="3"/><circle cx="1158" cy="150" r="2.6"/><circle cx="1144" cy="112" r="3"/><circle cx="592" cy="170" r="2.4"/><circle cx="608" cy="184" r="2.4"/></g></g>
  <!-- house 1 -->
- <path d="M120 250V170l70-52 70 52v80Z" fill="#27313F"/><path d="M110 176l80-60 80 60" fill="none" stroke="#E8ECEF" stroke-width="6" stroke-linejoin="round"/>
+ <path d="M120 250V170l70-52 70 52v80Z" fill="#27313F"/><path d="M110 176l80-60 80 60" class="cap" fill="none" stroke="#E8ECEF" stroke-width="6" stroke-linejoin="round"/>
  <rect x="146" y="190" width="26" height="24" fill="#1D2532"/><rect x="208" y="190" width="26" height="24" fill="#1D2532"/>
  <!-- house 2: the lit one -->
  <circle class="glow" cx="440" cy="196" r="170" fill="url(#g)"/>
- <path d="M330 250V158l110-78 110 78v92Z" fill="#2C3748"/><path d="M318 166l122-88 122 88" fill="none" stroke="#E8ECEF" stroke-width="7" stroke-linejoin="round"/>
- <rect x="482" y="92" width="22" height="40" fill="#2C3748"/><rect x="478" y="88" width="30" height="7" fill="#E8ECEF"/>
+ <path d="M330 250V158l110-78 110 78v92Z" fill="#2C3748"/><path d="M318 166l122-88 122 88" class="cap" fill="none" stroke="#E8ECEF" stroke-width="7" stroke-linejoin="round"/>
+ <rect x="482" y="92" width="22" height="40" fill="#2C3748"/><rect class="capf" x="478" y="88" width="30" height="7" fill="#E8ECEF"/>
  <g class="smoke" fill="#C3CDD8" filter="url(#soft)"><circle cx="493" cy="82" r="5"/><circle cx="493" cy="82" r="5"/><circle cx="493" cy="82" r="5"/></g>
  <g fill="#1D2532"><rect x="362" y="176" width="40" height="34"/><rect x="478" y="176" width="40" height="34"/><rect x="420" y="120" width="40" height="30"/><rect x="424" y="206" width="32" height="44"/></g>
  <g class="warm" fill="#F2C46D"><rect x="362" y="176" width="40" height="34"/><rect x="478" y="176" width="40" height="34"/><rect x="420" y="120" width="40" height="30"/></g>
  <g class="warm" stroke="#2C3748" stroke-width="3"><path d="M382 176v34M362 193h40M498 176v34M478 193h40M440 120v30"/></g>
  <circle class="warm" cx="450" cy="229" r="2.2" fill="#F2C46D"/>
  <!-- house 3 -->
- <path d="M640 250V186l58-44 58 44v64Z" fill="#252F3D"/><path d="M630 192l68-52 68 52" fill="none" stroke="#E8ECEF" stroke-width="6" stroke-linejoin="round"/>
+ <path d="M640 250V186l58-44 58 44v64Z" fill="#252F3D"/><path d="M630 192l68-52 68 52" class="cap" fill="none" stroke="#E8ECEF" stroke-width="6" stroke-linejoin="round"/>
  <rect x="684" y="200" width="28" height="24" fill="#1D2532"/>
  <!-- house 4 -->
- <path d="M820 250V164h150v86Z" fill="#29333F"/><path d="M806 168l89-62 89 62" fill="#29333F"/><path d="M806 168l89-62 89 62" fill="none" stroke="#E8ECEF" stroke-width="6" stroke-linejoin="round"/>
+ <path d="M820 250V164h150v86Z" fill="#29333F"/><path d="M806 168l89-62 89 62" fill="#29333F"/><path d="M806 168l89-62 89 62" class="cap" fill="none" stroke="#E8ECEF" stroke-width="6" stroke-linejoin="round"/>
  <g fill="#1D2532"><rect x="846" y="184" width="30" height="28"/><rect x="914" y="184" width="30" height="28"/></g>
  <!-- snow ground -->
- <path d="M0 246Q300 232 600 244T1200 238V290H0Z" fill="#E8ECEF"/>
+ <path class="ground" d="M0 246Q300 232 600 244T1200 238V290H0Z" fill="#E8ECEF"/>
 </svg>'''
 
 REPORT = '''<figure style="margin:0;justify-self:end;width:100%;max-width:520px">
@@ -120,7 +124,7 @@ REPORT = '''<figure style="margin:0;justify-self:end;width:100%;max-width:520px"
 PLANS_ROWS = [
     ('Check-In', 'For condos, newer homes and lower-risk stretches.', 'Two visits a month', '$119', False, ''),
     ('Weekly Watch', 'The right fit for most empty homes.', 'A visit every week', '$179', False, ''),
-    ('Snowbird Season', 'For the months you spend somewhere warm.', 'Weekly visits, plus closing the house when you leave and getting it ready before you return', '$189', True, 'Made for snowbirds'),
+    ('Snowbird Season', 'For a long stretch away, like a winter somewhere warm.', 'Weekly visits, plus closing the house when you leave and getting it ready before you return', '$189', False, ''),
     ('Concierge', 'For homes that need more than a check.', 'Weekly visits, two hours of errands or vendor meetings each month, and opening and closing included', '$279', False, ''),
 ]
 
@@ -158,11 +162,11 @@ def faq(items):
 
 
 # ---------------- Home ----------------
-page('index.html', 'Hearth | Home watch and concierge in Indianapolis',
-     'Hearth is a family-run home watch and concierge service in Indianapolis. We look after your home while you’re away, catch problems early, and send a detailed report after every visit.',
+page('index.html', 'Hearth | Home watch and concierge in the Indianapolis area',
+     'Hearth is a family-run home watch and concierge service in the Indianapolis area. We look after your home while you’re away, catch problems early, and send a detailed report after every visit.',
      f'''<section class="hero"><canvas class="snow" aria-hidden="true"></canvas><div class="wrap">
  <h1>Someone’s keeping an eye on home</h1>
- <p class="lead">Hearth is a family-run home watch and concierge service in Indianapolis. While you’re away, we look after your house as carefully as if it were our own. We follow a checklist built around your needs and preferences, catch problems before they become costly, and send you a detailed report after every visit.</p>
+ <p class="lead">Hearth is a family-run home watch and concierge service in the Indianapolis area. While you’re away, we look after your house as carefully as if it were our own. We follow a checklist built around your needs and preferences, catch problems before they become costly, and send you a detailed report after every visit.</p>
  <div class="ctas"><a class="btn lamp" href="contact.html">Book a free walk-through</a><a class="btn line" href="#yours">How we tailor every visit</a></div>
  </div>
  {STREET}
@@ -176,7 +180,7 @@ page('index.html', 'Hearth | Home watch and concierge in Indianapolis',
 
 <section class="band" style="padding-top:clamp(24px,4vw,48px)"><div class="wrap">
  <h2>Two ways we look after your home</h2>
- <p class="lead">Most clients start with home watch while they travel. Concierge help is there for everything around it, whether you’re away for the winter or just short on time.</p>
+ <p class="lead">Whether you’re away for the season, traveling for work, or live in another state, we look after your Indianapolis-area home. Concierge help is there for everything around it, even when you’re home but short on time.</p>
  <div class="duo">
   <article class="svc"><h3>Home watch</h3><p class="mute">Regular visits to an empty home, so small problems are caught before they become expensive ones.</p>
    <ul><li>Inside and outside checks on a set schedule</li><li>Heat, pipes, sump pump and water checked in winter</li><li>Bulbs, filters and detector batteries handled</li><li>Storm and freeze checks when the weather turns</li><li>A report after every visit</li></ul>
@@ -240,7 +244,7 @@ page('index.html', 'Hearth | Home watch and concierge in Indianapolis',
 </div></section>
 
 <section class="band"><div class="wrap split al-top">
- <div><h2>Family-run, right here in Indianapolis</h2></div>
+ <div><h2>Family-run, right here in the Indianapolis area</h2></div>
  <div><p class="lead" style="margin-top:0">Hearth is a family-run business. We take care of every home the way we’d want our own family’s home looked after, with care, attention to detail and honest communication.</p>
  <p class="lead">When you call, you reach one of us. The same small team visits your home every time, and everything we do is in writing.</p>
  <div class="ctas"><a class="btn line" href="about.html">More about us</a></div></div>
@@ -254,10 +258,10 @@ page('index.html', 'Hearth | Home watch and concierge in Indianapolis',
 {closer()}''')
 
 # ---------------- Home watch ----------------
-page('home-watch.html', 'Home watch | Hearth, Indianapolis',
+page('home-watch.html', 'Home watch | Hearth, Indianapolis area',
      'What a Hearth home watch visit includes: inside and outside checks, winter freeze protection, routine upkeep and a detailed report after every visit.',
      f'''<section class="pagehero"><div class="wrap">
- <h1>Home watch for the months you’re away</h1>
+ <h1>Home watch for whenever you’re away</h1>
  <p class="lead">An empty house can’t call you when the furnace quits or a pipe starts to leak. We visit on a set schedule, check the whole house, and tell you exactly what we found.</p>
  <div class="ctas"><a class="btn lamp" href="contact.html">Book a free walk-through</a><a class="btn line" href="plans.html">See plans</a></div>
 </div></section>
@@ -276,11 +280,11 @@ page('home-watch.html', 'Home watch | Hearth, Indianapolis',
 </div></section>
 
 <section class="band dark"><div class="wrap split al-top">
- <div><h2>Built for Indiana winters</h2><p class="lead">In an empty Indianapolis house, winter is the biggest risk. A furnace that stops in January can mean frozen pipes and a flooded basement within days.</p></div>
+ <div><h2>Ready for every Indiana season</h2><p class="lead">Each season brings its own risks for an empty house. We adjust your checklist as the weather changes, and we can add an extra visit after a hard freeze or a big storm.</p></div>
  <div class="cols" style="grid-template-columns:minmax(0,1fr);margin-top:0">
-  <div><b>Heat and pipes first</b><p>We confirm the furnace is running and the house is holding temperature on every visit.</p></div>
-  <div><b>Storm and freeze checks</b><p>When a hard freeze or big storm hits, we can add an extra visit so you’re not left wondering.</p></div>
-  <div><b>Snow and ice</b><p>We watch for ice dams and blocked downspouts, and we make sure snow removal has happened if you have a service.</p></div>
+  <div><b>Winter</b><p>Furnace running and the house holding temperature, pipes protected, ice dams and snow removal watched.</p></div>
+  <div><b>Spring and summer</b><p>Storm damage, sump pump and basement after heavy rain, AC running and humidity in check.</p></div>
+  <div><b>Fall</b><p>Gutters and downspouts, fallen branches, and the house ready before the first freeze.</p></div>
  </div>
 </div></section>
 
@@ -307,11 +311,11 @@ page('home-watch.html', 'Home watch | Hearth, Indianapolis',
 {closer()}''')
 
 # ---------------- Concierge ----------------
-page('concierge.html', 'Concierge | Hearth, Indianapolis',
-     'Hearth concierge services in Indianapolis: groceries before you arrive, letting in deliveries and service people, errands, seasonal help and opening and closing your home.',
+page('concierge.html', 'Concierge | Hearth, Indianapolis area',
+     'Hearth concierge services in the Indianapolis area: groceries before you arrive, letting in deliveries and service people, errands, seasonal help and opening and closing your home.',
      f'''<section class="pagehero"><div class="wrap">
  <h1>Concierge help for your home</h1>
- <p class="lead">For the things a house needs someone to show up for. We help snowbirds while they’re away, and busy families and older homeowners who are home but short on time.</p>
+ <p class="lead">For the things a house needs someone to show up for. We help homeowners who are away, whether for a season, a trip or because they live in another state, and busy families and older homeowners who are home but short on time.</p>
  <div class="ctas"><a class="btn lamp" href="contact.html">Ask about concierge help</a><a class="btn line" href="#pricing">See pricing</a></div>
 </div></section>
 
@@ -345,7 +349,7 @@ page('concierge.html', 'Concierge | Hearth, Indianapolis',
 {closer('Need a hand with something at home?', 'Tell us what you need. We’ll let you know if we can help and what it will cost.')}''')
 
 # ---------------- Plans ----------------
-page('plans.html', 'Plans and pricing | Hearth, Indianapolis',
+page('plans.html', 'Plans and pricing | Hearth, Indianapolis area',
      'Hearth home watch plans from $119 a month, month to month, plus concierge add-ons and a founding-client discount.',
      f'''<section class="pagehero"><div class="wrap">
  <h1>Plans and pricing</h1>
@@ -377,11 +381,11 @@ page('plans.html', 'Plans and pricing | Hearth, Indianapolis',
 
 # ---------------- About ----------------
 towns = ''.join(f'<li>{t}</li>' for t in TOWNS)
-page('about.html', 'About us | Hearth, Indianapolis',
-     'Hearth is a family-run home watch and concierge business started by three brothers in Indianapolis.',
+page('about.html', 'About us | Hearth, Indianapolis area',
+     'Hearth is a family-run home watch and concierge business in the Indianapolis area.',
      f'''<section class="pagehero"><div class="wrap">
- <h1>A family-run business in Indianapolis</h1>
- <p class="lead">Hearth is run by our family, here in Indianapolis. Finding someone you trust with your house is hard, and we want to be that someone: careful with your home, clear about what we find, and easy to reach.</p>
+ <h1>A family-run business in the Indianapolis area</h1>
+ <p class="lead">Hearth is run by our family, here in the Indianapolis area. Finding someone you trust with your house is hard, and we want to be that someone: careful with your home, clear about what we find, and easy to reach.</p>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -394,7 +398,7 @@ page('about.html', 'About us | Hearth, Indianapolis',
 </div></section>
 
 <section class="band dark"><div class="wrap split al-top">
- <div><h2>Where we work</h2><p class="lead">Indianapolis and the surrounding towns. If you don’t see yours, ask us.</p></div>
+ <div><h2>Where we work</h2><p class="lead">We serve the Indianapolis area, including these communities. If you don’t see yours, ask us.</p></div>
  <ul class="towns">{towns}</ul>
 </div></section>
 
@@ -407,8 +411,8 @@ page('about.html', 'About us | Hearth, Indianapolis',
 # ---------------- Contact ----------------
 c = CONTACT
 sample_note = '<p class="small mute" style="margin-top:18px">Sample phone and email shown until our business line is set up. The request form works now.</p>' if c['sample'] else ''
-page('contact.html', 'Book a free walk-through | Hearth, Indianapolis',
-     'Request a free walk-through with Hearth home watch and concierge in Indianapolis.',
+page('contact.html', 'Book a free walk-through | Hearth, Indianapolis area',
+     'Request a free walk-through with Hearth home watch and concierge in the Indianapolis area.',
      f'''<section class="pagehero"><div class="wrap">
  <h1>Book a free walk-through</h1>
  <p class="lead">Tell us about your home and when you’re away. We’ll set up a time to walk through the house with you. There’s no obligation.</p>
@@ -420,7 +424,7 @@ page('contact.html', 'Book a free walk-through | Hearth, Indianapolis',
   <div class="direct">
    <div><span>Call or text</span><a href="tel:{c['tel']}">{c['phone']}</a></div>
    <div><span>Email</span><a href="mailto:{c['email']}">{c['email']}</a></div>
-   <div><span>Service area</span><b style="font-size:21px">Indianapolis and surrounding towns</b></div>
+   <div><span>Service area</span><b style="font-size:21px">The Indianapolis area</b></div>
   </div>
   {sample_note}
   <h3 style="margin-top:44px">What happens next</h3>
