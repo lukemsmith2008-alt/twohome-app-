@@ -39,14 +39,14 @@ for root, dirs, files in os.walk(SRC):
         else:
             shutil.copy2(s, d)
 
-for f in ('supabase.js', 'report-pdf.js', 'jspdf.umd.min.js'):
+for f in ('supabase.js', 'report-pdf.js', 'jspdf.umd.min.js', 'portal-sw.js'):
     shutil.copy2(os.path.join(REPO, f), os.path.join(dest, f))
 shutil.copytree(os.path.join(REPO, 'icons'), os.path.join(dest, 'icons'))
 
 # Client portal: same file as the github.io copy, with paths for this site.
 t = open(os.path.join(REPO, 'portal.html'), encoding='utf-8').read()
 for a, b in (('url("site/fonts/', 'url("fonts/'),
-             ("if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('./sw.js').catch(()=>{});", '')):
+             ("navigator.serviceWorker.register('./sw.js')", "navigator.serviceWorker.register('/portal-sw.js')")):
     assert t.count(a) == 1, a
     t = t.replace(a, b)
 open(os.path.join(dest, 'portal.html'), 'w', encoding='utf-8').write(t)
