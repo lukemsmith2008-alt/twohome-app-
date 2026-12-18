@@ -40,7 +40,7 @@ for root, dirs, files in os.walk(SRC):
             shutil.copy2(s, d)
 
 shutil.copy2(os.path.join(REPO, 'supabase.js'), os.path.join(dest, 'supabase.js'))
-open(os.path.join(dest, 'CNAME'), 'w').write(DOMAIN + '\n')
+open(os.path.join(dest, 'CNAME'), 'w').write(DOMAIN)
 open(os.path.join(dest, '.nojekyll'), 'w').close()
 open(os.path.join(dest, 'README.md'), 'w').write(
     '# Hearth website\n\nServed at https://hearthhomewatch.com by GitHub Pages.\n\n'
