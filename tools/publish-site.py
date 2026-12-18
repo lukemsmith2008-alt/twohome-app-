@@ -3,16 +3,16 @@
 
 Usage: python3 tools/build-site.py && python3 tools/publish-site.py ../hearth-site
 
-The website gets its own repo so the team app and client portal keep their
-github.io address (changing it would wipe phones' saved data and break installs).
-Links to the portal become absolute, and supabase.js is copied alongside.
+The website and the client portal live here (hearthhomewatch.com and /portal).
+The team app stays on its github.io address (moving it would wipe phones' saved
+data). The portal's github.io copy redirects here.
 """
 import os, shutil, sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(REPO, 'site')
 DOMAIN = 'hearthhomewatch.com'
-PORTAL = 'https://lukemsmith2008-alt.github.io/twohome-app-/portal.html'
+PORTAL = '/portal'
 
 dest = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(REPO, '..', 'hearth-site'))
 if not os.path.isdir(os.path.join(dest, '.git')):
@@ -39,7 +39,20 @@ for root, dirs, files in os.walk(SRC):
         else:
             shutil.copy2(s, d)
 
-shutil.copy2(os.path.join(REPO, 'supabase.js'), os.path.join(dest, 'supabase.js'))
+for f in ('supabase.js', 'report-pdf.js', 'jspdf.umd.min.js'):
+    shutil.copy2(os.path.join(REPO, f), os.path.join(dest, f))
+shutil.copytree(os.path.join(REPO, 'icons'), os.path.join(dest, 'icons'))
+
+# Client portal: same file as the github.io copy, with paths for this site.
+t = open(os.path.join(REPO, 'portal.html'), encoding='utf-8').read()
+for a, b in (('url("site/fonts/', 'url("fonts/'),
+             ("if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('./sw.js').catch(()=>{});", '')):
+    assert t.count(a) == 1, a
+    t = t.replace(a, b)
+open(os.path.join(dest, 'portal.html'), 'w', encoding='utf-8').write(t)
+m = open(os.path.join(REPO, 'manifest-portal.webmanifest'), encoding='utf-8').read()
+m = m.replace('"./portal.html"', '"./portal"').replace('"scope": "./"', '"scope": "./portal"')
+open(os.path.join(dest, 'manifest-portal.webmanifest'), 'w', encoding='utf-8').write(m)
 open(os.path.join(dest, 'CNAME'), 'w').write(DOMAIN)
 open(os.path.join(dest, '.nojekyll'), 'w').close()
 open(os.path.join(dest, 'README.md'), 'w').write(

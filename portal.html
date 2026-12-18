@@ -12,20 +12,24 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icons/favicon-64.png">
 <title>Hearth | Client portal</title>
+<script>if(/github\.io$/.test(location.hostname))location.replace('https://hearthhomewatch.com/portal'+location.search+location.hash);</script>
 <style>
-:root{--dark:#1A2230;--sand:#F4F5F2;--mist:#E6E9EE;--card:#FCFCFA;--line:#D3D2CA;--txt:#1E2533;--mut:#566070;--teal:#2B5876;--org:#B8541C;--orgbg:#FFF1E6;--red:#B42318;--redbg:#FDECEA;--green:#1E7B4F;--greenbg:#E6F4EC;--peach:#F2C46D}
+@font-face{font-family:"Newsreader";src:url("site/fonts/newsreader.woff2") format("woff2");font-weight:300 700;font-display:swap}
+:root{--serif:"Newsreader",Georgia,"Times New Roman",serif;--dark:#1A2230;--sand:#F4F5F2;--mist:#E6E9EE;--card:#FCFCFA;--line:#D3D2CA;--txt:#1E2533;--mut:#566070;--teal:#2B5876;--org:#B8541C;--orgbg:#FFF1E6;--red:#B42318;--redbg:#FDECEA;--green:#1E7B4F;--greenbg:#E6F4EC;--peach:#F2C46D}
 *{box-sizing:border-box}
 body{margin:0;background:var(--sand);font-family:-apple-system,Inter,Segoe UI,Roboto,Arial,sans-serif;color:var(--txt);font-size:17px;-webkit-text-size-adjust:100%}
 button,input{font:inherit}
 .wrap{max-width:640px;margin:0 auto;min-height:100vh}
 header{background:var(--dark);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 20px 20px}
-header .k{margin:0;color:var(--peach);font-weight:700;letter-spacing:1.5px;font-size:13px}
-header h1{margin:6px 0 0;font-size:24px;line-height:1.2}
+header .brand{display:flex;align-items:center;gap:9px;margin:0;font-family:var(--serif);font-size:21px;color:#fff;line-height:1}header .brand svg{width:26px;height:26px;flex:none}
+header .ctx{margin:14px 0 0;color:var(--peach);font-size:15px}
+header h1{margin:16px 0 0;font-family:var(--serif);font-weight:500;font-size:29px;line-height:1.15;letter-spacing:-.2px}
+header .ctx+h1{margin-top:4px}
 header p{margin:6px 0 0;color:#C3CDD8;font-size:15px}
 .back{background:none;border:none;color:#fff;font-size:16px;padding:6px 0;margin-bottom:6px;cursor:pointer;min-height:44px}
 main{padding:16px 16px 60px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
-h2{font-size:14px;letter-spacing:1px;color:var(--teal);text-transform:uppercase;margin:22px 4px 10px}
+h2{font-family:var(--serif);font-weight:500;font-size:22px;color:var(--txt);margin:26px 4px 10px}
 .btn{display:inline-flex;align-items:center;justify-content:center;border:none;border-radius:999px;padding:13px 20px;font-weight:600;font-size:16px;cursor:pointer;min-height:48px;text-decoration:none}
 .pri{background:#F2C46D;color:var(--dark)}.dark{background:var(--dark);color:#fff}.out{background:#fff;border:2px solid var(--dark);color:var(--dark)}.block{width:100%}
 label{display:block;font-weight:600;font-size:15px;margin:12px 0 6px}
@@ -74,7 +78,7 @@ const everyTxt=m=>(m=+m)===1?'every month':m===12?'once a year':m===24?'every 2 
 const upDue=hid=>upkeepOf(hid).filter(r=>daysTo(r.next)<=30&&!P.answers['upkeep|'+r.id+'@'+r.next]);
 function upCard(hid,r){
   const n=daysTo(r.next), key=r.id+'@'+r.next, a=P.answers['upkeep|'+key];
-  const when=n<0?'OVERDUE':n===0?'DUE TODAY':n<=30?`DUE IN ${n} DAY${n===1?'':'S'}`:'DUE '+pYmd(r.next).toLocaleDateString([], {month:'short',day:'numeric',year:'numeric'}).toUpperCase();
+  const when=n<0?'Overdue':n===0?'Due today':n<=30?`Due in ${n} day${n===1?'':'s'}`:'Due '+pYmd(r.next).toLocaleDateString([], {month:'short',day:'numeric',year:'numeric'});
   const who=r.who==='us'?'We take care of this for you.':r.who==='vendor'?'Your service company takes care of this.':'This one is yours to do.';
   return `<div class="card" style="${n<=30&&!a?(n<0?'border-color:var(--red)':'border-color:var(--org)'):''}"><div class="row"><h3 style="margin:0;font-size:17px">${esc(r.label)}</h3><span class="badge ${n<0?'b-urg':n<=30?'b-soon':'b-gray'}">${when}</span></div>
    <p class="note" style="margin:6px 0 ${n<=30?'12px':'0'}">${who} Recommended ${everyTxt(r.every)}.${r.last?' Last done '+pYmd(r.last).toLocaleDateString([], {month:'long',day:'numeric',year:'numeric'})+'.':''}</p>
@@ -117,14 +121,14 @@ async function readRecoveryLink(){
     if(error){P.mode='forgot';P.msg='That reset link has expired. Enter your email to get a new one.';}else{P.mode='newpw';P.msg='';}}
 }
 function vForgot(){
-  return `<header><p class="k">HEARTH CLIENT PORTAL</p><h1>Reset your password</h1><p>Enter the email you use to sign in. We'll email you a link to choose a new password.</p></header>
+  return `<header>${brand('Client portal')}<h1>Reset your password</h1><p>Enter the email you use to sign in. We'll email you a link to choose a new password.</p></header>
   <main><div class="card"><label for="em">Email</label><input id="em" type="email" autocomplete="email" value="${esc(P.email)}">
   ${P.msg?`<p style="color:${P.ok?'var(--green)':'var(--red)'};margin:12px 0 0">${esc(P.msg)}</p>`:''}
   <button class="btn pri block" style="margin-top:16px" data-act="sendreset">Email me a reset link</button>
   <button class="btn block" style="background:none;color:var(--teal);margin-top:6px" data-act="tosignin">Back to sign in</button></div></main>`;
 }
 function vNewPw(){
-  return `<header><p class="k">HEARTH CLIENT PORTAL</p><h1>Choose a new password</h1><p>At least 8 characters.</p></header>
+  return `<header>${brand('Client portal')}<h1>Choose a new password</h1><p>At least 8 characters.</p></header>
   <main><div class="card"><label for="pw">New password</label><input id="pw" type="password" autocomplete="new-password"><label for="pw2">Confirm new password</label><input id="pw2" type="password" autocomplete="new-password">
   <button type="button" data-act="showpw" style="background:none;border:none;color:var(--teal);font-weight:600;padding:8px 0;min-height:44px;cursor:pointer;font-size:16px">Show password</button>
   ${P.msg?`<p style="color:var(--red);margin:12px 0 0">${esc(P.msg)}</p>`:''}
@@ -133,7 +137,7 @@ function vNewPw(){
 function vLogin(){
   if(P.mode==='forgot') return vForgot();
   if(P.mode==='newpw') return vNewPw();
-  return `<header><p class="k">HEARTH CLIENT PORTAL</p><h1>${P.mode==='in'?'Sign in to see your home':'Create your account'}</h1><p>${P.mode==='in'?'Use the email and password you set up.':'Use the email address your home watch team has on file, and choose a password (at least 8 characters).'}</p></header>
+  return `<header>${brand('Client portal')}<h1>${P.mode==='in'?'Sign in to see your home':'Create your account'}</h1><p>${P.mode==='in'?'Use the email and password you set up.':'Use the email address your home watch team has on file, and choose a password (at least 8 characters).'}</p></header>
   <main><div class="card"><label for="em">Email</label><input id="em" type="email" autocomplete="email" value="${esc(P.email)}"><label for="pw">Password</label><input id="pw" type="password" autocomplete="${P.mode==='in'?'current-password':'new-password'}">
   ${P.mode==='up'?`<label for="pw2">Confirm password</label><input id="pw2" type="password" autocomplete="new-password">`:''}
   <button type="button" data-act="showpw" style="background:none;border:none;color:var(--teal);font-weight:600;padding:8px 0;min-height:44px;cursor:pointer;font-size:16px">Show password</button>
@@ -142,27 +146,32 @@ function vLogin(){
   ${P.mode==='in'?`<button class="btn block" style="background:none;color:var(--teal);margin-top:6px" data-act="forgot">Forgot your password?</button>`:''}
   <button class="btn block" style="background:none;color:var(--teal);margin-top:6px" data-act="mode">${P.mode==='in'?'First time here? Create your account':'Already have an account? Sign in'}</button></div></main>`;
 }
+const MARK='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15 16 5l12 10v13H4z" fill="none" stroke="#F4F5F2" stroke-width="2" stroke-linejoin="round"/><path d="M16 25c-2.8 0-4.3-1.8-4.3-4 0-2.3 2-3.4 2.8-5.7 2.2 1.4 5.8 3.7 5.8 6 0 2.1-1.5 3.7-4.3 3.7z" fill="#F2C46D"/></svg>';
+const brand=ctx=>`<p class="brand">${MARK}<span>Hearth</span></p>${ctx?`<p class="ctx">${ctx}</p>`:''}`;
+const clientOf=hid=>{const d=P.docs.find(x=>x.home_id===hid&&x.data&&x.data.client)||P.docs.find(x=>x.data&&x.data.client);return d?d.data.client:'';};
+const hello=hid=>{const h=new Date().getHours(),n=clientOf(hid);return (h<12?'Good morning':h<17?'Good afternoon':'Good evening')+(n?', '+esc(n):'');};
+const signedIn=()=>`<p class="note" style="text-align:center;margin:28px 0 8px">Signed in as ${esc(P.user.email)}</p><button class="btn out block" data-act="signout">Sign out</button>`;
 function vHomeList(){
-  return `<header><p class="k">HEARTH CLIENT PORTAL</p><h1>Your homes</h1><p>${esc(P.user.email)}</p></header><main>
-  ${P.homeIds.map(hid=>{const r=reports(hid)[0];const pend=reports(hid).flatMap(x=>flaggedOf(x).filter(i=>!answerFor(x,i.id))).length+upDue(hid).length;return `<button class="item" data-act="home" data-v="${hid}"><div class="row"><h3>${esc(addrOf(hid))}</h3>${pend?`<span class="badge b-soon">${pend} TO REVIEW</span>`:''}</div><p>${r?'Last visit '+dfmt(r.data.date):'No reports yet'}</p></button>`;}).join('')}
-  <button class="btn out block" data-act="signout" style="margin-top:20px">Sign out</button></main>`;
+  return `<header>${brand()}<h1>${hello()}</h1><p>Your homes</p></header><main>
+  ${P.homeIds.map(hid=>{const r=reports(hid)[0];const pend=reports(hid).flatMap(x=>flaggedOf(x).filter(i=>!answerFor(x,i.id))).length+upDue(hid).length;return `<button class="item" data-act="home" data-v="${hid}"><div class="row"><h3>${esc(addrOf(hid))}</h3>${pend?`<span class="badge b-soon">${pend} to review</span>`:''}</div><p>${r?'Last visit '+dfmt(r.data.date):'No reports yet'}</p></button>`;}).join('')}
+  ${signedIn()}</main>`;
 }
 function vHome(){
   const hid=P.homeId, rs=reports(hid), ss=statements(hid), b=bizOf(hid);
   const pending=rs.flatMap(r=>flaggedOf(r).filter(i=>!answerFor(r,i.id)).map(i=>({r,i})));
   const due=ss.filter(s=>s.data.status!=='paid'&&s.data.total>0);
   const last=rs[0];
-  return `<header>${P.homeIds.length>1?'<button class="back" data-act="homes">‹ All homes</button>':''}<p class="k">${esc((b.biz||'').toUpperCase())}</p><h1>${esc(addrOf(hid))}</h1><p>${last?'Last checked '+dfmt(last.data.date)+(last.data.by?' by '+esc(last.data.by):''):'Your first report will appear here after our next visit.'}</p></header><main>
+  return `<header>${P.homeIds.length>1?'<button class="back" data-act="homes">‹ All homes</button>':''}${brand()}${P.homeIds.length>1?`<h1>${esc(addrOf(hid))}</h1>`:`<h1>${hello(hid)}</h1>`}<p>${P.homeIds.length>1?'':esc(addrOf(hid))+'<br>'}${last?'Last checked '+dfmt(last.data.date)+(last.data.by?' by '+esc(last.data.by):''):'Your first report will appear here after our next visit.'}</p></header><main>
   ${last?`<div class="card" style="background:${flaggedOf(last).some(i=>i.status==='urgent')?'var(--redbg)':flaggedOf(last).length?'var(--orgbg)':'var(--greenbg)'};border:none"><b style="font-size:18px">${flaggedOf(last).some(i=>i.status==='urgent')?'Action needed':'Your home is secure'}</b><p style="margin:6px 0 0;line-height:1.5">${flaggedOf(last).length?`At our last visit we noted ${flaggedOf(last).length} item${flaggedOf(last).length>1?'s':''} needing attention.`:'Everything checked out at our last visit.'}</p><button class="btn dark" style="margin-top:12px" data-act="report" data-v="${last.id}">View latest report</button></div>`:''}
   ${pending.length?`<h2>Needs your OK (${pending.length})</h2>${pending.map(({r,i})=>recCard(r,i)).join('')}`:''}
   ${upDue(hid).length?`<h2>Upkeep coming due (${upDue(hid).length})</h2>${upDue(hid).map(r=>upCard(hid,r)).join('')}`:''}
   ${due.length?`<h2>Amount due</h2>${due.map(s=>`<button class="item" data-act="stmt" data-v="${s.id}" style="border-color:var(--org)"><div class="row"><h3>${esc(s.data.period)}</h3><b>${money(s.data.total)}</b></div><p>Statement ${esc(s.data.num)} · tap to view and pay</p></button>`).join('')}`:''}
-  <h2>Visit reports</h2>${rs.length?rs.map(r=>{const f=flaggedOf(r).length;return `<button class="item" data-act="report" data-v="${r.id}"><div class="row"><h3>${dfmt(r.data.date)}</h3><span class="badge ${f?'b-soon':'b-ok'}">${f?f+' NOTED':'ALL GOOD'}</span></div><p>${esc(r.data.started)}–${esc(r.data.finished||'')}${r.data.by?' · '+esc(r.data.by):''}</p></button>`}).join(''):'<p class="note" style="margin:0 4px">No reports yet.</p>'}
+  <h2>Visit reports</h2>${rs.length?rs.map(r=>{const f=flaggedOf(r).length;return `<button class="item" data-act="report" data-v="${r.id}"><div class="row"><h3>${dfmt(r.data.date)}</h3><span class="badge ${f?'b-soon':'b-ok'}">${f?f+' noted':'All good'}</span></div><p>${esc(r.data.started)}–${esc(r.data.finished||'')}${r.data.by?' · '+esc(r.data.by):''}</p></button>`}).join(''):'<p class="note" style="margin:0 4px">No reports yet.</p>'}
   ${upkeepOf(hid).filter(r=>!upDue(hid).includes(r)).length?`<h2>Upkeep schedule</h2>${upkeepOf(hid).filter(r=>!upDue(hid).some(x=>x.id===r.id)).map(r=>upCard(hid,r)).join('')}`:''}
-  ${ss.length?`<h2>Statements</h2>${ss.map(s=>`<button class="item" data-act="stmt" data-v="${s.id}"><div class="row"><h3>${esc(s.data.period)}</h3><span class="badge ${s.data.status==='paid'||!s.data.total?'b-ok':'b-soon'}">${s.data.status==='paid'||!s.data.total?'PAID':'DUE '+money(s.data.total)}</span></div><p>Statement ${esc(s.data.num)}</p></button>`).join('')}`:''}
+  ${ss.length?`<h2>Statements</h2>${ss.map(s=>`<button class="item" data-act="stmt" data-v="${s.id}"><div class="row"><h3>${esc(s.data.period)}</h3><span class="badge ${s.data.status==='paid'||!s.data.total?'b-ok':'b-soon'}">${s.data.status==='paid'||!s.data.total?'Paid':'Due '+money(s.data.total)}</span></div><p>Statement ${esc(s.data.num)}</p></button>`).join('')}`:''}
   <p class="note" style="margin:24px 4px 0">Questions? ${[b.phone,b.email].filter(Boolean).map(esc).join(' · ')||'Contact your home watch team.'}</p>
   <button class="btn block" data-act="welcome" style="background:none;color:var(--teal);margin-top:8px">How the portal works</button>
-  ${P.homeIds.length===1?'<button class="btn out block" data-act="signout" style="margin-top:20px">Sign out</button>':''}</main>${lb()}`;
+  ${P.homeIds.length===1?signedIn():''}</main>${lb()}`;
 }
 function recCard(r,i){
   const a=answerFor(r,i.id);
@@ -174,7 +183,7 @@ function recCard(r,i){
 function vReport(){
   const r=P.docs.find(d=>d.id===P.docId); const d=r.data; const f=flaggedOf(r).sort(a=>a.status==='urgent'?-1:1);
   const done=d.items.filter(i=>i.status==='done'), ok=d.items.filter(i=>i.status==='ok');
-  return `<header><button class="back" data-act="home" data-v="${r.home_id}">‹ Back</button><p class="k">${esc((d.biz.biz||'').toUpperCase())} · VISIT REPORT</p><h1>${esc(d.address)}</h1><p>${dfmt(d.date)} · ${esc(d.started)}–${esc(d.finished||'')}${d.by?'<br>Checked by '+esc(d.by):''}</p>
+  return `<header><button class="back" data-act="home" data-v="${r.home_id}">‹ Back</button>${brand('Visit report')}<h1>${esc(d.address)}</h1><p>${dfmt(d.date)} · ${esc(d.started)}–${esc(d.finished||'')}${d.by?'<br>Checked by '+esc(d.by):''}</p>
    <div class="score"><div><b>${ok.length+done.length}</b>All good</div><div><b>${done.length}</b>Serviced</div><div><b>${f.length}</b>Need attention</div></div></header><main>
   ${pdfBox(r)}
   ${d.arrival.length||d.departure.length?`<h2>Arrival &amp; departure</h2><div class="card"><div class="gal">${d.arrival.slice(0,1).map(p=>img(p,'Arrival')).join('')}${d.departure.slice(0,1).map(p=>img(p,'Departure')).join('')}</div></div>`:''}
@@ -193,7 +202,7 @@ function pdfBox(r){
 }
 function vStmt(){
   const s=P.docs.find(d=>d.id===P.docId); const d=s.data; const paid=d.status==='paid'||!d.total;
-  return `<header><button class="back" data-act="home" data-v="${s.home_id}">‹ Back</button><p class="k">${esc((d.biz.biz||'').toUpperCase())} · STATEMENT ${esc(d.num)}</p><h1>${esc(d.period)}</h1><p>Issued ${dfmt(d.date)}</p></header><main>
+  return `<header><button class="back" data-act="home" data-v="${s.home_id}">‹ Back</button>${brand('Statement '+esc(d.num))}<h1>${esc(d.period)}</h1><p>Issued ${dfmt(d.date)}</p></header><main>
   <div class="card"><table><tr><th>Description</th><th style="text-align:right">Amount</th></tr>${d.lines.map(l=>`<tr><td>${esc(l.desc)}${l.autopay?'<br><span class="note" style="color:var(--green)">Paid by autopay</span>':''}</td><td style="text-align:right;${l.autopay?'color:var(--mut)':'font-weight:700'}">${money(l.amount)}</td></tr>`).join('')}</table>
    <div class="row" style="margin-top:14px"><b>${paid?'Paid':'Amount due'}</b><b style="font-size:24px">${money(d.total)}</b></div></div>
   ${!paid&&d.biz.payLink?`<a class="btn pri block" href="${esc(d.biz.payLink)}" target="_blank" rel="noopener">Pay ${money(d.total)} online</a><p class="note" style="text-align:center">Pay by card or bank transfer. Bank transfer helps us keep prices low.</p>`:''}
@@ -211,7 +220,7 @@ function vWelcome(){
   const client=(P.docs.find(x=>x.data&&x.data.client)||{data:{}}).data.client;
   const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
   const step=(n,t,s)=>`<div style="display:flex;gap:14px;align-items:flex-start;padding:14px 0;${n>1?'border-top:1px solid var(--line)':''}"><div style="flex:none;width:34px;height:34px;border-radius:50%;background:var(--peach);color:var(--dark);font-weight:700;display:flex;align-items:center;justify-content:center">${n}</div><div><b style="font-size:17px">${t}</b><p class="note" style="margin:4px 0 0;line-height:1.5">${s}</p></div></div>`;
-  return `<header><p class="k">${esc(biz.toUpperCase())}</p><h1>Welcome${client?', '+esc(client):''}</h1><p>This is your home’s page. Here’s what you’ll find in it.</p></header><main>
+  return `<header>${brand()}<h1>Welcome${client?', '+esc(client):''}</h1><p>This is your home’s page. Here’s what you’ll find in it.</p></header><main>
   <div class="card" style="padding-top:6px">
    ${step(1,'A report after every visit','When we leave your home, a report appears here with time-stamped photos and every item we checked.')}
    ${step(2,'Approve work with one tap','If something needs a repair, you’ll see our note and photo under “Needs your OK.” Tap Yes or Not now.')}
@@ -227,7 +236,7 @@ function render(){
   if(!sb) h=`<main><div class="card">The portal can't load right now. Please check your internet connection and refresh.</div></main>`;
   else if(P.loading) h=`<main><p class="note">Loading…</p></main>`;
   else if(!P.user) h=vLogin();
-  else if(!P.homeIds.length) h=`<header><p class="k">HEARTH CLIENT PORTAL</p><h1>Almost there</h1><p>${esc(P.user.email)}</p></header><main><div class="card"><p style="margin:0;line-height:1.55">We couldn't find a home linked to this email yet. Please contact your home watch team and make sure they have this exact email address on file.</p>${P.err?`<p class="note" style="margin:10px 0 0">Technical detail for your team: ${esc(P.err)}</p>`:''}<button class="btn dark" style="margin-top:14px" data-act="reload">Check again</button></div><button class="btn out block" data-act="signout">Sign out</button></main>`;
+  else if(!P.homeIds.length) h=`<header>${brand('Client portal')}<h1>Almost there</h1><p>${esc(P.user.email)}</p></header><main><div class="card"><p style="margin:0;line-height:1.55">We couldn't find a home linked to this email yet. Please contact your home watch team and make sure they have this exact email address on file.</p>${P.err?`<p class="note" style="margin:10px 0 0">Technical detail for your team: ${esc(P.err)}</p>`:''}<button class="btn dark" style="margin-top:14px" data-act="reload">Check again</button></div><button class="btn out block" data-act="signout">Sign out</button></main>`;
   else if(P.view==='welcome'||!welcomed()) h=vWelcome();
   else if(P.view==='report') h=vReport(); else if(P.view==='stmt') h=vStmt();
   else if(P.view==='home'&&P.homeId) h=vHome(); else h=vHomeList();

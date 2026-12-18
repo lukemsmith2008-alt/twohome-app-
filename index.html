@@ -857,6 +857,7 @@ function profileView(h){
 
 /* ================= CLOUD SYNC (Supabase) ================= */
 const SB_URL='https://hbgsyaofudiuajobwfaa.supabase.co', SB_KEY='sb_publishable_hcjxXEffzVMVgaGlfISj-g_ay_H1yFQ';
+const PORTAL_URL='https://hearthhomewatch.com/portal';
 let sb=null, USER=null, TEAM=[], ONTEAM=null, SYNCING=false, SYNC_ERR='', SY={lastPull:null,pushed:{},uploaded:{}};
 const LOCAL_ONLY=['pinHash','me'];
 function hsh(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return String(h>>>0)+':'+s.length;}
@@ -915,7 +916,7 @@ async function syncNow(manual){
   finally{SYNCING=false;}
 }
 const isTyping=()=>{const a=document.activeElement;return a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName);};
-async function maybeClient(){try{if(ONTEAM===false&&sb&&USER){const {data}=await sb.from('client_access').select('*');if(data&&data.length){location.href='portal.html';return true;}}}catch(e){}return false;}
+async function maybeClient(){try{if(ONTEAM===false&&sb&&USER){const {data}=await sb.from('client_access').select('*');if(data&&data.length){location.href=PORTAL_URL;return true;}}}catch(e){}return false;}
 async function loadTeam(){const {data,error}=await sb.from('team').select('*');if(error)throw error;TEAM=data||[];ONTEAM=TEAM.some(t=>t.email.toLowerCase()===(USER.email||'').toLowerCase());}
 const IS_OWNER=()=>TEAM.some(t=>t.email.toLowerCase()===(USER&&USER.email||'').toLowerCase()&&t.role==='owner');
 async function initCloud(){
@@ -970,7 +971,7 @@ function vLogin(){
 function vNotTeam(){
   return `<div style="min-height:100vh;background:var(--dark);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:28px;gap:16px">
   <h1 style="margin:0;font-size:24px">This is the team app</h1><p style="color:#C3CDD8;line-height:1.55;margin:0">You're signed in as <b>${esc(USER.email)}</b>.</p>
-  <div style="background:var(--card);color:var(--txt);border-radius:16px;padding:16px"><b>Are you a client?</b><p style="margin:6px 0 12px;line-height:1.5">Your reports and photos are in the client portal. Use the same email and password there.</p><a class="btn btn-pri btn-block" href="portal.html">Open the client portal</a></div>
+  <div style="background:var(--card);color:var(--txt);border-radius:16px;padding:16px"><b>Are you a client?</b><p style="margin:6px 0 12px;line-height:1.5">Your reports and photos are in the client portal. Use the same email and password there.</p><a class="btn btn-pri btn-block" href="${PORTAL_URL}">Open the client portal</a></div>
   <p style="color:#C3CDD8;line-height:1.55;margin:0"><b>Team member?</b> Ask the owner to add this email in <b>Settings › Team</b>, then tap "Check again."</p>
   ${SYNC_ERR?`<p style="color:#F2C46D;font-size:13px">Details: ${esc(SYNC_ERR)}</p>`:''}
   <button class="btn btn-pri" data-act="recheck">Check again</button><button class="btn" style="background:none;color:#C3CDD8;border:2px solid #5A6A80" data-act="export">Download a backup of this phone's data</button><button class="btn" style="background:none;color:#fff;border:2px solid #5A6A80" data-act="signout">Sign out</button></div>`;
@@ -1140,7 +1141,6 @@ function scheduleEditor(h){
 function completeApptFor(v){ensureSched();const a=D.appts.find(x=>x.visitId===v.id);if(a&&a.status!=='done'){a.status='done';}}
 
 /* ================= CLIENT PORTAL PUBLISHING (Phase 3) ================= */
-const PORTAL_URL=location.origin+location.pathname.replace(/[^/]*$/,'')+'portal.html';
 function bizInfo(){const s=D.settings;return {biz:s.biz||'Hearth Home Watch & Concierge',phone:s.phone||'',email:s.email||'',payLink:s.payLink||'',autopayLink:s.autopayLink||''};}
 function reportSnapshot(v){
   const h=home(v.homeId)||{}; const P=a=>(a||[]).map(p=>({id:p.id,time:p.time||'',tag:p.tag||''}));
