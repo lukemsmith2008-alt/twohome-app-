@@ -89,7 +89,7 @@ const statements=hid=>P.docs.filter(d=>d.kind==='statement'&&d.home_id===hid).so
 const answerFor=(r,iid)=>P.answers[r.data.visitId+'|'+iid]||(r.data.answers||{})[iid];
 const flaggedOf=r=>r.data.items.filter(i=>i.status==='soon'||i.status==='urgent');
 const bizOf=hid=>{const d=P.docs.find(x=>x.home_id===hid);return d?d.data.biz:{biz:'Your home watch team'};};
-const addrOf=hid=>{const d=P.docs.find(x=>x.home_id===hid&&x.data.address);return d?d.data.address:'Your home';};
+const addrOf=hid=>{const d=P.docs.find(x=>x.kind==='upkeep'&&x.home_id===hid&&x.data.address)||P.docs.find(x=>x.home_id===hid&&x.data.address);return d?d.data.address:'Your home';};
 /* Full PDF report: built on this device with the same layout the team sends (report-pdf.js). */
 const PDFS={};
 function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>{s.remove();rej(new Error('load'));};document.head.appendChild(s);});}
@@ -148,7 +148,7 @@ function vLogin(){
 }
 const MARK='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15 16 5l12 10v13H4z" fill="none" stroke="#F4F5F2" stroke-width="2" stroke-linejoin="round"/><path d="M16 25c-2.8 0-4.3-1.8-4.3-4 0-2.3 2-3.4 2.8-5.7 2.2 1.4 5.8 3.7 5.8 6 0 2.1-1.5 3.7-4.3 3.7z" fill="#F2C46D"/></svg>';
 const brand=ctx=>`<p class="brand">${MARK}<span>Hearth</span></p>${ctx?`<p class="ctx">${ctx}</p>`:''}`;
-const clientOf=hid=>{const d=P.docs.find(x=>x.home_id===hid&&x.data&&x.data.client)||P.docs.find(x=>x.data&&x.data.client);return d?d.data.client:'';};
+const clientOf=hid=>{const d=P.docs.find(x=>x.kind==='upkeep'&&x.home_id===hid&&x.data&&x.data.client)||P.docs.find(x=>x.home_id===hid&&x.data&&x.data.client)||P.docs.find(x=>x.data&&x.data.client);return d?d.data.client:'';};
 const hello=hid=>{const h=new Date().getHours(),n=clientOf(hid);return (h<12?'Good morning':h<17?'Good afternoon':'Good evening')+(n?', '+esc(n):'');};
 const signedIn=()=>`<p class="note" style="text-align:center;margin:28px 0 8px">${P.push==='on'?'Notifications are on for this device<br>':''}Signed in as ${esc(P.user.email)}</p>${pushLater()&&/default|install/.test(P.push||'')?'<button class="btn block" data-act="pushagain" style="background:none;color:var(--teal);margin-bottom:6px">Turn on notifications</button>':''}<button class="btn out block" data-act="signout">Sign out</button>`;
 /* Push notifications: a new report or statement sends a notification (Supabase trigger -> Edge Function "notify").

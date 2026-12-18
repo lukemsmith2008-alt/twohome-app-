@@ -1175,10 +1175,12 @@ async function publishPending(){
     const {error}=await sb.from('client_docs').upsert([{id:d.id,home_id:d.home_id,kind:d.kind,data:d.data}]); if(error) throw error;
     SY.pub[d.id]=h; await saveSY();
   }
-  // upkeep reminders (kind 'upkeep'); needs the upkeep SQL step, so a failure here never stops the rest of sync
+  // upkeep reminders (kind 'upkeep'); needs the upkeep SQL step, so a failure here never stops the rest of sync.
+  // Published for every home (even with no reminders) because it also carries the client name and address
+  // that the portal greets with before the first report exists.
   for(const h of D.homes){
-    const data={reminders:(h.reminders||[]).filter(r=>r.label&&r.next).map(r=>({id:r.id,label:r.label,every:+r.every||12,next:r.next,last:r.last||'',who:r.who||'us'})),biz:bizInfo()};
-    const id='up-'+h.id, hv=hsh(JSON.stringify(data)); if(SY.pub[id]===hv||(!data.reminders.length&&!SY.pub[id])) continue;
+    const data={reminders:(h.reminders||[]).filter(r=>r.label&&r.next).map(r=>({id:r.id,label:r.label,every:+r.every||12,next:r.next,last:r.last||'',who:r.who||'us'})),client:h.client||'',address:h.address||'',biz:bizInfo()};
+    const id='up-'+h.id, hv=hsh(JSON.stringify(data)); if(SY.pub[id]===hv) continue;
     const {error}=await sb.from('client_docs').upsert([{id,home_id:h.id,kind:'upkeep',data}]);
     if(error){SY.upErr=error.message||'error';console.warn('upkeep publish',error);await saveSY();break;}
     SY.upErr=''; SY.pub[id]=hv; await saveSY();
