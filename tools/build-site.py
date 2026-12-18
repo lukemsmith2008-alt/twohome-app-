@@ -196,7 +196,7 @@ page('index.html', 'Hearth | Home watch and concierge in the Indianapolis area',
  <ol class="steps">
   <li><b>Free walk-through</b><p>We tour your home with you and photograph how everything looks normally.</p></li>
   <li><b>Your own checklist</b><p>You tell us what matters most, and we build your checklist around it.</p></li>
-  <li><b>One clear agreement</b><p>Pick a plan, set an emergency spending limit and hand us a key.</p></li>
+  <li><b>One clear agreement</b><p>Pick a plan, set an emergency spending limit, list your emergency contacts and the pros you already use, and hand us a key.</p></li>
   <li><b>Visits and reports</b><p>We visit on schedule and send a report after every visit.</p></li>
  </ol>
 </div></section>
@@ -233,11 +233,15 @@ page('index.html', 'Hearth | Home watch and concierge in the Indianapolis area',
 
 
 <section class="band dark" id="vendors"><div class="wrap">
- <h2>Need a repair? We’ll help you find the right pro</h2>
+ <h2>Need a repair? Use your pros, or we’ll help you find one</h2>
  <p class="lead">When something needs more than routine upkeep, you don’t have to find someone from out of town or take a day off to let them in.</p>
+ <div class="ways">
+  <div><h3>Already have people you trust?</h3><p>Tell us at your walk-through who you use: your plumber, HVAC company, electrician, landscaper or cleaner. We keep them on file, call them first, and meet them at the house.</p></div>
+  <div><h3>Need someone new?</h3><p>We help you find a licensed professional, gather quotes and bring them to you to choose from. We coordinate the visit from start to finish.</p></div>
+ </div>
  <ol class="steps five">
   <li><b>We tell you what we found</b><p>Photos and a clear note in your report.</p></li>
-  <li><b>We help you find a pro</b><p>A licensed plumber, HVAC company, electrician, roofer or cleaner, or someone you already use.</p></li>
+  <li><b>We call the right pro</b><p>Someone you already use, or a licensed professional we help you find.</p></li>
   <li><b>You approve the quote</b><p>Nothing happens without your OK, except a true emergency within the limit you set.</p></li>
   <li><b>We let them in</b><p>We meet them at the house and stay while they work.</p></li>
   <li><b>We check the work</b><p>We look it over on our next visit and note it in your report.</p></li>
@@ -337,7 +341,7 @@ page('concierge.html', 'Concierge | Hearth, Indianapolis area',
   <div><h3>Errands</h3><ul><li>Mail and package pickup</li><li>Returns, dry cleaning and prescriptions</li><li>Shipping things to you while you’re away</li><li>Dropping off or picking up keys</li></ul></div>
   <div><h3>Seasonal help</h3><ul><li>Patio furniture in and out</li><li>Holiday decorations up and down</li><li>Starting a parked car so the battery stays charged</li><li>Watering plants</li></ul></div>
   <div><h3>Guests and family</h3><ul><li>Getting the house ready for visiting family</li><li>Fresh groceries and supplies</li><li>Letting guests in and showing them around</li></ul></div>
-  <div><h3>Repairs and vendors</h3><ul><li>Help finding a licensed professional</li><li>Collecting quotes for you to approve</li><li>Meeting them at the house and locking up after</li><li>Checking the work afterward</li></ul></div>
+  <div><h3>Repairs and vendors</h3><ul><li>Calling the pros you already use</li><li>Help finding a licensed professional</li><li>Collecting quotes for you to approve</li><li>Meeting them at the house and locking up after</li><li>Checking the work afterward</li></ul></div>
   <div><h3>Pets</h3><ul><li>Drop-in visits for feeding and fresh water</li><li>A quick note and photo after each visit</li></ul></div>
  </div>
 </div></section>
