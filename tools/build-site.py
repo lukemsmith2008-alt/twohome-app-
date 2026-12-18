@@ -147,7 +147,7 @@ def addons():
 FAQ = [
     ('What does a visit include?', 'We walk through the inside and outside of your home using a checklist we build with you: doors, windows and locks, signs of leaks, mold, pests or storm damage, the furnace or AC, the water heater and sump pump, running water, the thermostat, and anything specific to your house. Routine upkeep like bulbs, filters and detector batteries is included.'),
     ('How will I know you were there?', 'Every visit has time-stamped arrival and departure photos and a report in your client portal. Each report can be downloaded as a PDF for your records or your insurance company.'),
-    ('What happens if you find a problem?', 'If it’s urgent, we call you right away. If we can’t reach you, we act within the emergency spending limit you set in your agreement. For anything that needs a licensed professional, you approve the vendor first, and we can meet them at the house.'),
+    ('What happens if you find a problem?', 'If it’s urgent, we call you right away. If we can’t reach you, we call the emergency contacts you choose. For anything that needs a licensed professional, you approve the vendor first, and we can meet them at the house.'),
     ('Is a visit the same as a home inspection?', 'No. Our visits are thorough visual checks of your home. If you need a full licensed inspection, such as when buying or selling, we can help you find a licensed inspector.'),
     ('Do you do repairs?', 'We take care of routine upkeep. Plumbing, electrical, heating and cooling, and roofing work goes to licensed professionals you approve. You see every quote and every receipt.'),
     ('What does the concierge service cover?', 'Errands, groceries before you arrive, letting in deliveries and service people, getting the house ready for guests, and seasonal help. You can add it by the hour or choose the Concierge plan.'),
@@ -196,7 +196,7 @@ page('index.html', 'Hearth | Home watch and concierge in the Indianapolis area',
  <ol class="steps">
   <li><b>Free walk-through</b><p>We tour your home with you and photograph how everything looks normally.</p></li>
   <li><b>Your own checklist</b><p>You tell us what matters most, and we build your checklist around it.</p></li>
-  <li><b>One clear agreement</b><p>Pick a plan, set an emergency spending limit, list your emergency contacts and the pros you already use, and hand us a key.</p></li>
+  <li><b>One clear agreement</b><p>Pick a plan, share your emergency contacts and the pros you already use, and hand us a key.</p></li>
   <li><b>Visits and reports</b><p>We visit on schedule and send a report after every visit.</p></li>
  </ol>
 </div></section>
@@ -223,7 +223,7 @@ page('index.html', 'Hearth | Home watch and concierge in the Indianapolis area',
   <div class="feat">
    <div><b>Time-stamped photos</b><p>Arrival and departure photos, plus anything we serviced or flagged.</p></div>
    <div><b>Every item marked clearly</b><p>OK, Serviced, Soon or Urgent, with a short note on what we found.</p></div>
-   <div><b>Approve repairs with one tap</b><p>See the quote, then choose Approve or Decline. Nothing happens without your OK, except true emergencies within the limit you set.</p></div>
+   <div><b>Approve repairs with one tap</b><p>See the quote, then choose Approve or Decline. Nothing happens without your OK.</p></div>
    <div><b>Upkeep reminders</b><p>Furnace tune-ups, softener salt and filter changes are tracked so nothing slips.</p></div>
   </div>
  </div>
@@ -242,7 +242,7 @@ page('index.html', 'Hearth | Home watch and concierge in the Indianapolis area',
  <ol class="steps five">
   <li><b>We tell you what we found</b><p>Photos and a clear note in your report.</p></li>
   <li><b>We call the right pro</b><p>Someone you already use, or a licensed professional we help you find.</p></li>
-  <li><b>You approve the quote</b><p>Nothing happens without your OK, except a true emergency within the limit you set.</p></li>
+  <li><b>You approve the quote</b><p>Nothing happens without your OK.</p></li>
   <li><b>We let them in</b><p>We meet them at the house and stay while they work.</p></li>
   <li><b>We check the work</b><p>We look it over on our next visit and note it in your report.</p></li>
  </ol>
@@ -315,7 +315,7 @@ page('home-watch.html', 'Home watch | Hearth, Indianapolis area',
   <li><b>You decide</b><p>We help you find a licensed professional, or use your own. You approve the quote, and we can meet them at the house.</p></li>
   <li><b>We follow up</b><p>We check the work on our next visit and note it in your report.</p></li>
  </ol>
- <p class="lead" style="margin-top:32px">If there’s an emergency and we can’t reach you, we act within the spending limit you set in your agreement.</p>
+ <p class="lead" style="margin-top:32px">If there’s an emergency and we can’t reach you, we call the emergency contacts you choose.</p>
 </div></section>
 
 <section class="band stone"><div class="wrap">
@@ -407,7 +407,7 @@ page('about.html', 'About us | Hearth, Indianapolis area',
  <h2>How we work</h2>
  <div class="cols">
   <div><b>The same people every time</b><p>A small team visits your home, so we know what normal looks like and notice when something changes.</p></div>
-  <div><b>Everything in writing</b><p>One clear agreement covers what each visit includes, how keys and codes are protected, and the emergency spending limit you set.</p></div>
+  <div><b>Everything in writing</b><p>One clear agreement covers what each visit includes and how your keys and codes are protected.</p></div>
   <div><b>You approve the work</b><p>We handle routine upkeep. Anything bigger goes to a licensed professional you approve, and you see every quote and receipt.</p></div>
  </div>
 </div></section>
