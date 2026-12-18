@@ -235,11 +235,24 @@ function pdfBox(r){
   return `<button class="btn dark block" data-act="pdf" data-v="${r.id}" ${u&&u.busy?'disabled':''} style="margin-top:4px">${u&&u.busy?'Creating your PDF…':'View full PDF report'}</button>
     <p class="note" style="margin:6px 4px 4px;text-align:center">Includes every photo and checklist item.</p>`;
 }
+const sDay=x=>new Date(x).toLocaleDateString([], {month:'short',day:'numeric'});
+function visitRows(vs){return `<div style="margin-top:8px;border-top:1px solid var(--line)">${vs.map(x=>{const has=P.docs.some(d=>d.id==='rep-'+x.id);
+  const inner=`<span>${sDay(x.date)}${x.by?' · '+esc(x.by):''}${x.mins?' · '+x.mins+' min':''}</span><span style="color:${x.noted?'var(--org)':'var(--green)'};font-weight:600">${x.noted?x.noted+' noted':'All good'}</span>`;
+  return has?`<button class="row" data-act="report" data-v="rep-${esc(x.id)}" style="width:100%;background:none;border:none;border-bottom:1px solid var(--line);padding:10px 0;font-size:15px;color:inherit;cursor:pointer;text-align:left">${inner}</button>`
+            :`<div class="row" style="border-bottom:1px solid var(--line);padding:10px 0;font-size:15px">${inner}</div>`;}).join('')}</div>${vs.some(x=>P.docs.some(d=>d.id==='rep-'+x.id))?'<p class="note" style="margin:8px 0 0">Tap a visit to open its report.</p>':''}`;}
+function stmtLine(d,l){
+  const det=[l.hours&&l.rate?`${+l.hours} hr × ${money(l.rate)}/hr`:'',l.visitDate?`From the ${sDay(l.visitDate)} visit`:'',l.approvedAt?`You approved this ${sDay(l.approvedAt)}`:'',l.note||''].filter(Boolean).map(esc).join(' · ');
+  const vs=l.plan?(d.visits||[]):[];
+  return `<div class="card"><div class="row" style="align-items:flex-start"><b style="font-size:17px">${esc(l.desc)}</b><b style="white-space:nowrap;${l.autopay?'color:var(--mut);font-weight:500':''}">${money(l.amount)}</b></div>
+   ${l.autopay?'<p class="note" style="margin:4px 0 0;color:var(--green)">Paid by autopay</p>':''}
+   ${det?`<p class="note" style="margin:4px 0 0">${det}</p>`:''}
+   ${vs.length?`<p class="note" style="margin:4px 0 0">Covers ${vs.length} visit${vs.length>1?'s':''}</p>${visitRows(vs)}`:''}</div>`;}
 function vStmt(){
   const s=P.docs.find(d=>d.id===P.docId); const d=s.data; const paid=d.status==='paid'||!d.total;
   return `<header><button class="back" data-act="home" data-v="${s.home_id}">‹ Back</button>${brand('Statement '+esc(d.num))}<h1>${esc(d.period)}</h1><p>Issued ${dfmt(d.date)}</p></header><main>
-  <div class="card"><table><tr><th>Description</th><th style="text-align:right">Amount</th></tr>${d.lines.map(l=>`<tr><td>${esc(l.desc)}${l.autopay?'<br><span class="note" style="color:var(--green)">Paid by autopay</span>':''}</td><td style="text-align:right;${l.autopay?'color:var(--mut)':'font-weight:700'}">${money(l.amount)}</td></tr>`).join('')}</table>
-   <div class="row" style="margin-top:14px"><b>${paid?'Paid':'Amount due'}</b><b style="font-size:24px">${money(d.total)}</b></div></div>
+  ${d.lines.map(l=>stmtLine(d,l)).join('')}
+  ${!d.lines.some(l=>l.plan)&&(d.visits||[]).length?`<div class="card"><b>Visits this period</b>${visitRows(d.visits)}</div>`:''}
+  <div class="card"><div class="row"><b>${paid?'Paid':'Amount due'}</b><b style="font-size:24px">${money(d.total)}</b></div>${d.summary?`<p class="note" style="margin:6px 0 0">${esc(d.summary)}</p>`:''}</div>
   ${!paid&&d.biz.payLink?`<a class="btn pri block" href="${esc(d.biz.payLink)}" target="_blank" rel="noopener">Pay ${money(d.total)} online</a><p class="note" style="text-align:center">Pay by card or bank transfer. Bank transfer helps us keep prices low.</p>`:''}
   ${paid?`<div class="card" style="background:var(--greenbg);border:none"><b>✓ Paid${d.paidDate?' on '+dfmt(d.paidDate):''}.</b> Thank you!</div>`:''}
   ${d.biz.autopayLink?`<div class="card"><b>Autopay</b><p class="note" style="margin:6px 0 10px">Have your monthly plan paid automatically.</p><a class="btn out" href="${esc(d.biz.autopayLink)}" target="_blank" rel="noopener">Set up autopay</a></div>`:''}

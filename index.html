@@ -739,10 +739,14 @@ function vBilling(){
   ${D.homes.map(h=>{const ch=chargesFor(h.id,'unbilled');const st=D.statements.filter(s=>s.homeId===h.id&&s.status==='sent');
    return `<div class="card"><div class="row"><b style="font-size:16px">${esc(h.client)}</b><span class="badge ${h.autopay==='active'?'b-done':'b-soon'}">${h.autopay==='active'?'AUTOPAY ON':'NO AUTOPAY'}</span></div>
     <p class="cap" style="margin:4px 0 10px">${PLANS[h.plan]||''} · ${h.rate?money(h.rate)+'/month':'<span style="color:var(--org)">set monthly rate in Homes</span>'}</p>
-    ${ch.length?`<ul class="list" style="margin-bottom:8px">${ch.map(c=>`<li class="row"><span>${esc(c.desc)}<br><span class="cap">${dfmt(c.date)}</span></span><span style="display:flex;gap:8px;align-items:center"><b>${money(c.amount)}</b><button class="icon-btn" data-act="delcharge" data-v="${c.id}" aria-label="Remove charge">✕</button></span></li>`).join('')}</ul>`:'<p class="cap" style="margin:0 0 8px">No unbilled add-on charges.</p>'}
+    ${ch.length?`<ul class="list" style="margin-bottom:8px">${ch.map(c=>`<li class="row"><span>${esc(c.desc)}<br><span class="cap">${dfmt(c.date)}${c.hours&&c.rate?' · '+(+c.hours)+' hr × '+money(c.rate):''}</span></span><span style="display:flex;gap:8px;align-items:center"><b>${money(c.amount)}</b><button class="icon-btn" data-act="delcharge" data-v="${c.id}" aria-label="Remove charge">✕</button></span></li>`).join('')}</ul>`:'<p class="cap" style="margin:0 0 8px">No unbilled add-on charges.</p>'}
     <details style="margin-bottom:10px"><summary style="cursor:pointer;color:var(--teal);font-weight:600;font-size:14px;min-height:32px">+ Add a charge</summary>
-     <label class="f" for="cd-${h.id}">Description</label><input id="cd-${h.id}" type="text" placeholder="e.g., Storm check, vendor meet (1 hr), salt at cost">
+     <label class="f" for="cd-${h.id}">Description</label><input id="cd-${h.id}" type="text" placeholder="e.g., Met plumber for water heater repair">
+     <div class="row" style="gap:10px"><div style="flex:1"><label class="f" for="ch-${h.id}">Hours (optional)</label><input id="ch-${h.id}" type="number" inputmode="decimal" step="0.25" min="0" oninput="chargeCalc('${h.id}')"></div>
+      <div style="flex:1"><label class="f" for="cr-${h.id}">Rate $/hr</label><input id="cr-${h.id}" type="number" inputmode="decimal" step="1" min="0" value="${D.settings.hourlyRate||45}" oninput="chargeCalc('${h.id}')"></div></div>
      <label class="f" for="ca-${h.id}">Amount ($)</label><input id="ca-${h.id}" type="number" inputmode="decimal" step="0.01">
+     <label class="f" for="cv-${h.id}">Related visit (optional)</label><select id="cv-${h.id}"><option value="">None</option>${D.visits.filter(v=>v.homeId===h.id&&v.status==='sent').sort((a,b)=>b.date.localeCompare(a.date)).slice(0,8).map(v=>`<option value="${v.id}">${dfmt(v.date)}${v.by?' · '+esc(v.by):''}</option>`).join('')}</select>
+     <label class="f" for="cn-${h.id}">Note for the client (optional)</label><input id="cn-${h.id}" type="text" placeholder="e.g., Waited for the plumber and locked up after">
      <button class="btn btn-sm btn-dark" style="margin-top:8px" data-act="addcharge" data-v="${h.id}">Add charge</button></details>
     <button class="btn btn-pri btn-block" data-act="newstmt" data-v="${h.id}" ${!h.rate&&!ch.length?'disabled':''}>Create & send statement</button>
     ${st.map(s=>`<div class="row" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line)"><span style="font-size:14px">Statement ${esc(s.num)} · ${esc(s.period)}<br><span class="cap">Sent ${dfmt(s.date)} · ${money(s.total)} due</span></span><span style="display:flex;gap:6px"><button class="btn btn-sm btn-out" data-act="resendstmt" data-v="${s.id}">Resend</button><button class="btn btn-sm btn-dark" data-act="paidstmt" data-v="${s.id}">Paid</button></span></div>`).join('')}
@@ -751,15 +755,34 @@ function vBilling(){
   <p class="note">The app never stores card or bank numbers. Clients pay through your payment link (Square or Stripe), and autopay for the monthly plan is set up there.</p>
   </main>`+nav();
 }
+/* Detailed statements: the plan line lists the visits it covered, add-ons show hours × rate and the visit they came from. */
+const visitMins=v=>v.startISO&&v.finishISO?Math.max(1,Math.round((new Date(v.finishISO)-new Date(v.startISO))/60000)):0;
+const visitSummary=v=>{const items=v.items||[];return {id:v.id,date:v.date,by:v.by||'',mins:visitMins(v),checked:items.filter(i=>i.status).length,noted:items.filter(i=>i.status==='soon'||i.status==='urgent').length};};
+const hrsTxt=m=>{const h=Math.round(m/6)/10;return h===1?'1 hour':h+' hours';};
+const shortDay=d=>new Date(d).toLocaleDateString([], {month:'short',day:'numeric'});
+function chargeDetail(l){const out=[];
+  if(l.hours&&l.rate)out.push(`${+l.hours} hr × ${money(l.rate)}/hr`);
+  if(l.visitDate)out.push(`From the ${shortDay(l.visitDate)} visit`);
+  if(l.approvedAt)out.push(`You approved this ${shortDay(l.approvedAt)}`);
+  if(l.note)out.push(l.note);
+  return out.join(' · ');}
+function visitLine(x){return `${shortDay(x.date)} · ${x.by||'Visit'}${x.mins?' · '+x.mins+' min':''} · ${x.noted?x.noted+' noted':'All good'}`;}
+function stmtSummary(s){const vs=s.visits||[],mins=vs.reduce((a,x)=>a+(x.mins||0),0),add=(s.lines||[]).filter(l=>!l.plan).length;
+  return [vs.length?`${vs.length} visit${vs.length>1?'s':''}`:'',mins?`${hrsTxt(mins)} at your home`:'',add?`${add} add-on${add>1?'s':''}`:''].filter(Boolean).join(' · ');}
+window.chargeCalc=hid=>{const h=parseFloat(($('#ch-'+hid)||{}).value)||0,r=parseFloat(($('#cr-'+hid)||{}).value)||0,a=$('#ca-'+hid);if(a&&h&&r)a.value=(Math.round(h*r*100)/100).toFixed(2);};
 function makeStatement(hid){
   ensureBilling(); const h=home(hid); const ch=chargesFor(hid,'unbilled');
   const now=new Date(); const period=now.toLocaleDateString([], {month:'long',year:'numeric'});
   const lines=[];
-  if(h.rate) lines.push({desc:`${PLANS[h.plan]||'Home watch'} plan, ${period}`,date:now.toISOString(),amount:+h.rate,autopay:h.autopay==='active'});
-  ch.forEach(c=>lines.push({desc:c.desc,date:c.date,amount:+c.amount}));
+  // visits since this home's last statement (or since the start of this month for the first one)
+  const prev=D.statements.filter(x=>x.homeId===hid).map(x=>x.date).sort().pop()||new Date(now.getFullYear(),now.getMonth(),1).toISOString();
+  const visits=D.visits.filter(v=>v.homeId===hid&&v.status==='sent'&&v.date>prev&&v.date<=now.toISOString()).sort((a,b)=>a.date.localeCompare(b.date)).map(visitSummary);
+  if(h.rate) lines.push({desc:`${PLANS[h.plan]||'Home watch'} plan, ${period}`,date:now.toISOString(),amount:+h.rate,autopay:h.autopay==='active',plan:true});
+  ch.forEach(c=>{const v=c.visitId&&D.visits.find(x=>x.id===c.visitId);
+    lines.push({desc:c.desc,date:c.date,amount:+c.amount,hours:c.hours||null,rate:c.rate||null,visitId:v?v.id:null,visitDate:v?v.date:null,approvedAt:c.approvedAt||null,note:c.note||''});});
   const total=lines.filter(l=>!l.autopay).reduce((a,l)=>a+l.amount,0);
   const num='S-'+now.toISOString().slice(2,7).replace('-','')+'-'+String(D.statements.length+1).padStart(3,'0');
-  const s={id:uid(),num,homeId:hid,date:now.toISOString(),period,lines,total,status:'sent',chargeIds:ch.map(c=>c.id)};
+  const s={id:uid(),num,homeId:hid,date:now.toISOString(),period,lines,visits,total,status:'sent',chargeIds:ch.map(c=>c.id)};
   return s;
 }
 async function buildStatementPDF(s){
@@ -783,13 +806,21 @@ async function buildStatementPDF(s){
   y+=84;
   // table
   fill(C.dark);doc.rect(M,y,CW,24,'F');font(8,'bold');col('#FFFFFF');T('DESCRIPTION',M+10,y+15.5,{charSpace:.6});T('DATE',M+CW*.62,y+15.5,{charSpace:.6});T('AMOUNT',W-M-10,y+15.5,{align:'right',charSpace:.6});y+=24;
-  s.lines.forEach((l,i)=>{const d=doc.splitTextToSize(l.desc,CW*.58);font(10);const rh=Math.max(28,14+d.length*13+(l.autopay?12:0));
+  const room=need=>{if(y+need>H-60){doc.addPage();y=M;}};
+  const vs=s.visits||[];
+  s.lines.forEach((l,i)=>{const d=doc.splitTextToSize(l.desc,CW*.58);font(8.5);
+    const sub=l.plan?(vs.length?[`Covers ${vs.length} visit${vs.length>1?'s':''}:`,...vs.map(x=>'   '+visitLine(x))]:[]):doc.splitTextToSize(chargeDetail(l),CW*.58);
+    const rh=Math.max(28,14+d.length*13+(l.autopay?12:0)+sub.length*11.5+(sub.length?4:0));room(rh);
     if(i%2){fill('#FAF8F4');doc.rect(M,y,CW,rh,'F');}
-    font(10);col(C.txt);T(d,M+10,y+18);if(l.autopay){font(8.5,'italic');col(C.green);T('Paid by autopay, not included in amount due',M+10,y+18+d.length*13);}
+    font(10);col(C.txt);T(d,M+10,y+18);let sy=y+18+d.length*13;
+    if(l.autopay){font(8.5,'italic');col(C.green);T('Paid by autopay, not included in amount due',M+10,sy);sy+=12;}
+    if(sub.length){font(8.5);col(C.mut);T(sub,M+10,sy+2,{lineHeightFactor:1.35});}
     font(9.5);col(C.mut);T(new Date(l.date).toLocaleDateString([], {month:'short',day:'numeric'}),M+CW*.62,y+18);
     font(10,l.autopay?'normal':'bold');col(l.autopay?C.mut:C.txt);T(money(l.amount),W-M-10,y+18,{align:'right'});
     draw(C.line);doc.setLineWidth(.5);doc.line(M,y+rh,W-M,y+rh);y+=rh;});
-  y+=14;
+  if(!s.lines.some(l=>l.plan)&&vs.length){const sub=['Visits this period:',...vs.map(x=>'   '+visitLine(x))];room(sub.length*12+16);font(8.5);col(C.mut);T(sub,M+10,y+16,{lineHeightFactor:1.35});y+=sub.length*11.5+12;}
+  const sumTxt=stmtSummary(s);if(sumTxt){y+=16;font(9.5,'bold');col(C.dark);T(sumTxt,M,y);}
+  y+=14;room(150);
   fill(C.sand);doc.roundedRect(M+CW*.5,y,CW*.5,54,6,6,'F');font(9,'bold');col(C.mut);T('AMOUNT DUE',M+CW*.5+16,y+22,{charSpace:.6});font(20,'bold');col(C.dark);T(money(s.total),W-M-16,y+36,{align:'right'});font(8.5);col(C.mut);T('Due upon receipt',M+CW*.5+16,y+40);
   y+=80;
   if(s.total>0){
@@ -1149,7 +1180,7 @@ function reportSnapshot(v){
     arrival:P(v.proof.arrival),walk:P(v.proof.walk),departure:P(v.proof.departure),answers:v.responses||{},biz:bizInfo(),
     pdf:(({id,dateLabel,duration,by,nextVisit})=>({id,dateLabel,duration,by,nextVisit}))(reportModel(v))};
 }
-function statementSnapshot(s){return {num:s.num,period:s.period,date:s.date,lines:s.lines,total:s.total,status:s.status,paidDate:s.paidDate||null,biz:bizInfo()};}
+function statementSnapshot(s){return {num:s.num,period:s.period,date:s.date,lines:s.lines,visits:s.visits||[],summary:stmtSummary(s),total:s.total,status:s.status,paidDate:s.paidDate||null,biz:bizInfo()};}
 async function publishPending(){
   SY.pub=SY.pub||{}; SY.access=SY.access||{};
   // client access (emails per home)
@@ -1339,11 +1370,16 @@ document.addEventListener('click',async e=>{
     case 'savehome':{const h=DRAFT;if(!h.client.trim()||!h.address.trim()){toast('Add a client name and address');return;}
       h.checklist=h.checklist.filter(c=>c.label.trim());h.reminders=(h.reminders||[]).filter(r=>r.label.trim()).map(r=>({...r,label:r.label.trim(),every:+r.every||12,next:r.next||todayYmd()}));delete h.isNew;const ix=D.homes.findIndex(x=>x.id===h.id);if(ix>=0)D.homes[ix]=h;else D.homes.push(h);genAppts();await save();toast('Home saved');S.view='list';S.tab='homes';break;}
     case 'delhome': if(confirmDel('Delete this home? Past visit reports are kept.')){D.homes=D.homes.filter(x=>x.id!==DRAFT.id);await save();S.view='list';S.tab='homes';}break;
-    case 'addcharge':{ensureBilling();const d=$('#cd-'+v).value.trim(),amt=parseFloat($('#ca-'+v).value);if(!d||!(amt>0)){toast('Add a description and amount');return;}
-      D.charges.push({id:uid(),homeId:v,date:new Date().toISOString(),desc:d,amount:amt,status:'unbilled'});await save();toast('Charge added');break;}
+    case 'addcharge':{ensureBilling();const d=$('#cd-'+v).value.trim(),hrs=parseFloat($('#ch-'+v).value)||0,rate=parseFloat($('#cr-'+v).value)||0;
+      let amt=parseFloat($('#ca-'+v).value);if(!(amt>0)&&hrs&&rate)amt=Math.round(hrs*rate*100)/100;if(!d||!(amt>0)){toast('Add a description and amount');return;}
+      const vid=$('#cv-'+v).value,vv=vid&&D.visits.find(x=>x.id===vid);
+      const appr=vv&&Object.values(vv.clientReplies||{}).filter(r=>r.answer==='approved').map(r=>r.at).sort().pop();
+      if(rate&&hrs)D.settings.hourlyRate=rate;
+      D.charges.push({id:uid(),homeId:v,date:new Date().toISOString(),desc:d,amount:amt,status:'unbilled',hours:hrs||null,rate:hrs?rate:null,visitId:vid||null,approvedAt:appr||null,note:$('#cn-'+v).value.trim()});await save();toast('Charge added');break;}
     case 'delcharge': if(confirmDel('Remove this charge?')){D.charges=D.charges.filter(c=>c.id!==v);await save();}break;
     case 'reccharge':{ensureBilling();const amt=parseFloat($('#rc-'+b.dataset.id).value);if(!(amt>0)){toast('Enter a price');return;}const it=vis.items.find(i=>i.id===b.dataset.id);
-      D.charges.push({id:uid(),homeId:vis.homeId,date:new Date().toISOString(),desc:`${it.label} (approved after ${dfmt(vis.date)} visit)`,amount:amt,status:'unbilled'});vis.charged=vis.charged||{};vis.charged[it.id]=amt;await save();toast('Added to next statement');break;}
+      const rp=(vis.clientReplies||{})[it.id];
+      D.charges.push({id:uid(),homeId:vis.homeId,date:new Date().toISOString(),desc:it.label,amount:amt,status:'unbilled',visitId:vis.id,approvedAt:rp&&rp.answer==='approved'?rp.at:null,note:it.note||''});vis.charged=vis.charged||{};vis.charged[it.id]=amt;await save();toast('Added to next statement');break;}
     case 'newstmt':{const s=makeStatement(v);if(await shareStatement(s)){D.statements.push(s);D.charges.forEach(c=>{if(s.chargeIds.includes(c.id)){c.status='billed';c.stmtId=s.id;}});if(s.total===0)s.status='paid';await save();toast('Statement saved');}break;}
     case 'resendstmt':{await shareStatement(D.statements.find(x=>x.id===v));return;}
     case 'paidstmt':{const s=D.statements.find(x=>x.id===v);s.status='paid';s.paidDate=new Date().toISOString();D.charges.forEach(c=>{if(c.stmtId===s.id)c.status='paid';});await save();toast('Marked as paid');break;}
