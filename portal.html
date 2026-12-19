@@ -219,6 +219,41 @@ function vTrip(){
   ${P.tripErr?`<p class="err" role="alert">${esc(P.tripErr)}</p>`:''}
   <button class="btn pri block" data-act="tripsave" style="margin-top:12px">Send to Hearth</button>
   <p class="note" style="text-align:center;margin-top:10px">We’ll confirm here in the portal.</p></main>`;}
+/* Checklist + "Request a change" (table client_requests; supabase/requests.sql). The checklist itself comes
+   from the home's upkeep doc. P.reqOff (table missing) hides requests; no published checklist hides the screen. */
+const checklistOf=hid=>{const d=P.docs.find(x=>x.kind==='upkeep'&&x.home_id===hid);return d&&Array.isArray(d.data.checklist)?d.data.checklist:null;};
+const REQK=[['add','Add a task'],['once','Next visit only'],['remove','Remove a task'],['note','Add instructions']];
+const reqsFor=hid=>(P.reqs||[]).filter(r=>r.home_id===hid&&r.status!=='cancelled').sort((a,b)=>b.created_at.localeCompare(a.created_at));
+function reqCard(r){
+  const what=r.kind==='remove'?`Remove “${esc(r.target)}”`:r.kind==='note'?`Note on “${esc(r.target)}”: ${esc(r.label)}`:esc(r.label);
+  const tag=r.kind==='once'?'Next visit only':r.kind==='add'?'Every visit':'';
+  const st={requested:['b-gray','Request sent'],priced:['b-soon','Needs your OK'],accepted:['b-ok','Accepted'],approved:['b-ok',r.kind==='once'?'On the next visit':'Done'],declined:['b-gray','Reply from Hearth']}[r.status]||['b-gray',r.status];
+  return `<div class="card" style="${r.status==='priced'?'border-color:var(--org)':''}"><div class="row" style="align-items:flex-start"><b style="font-size:16px">${what}</b><span class="badge ${st[0]}">${st[1]}</span></div>
+   ${tag?`<p class="note" style="margin:4px 0 0">${tag}${r.price&&r.status!=='priced'?' · '+money(r.price)+' per visit':''}</p>`:''}
+   ${r.status==='priced'?`<p style="margin:10px 0 0;line-height:1.5">This adds time to each visit. Add it for <b>${money(r.price)} per visit</b>?</p><div class="acts"><button class="btn dark" data-act="reqyes" data-v="${esc(r.id)}">Accept</button><button class="btn out" data-act="reqnah" data-v="${esc(r.id)}">No thanks</button></div>`:''}
+   ${r.team_note?`<p style="margin:10px 0 0;font-size:15px;line-height:1.5"><b>From Hearth:</b> ${esc(r.team_note)}</p>`:''}
+   ${r.status==='requested'?`<button class="btn" data-act="reqcancel" data-v="${esc(r.id)}" style="background:none;color:var(--teal);padding:10px 0 0;min-height:36px">Cancel request</button>`:''}</div>`;}
+function checklistEntry(hid){
+  const cl=checklistOf(hid); if(!cl) return '';
+  const wait=reqsFor(hid).filter(r=>r.status==='priced').length;
+  return `<button class="item" data-act="checklist" data-v="${esc(hid)}" style="${wait?'border-color:var(--org)':''}"><div class="row"><h3>What we check at your home</h3>${wait?`<span class="badge b-soon">${wait} to review</span>`:''}</div><p class="note" style="margin:4px 0 0">${cl.length} items${P.reqOff?'':' · Request a change'}</p></button>`;}
+function vChecklist(){
+  const hid=P.homeId, cl=checklistOf(hid)||[], areas=[...new Set(cl.map(c=>c.area))], f=P.reqForm||{kind:'add'};
+  const next=(P.docs.find(x=>x.kind==='upkeep'&&x.home_id===hid)||{data:{}}).data.nextTasks||[];
+  const rs=reqsFor(hid), open=rs.filter(r=>r.status==='requested'||r.status==='priced'), done=rs.filter(r=>!(r.status==='requested'||r.status==='priced')).slice(0,6);
+  return `<header><button class="back" data-act="home" data-v="${esc(hid)}">‹ Back</button>${brand('Your checklist')}<h1>What we check at your home</h1><p>${esc(addrOf(hid))}<br>${cl.length} items on every visit</p></header><main>
+  ${open.length?`<h2>Your requests</h2>${open.map(reqCard).join('')}`:''}
+  ${areas.map(a=>`<h2>${esc(a)}</h2><div class="card"><ul style="margin:0;padding-left:20px;line-height:1.6">${cl.filter(c=>c.area===a).map(c=>`<li>${esc(c.label)}${c.price?` <span class="note">· ${money(c.price)} per visit</span>`:''}${c.tip?`<br><span class="note" style="color:var(--org)">Your instruction: ${esc(c.tip)}</span>`:''}</li>`).join('')}</ul></div>`).join('')}
+  ${next.length?`<h2>Just for the next visit</h2><div class="card"><ul style="margin:0;padding-left:20px;line-height:1.6">${next.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`:''}
+  ${P.reqOff?'':`<h2>Request a change</h2><div class="card">
+   <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">${REQK.map(([k,l])=>`<button class="btn ${f.kind===k?'dark':'out'}" style="min-height:42px;padding:8px;font-size:14px" data-act="reqkind" data-v="${k}" aria-pressed="${f.kind===k}">${l}</button>`).join('')}</div>
+   ${f.kind==='remove'||f.kind==='note'?`<label for="rt">Which item?</label><select id="rt" style="width:100%;border:1px solid #A9B4B6;border-radius:12px;padding:12px 14px;font-size:17px;background:#fff"><option value="">Choose an item</option>${cl.map(c=>`<option ${f.target===c.label?'selected':''}>${esc(c.label)}</option>`).join('')}</select>`:''}
+   ${f.kind!=='remove'?`<label for="rl">${f.kind==='note'?'Your instruction':f.kind==='once'?'What should we do on the next visit?':'What should we add?'}</label><textarea id="rl" rows="3" placeholder="${f.kind==='note'?'The sump pump is behind the shelving':f.kind==='once'?'Check that the package arrived':'Water the plants in the sunroom'}">${esc(f.label||'')}</textarea>`:''}
+   ${P.reqErr?`<p class="err" role="alert">${esc(P.reqErr)}</p>`:''}
+   <button class="btn pri block" style="margin-top:12px" data-act="reqsend">Send to Hearth</button>
+   <p class="note" style="text-align:center;margin:10px 0 0">We’ll reply here. If it adds time to each visit, we’ll show you the price first.</p></div>`}
+  ${done.length?`<h2>Earlier requests</h2>${done.map(reqCard).join('')}`:''}
+  </main>`;}
 function vHomeList(){
   return `<header>${brand()}<h1>${hello()}</h1><p>Your homes</p></header><main>
   ${P.homeIds.map(hid=>{const r=reports(hid)[0];const pend=reports(hid).flatMap(x=>flaggedOf(x).filter(i=>!answerFor(x,i.id))).length+upDue(hid).length;return `<button class="item" data-act="home" data-v="${hid}"><div class="row"><h3>${esc(addrOf(hid))}</h3>${pend?`<span class="badge b-soon">${pend} to review</span>`:''}</div><p>${r?'Last visit '+dfmt(r.data.date):'No reports yet'}</p></button>`;}).join('')}
@@ -235,6 +270,7 @@ function vHome(){
   ${pushCard()}
   ${pending.length?`<h2>Needs your OK (${pending.length})</h2>${pending.map(({r,i})=>recCard(r,i)).join('')}`:''}
   ${upDue(hid).length?`<h2>Upkeep coming due (${upDue(hid).length})</h2>${upDue(hid).map(r=>upCard(hid,r)).join('')}`:''}
+  ${checklistEntry(hid)}
   ${tripsSection(hid)}
   ${due.length?`<h2>Amount due</h2>${due.map(s=>`<button class="item" data-act="stmt" data-v="${s.id}" style="border-color:var(--org)"><div class="row"><h3>${esc(s.data.period)}</h3><b>${money(s.data.total)}</b></div><p>Statement ${esc(s.data.num)} · tap to view and pay</p></button>`).join('')}`:''}
   <h2>Visit reports</h2>${rs.length?rs.map(r=>{const f=flaggedOf(r).length;return `<button class="item" data-act="report" data-v="${r.id}"><div class="row"><h3>${dfmt(r.data.date)}</h3><span class="badge ${f?'b-soon':'b-ok'}">${f?f+' noted':'All good'}</span></div><p>${esc(r.data.started)}–${esc(r.data.finished||'')}${r.data.by?' · '+esc(r.data.by):''}</p></button>`}).join(''):'<p class="note" style="margin:0 4px">No reports yet.</p>'}
@@ -322,7 +358,7 @@ function render(){
   else if(!P.user) h=vLogin();
   else if(!P.homeIds.length) h=`<header>${brand('Client portal')}<h1>Almost there</h1><p>${esc(P.user.email)}</p></header><main><div class="card"><p style="margin:0;line-height:1.55">We couldn't find a home linked to this email yet. Please contact your home watch team and make sure they have this exact email address on file.</p>${P.err?`<p class="note" style="margin:10px 0 0">Technical detail for your team: ${esc(P.err)}</p>`:''}<button class="btn dark" style="margin-top:14px" data-act="reload">Check again</button></div><button class="btn out block" data-act="signout">Sign out</button></main>`;
   else if(P.view==='welcome'||!welcomed()) h=vWelcome();
-  else if(P.view==='report') h=vReport(); else if(P.view==='stmt') h=vStmt(); else if(P.view==='trip'&&P.homeId) h=vTrip();
+  else if(P.view==='report') h=vReport(); else if(P.view==='stmt') h=vStmt(); else if(P.view==='trip'&&P.homeId) h=vTrip(); else if(P.view==='checklist'&&P.homeId) h=vChecklist();
   else if(P.view==='home'&&P.homeId) h=vHome(); else h=vHomeList();
   $('#app').innerHTML=h;
   document.querySelectorAll('img[data-pid]:not([src])').forEach(i=>loadPhoto(i.dataset.pid));
@@ -332,6 +368,7 @@ async function load(){
   P.err=(a.error&&a.error.message)||(d.error&&d.error.message)||'';
   P.homeIds=[...new Set((a.data||[]).map(x=>x.home_id))]; P.docs=d.data||[]; P.answers={};
   try{const t=await sb.from('client_trips').select('*');P.tripsOff=!!t.error;P.trips=t.data||[];}catch(e){P.tripsOff=true;P.trips=[];}
+  try{const q=await sb.from('client_requests').select('*');P.reqOff=!!q.error;P.reqs=q.data||[];}catch(e){P.reqOff=true;P.reqs=[];}
   (r.data||[]).forEach(x=>P.answers[x.visit_id+'|'+x.item_id]=x.answer);
   if(P.homeIds.length===1){P.homeId=P.homeIds[0];P.view='home';}
   P.push=await pushState();
@@ -345,6 +382,17 @@ document.addEventListener('click',async e=>{
     if(res.error){P.msg=res.error.message==='Invalid login credentials'?'That email and password don\'t match. First time here? Tap "Create your account."':res.error.message;return render();}
     if(!res.data.session){P.msg='Check your email to confirm your account, then sign in.';P.mode='in';return render();}
     P.user=res.data.session.user;P.msg='';P.loading=true;render();await load();P.loading=false;}
+  else if(a==='checklist'){P.homeId=v;P.view='checklist';P.reqForm={kind:'add'};P.reqErr='';window.scrollTo(0,0);}
+  else if(a==='reqkind'){const f=P.reqForm||{};const t=$('#rt'),l=$('#rl');P.reqForm={kind:v,target:t?t.value:f.target,label:l?l.value:f.label};P.reqErr='';}
+  else if(a==='reqsend'){const f=P.reqForm||{kind:'add'};const t=$('#rt'),l=$('#rl');f.target=t?t.value:'';f.label=l?l.value.trim():'';
+    P.reqErr=(f.kind==='remove'||f.kind==='note')&&!f.target?'Choose the item first.':f.kind!=='remove'&&!f.label?(f.kind==='note'?'Write your instruction first.':'Describe what you’d like first.'):'';
+    if(!P.reqErr){const row={home_id:P.homeId,kind:f.kind,label:f.kind==='remove'?f.target:f.label,target:f.target||''};
+      const {data,error}=await sb.from('client_requests').insert(row).select();
+      if(error)P.reqErr='Couldn’t send that. Please try again.';else{P.reqs=(P.reqs||[]).concat(data||[]);P.reqForm={kind:f.kind};toast('Sent. We’ll reply here.');}}}
+  else if(a==='reqcancel'||a==='reqyes'||a==='reqnah'){const st=a==='reqcancel'?'cancelled':a==='reqyes'?'accepted':'declined';
+    if(a==='reqcancel'&&!confirm('Cancel this request?'))return;
+    const {error}=await sb.from('client_requests').update({status:st}).eq('id',v);
+    if(error)toast('Couldn’t save. Please try again.');else{const r=(P.reqs||[]).find(x=>x.id===v);if(r)r.status=st;toast(st==='accepted'?'Accepted. We’ll add it to your visits.':st==='declined'?'Got it. We won’t add it.':'Request cancelled');}}
   else if(a==='tripnew'){P.homeId=v;P.view='trip';P.tripForm={};P.tripErr='';window.scrollTo(0,0);}
   else if(a==='tripsave'){
     const f={arrive:$('#ta').value,depart:$('#td').value,prep:[...document.querySelectorAll('input[name=prep]:checked')].map(x=>x.value),note:$('#tn').value.trim()};

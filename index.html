@@ -574,8 +574,10 @@ const addBtn=(attr,l)=>`<label class="addph">${l}<input type="file" accept="imag
 /* ================= VISITS ================= */
 async function startVisit(hid,apptId){
   const h=home(hid);
-  const items=h.checklist.map(c=>({id:uid(),area:c.area,label:c.label,status:null,note:'',photos:[]}))
-    .concat(h.upkeep.filter(u=>u.trim()).map(u=>({id:uid(),area:'Upkeep tasks',label:u,status:null,note:'',photos:[]})));
+  const items=h.checklist.map(c=>({id:uid(),area:c.area,label:c.label,tip:c.tip||'',price:+c.price||0,status:null,note:'',photos:[]}))
+    .concat(h.upkeep.filter(u=>u.trim()).map(u=>({id:uid(),area:'Upkeep tasks',label:u,status:null,note:'',photos:[]})))
+    .concat((h.nextTasks||[]).map(t=>({id:uid(),area:'Just for this visit',label:t.label,status:null,note:'',photos:[]})));
+  h.nextTasks=[];
   const v={id:uid(),homeId:hid,by:D.settings.me||(USER&&USER.email)||'',date:new Date().toISOString(),startISO:new Date().toISOString(),started:tnow(),finished:null,status:'progress',items,proof:{arrival:[],walk:[],departure:[]},responses:{}};
   D.visits.push(v); if(apptId){const a=D.appts.find(x=>x.id===apptId);if(a){a.visitId=v.id;}} await save(); S.visitId=v.id; S.view='visit'; S.reveal=false; toast('Visit started: arrival time saved');
 }
@@ -611,7 +613,7 @@ function vVisit(){
 }
 function itemRow(it,locked){
   const adds=locked?'':it.status==='done'?addBtn(`data-photo="${it.id}" data-tag="before"`,'+ Before')+addBtn(`data-photo="${it.id}" data-tag="after"`,'+ After'):addBtn(`data-photo="${it.id}"`,'+ Photo');
-  return `<div class="item"><div class="lbl"><span>${esc(it.label)}</span>${it.status==='soon'?'<span class="badge b-soon">SOON</span>':it.status==='urgent'?'<span class="badge b-urgent">URGENT</span>':''}</div>
+  return `<div class="item"><div class="lbl"><span>${esc(it.label)}${it.tip?`<br><span class="cap" style="color:var(--org)">Client note: ${esc(it.tip)}</span>`:''}${it.price?`<br><span class="cap">Add-on, ${money(it.price)} per visit</span>`:''}</span>${it.status==='soon'?'<span class="badge b-soon">SOON</span>':it.status==='urgent'?'<span class="badge b-urgent">URGENT</span>':''}</div>
   <div class="seg" role="group" aria-label="Status for ${esc(it.label)}">${['ok','done','soon','urgent'].map(s=>`<button data-act="status" data-id="${it.id}" data-v="${s}" class="${it.status===s?'on-'+s:''}" ${locked?'disabled':''} aria-pressed="${it.status===s}">${STAT[s]}</button>`).join('')}</div>
   <div class="extra">${(it.status&&it.status!=='ok')||it.note?`<textarea rows="2" data-note="${it.id}" placeholder="${it.status==='soon'||it.status==='urgent'?'What did you notice? What do you recommend?':'Note / reading (optional)'}" ${locked?'disabled':''}>${esc(it.note)}</textarea>`:`${locked?'':`<button class="cap" style="background:none;border:none;padding:0;text-align:left;cursor:pointer;color:var(--teal)" data-act="addnote" data-id="${it.id}">+ Add note or reading</button>`}`}
    ${it.status==='done'&&!locked?'<div class="cap">Serviced items need a before and an after photo.</div>':''}
@@ -778,6 +780,9 @@ function makeStatement(hid){
   const prev=D.statements.filter(x=>x.homeId===hid).map(x=>x.date).sort().pop()||new Date(now.getFullYear(),now.getMonth(),1).toISOString();
   const visits=D.visits.filter(v=>v.homeId===hid&&v.status==='sent'&&v.date>prev&&v.date<=now.toISOString()).sort((a,b)=>a.date.localeCompare(b.date)).map(visitSummary);
   if(h.rate) lines.push({desc:`${PLANS[h.plan]||'Home watch'} plan, ${period}`,date:now.toISOString(),amount:+h.rate,autopay:h.autopay==='active',plan:true});
+  // tasks the client accepted at a per-visit price, counted from the visits in this period
+  const paid={};D.visits.filter(v=>visits.some(x=>x.id===v.id)).forEach(v=>(v.items||[]).filter(i=>i.price&&i.status).forEach(i=>{const k=i.label+'|'+i.price;(paid[k]=paid[k]||{label:i.label,price:+i.price,n:0}).n++;}));
+  Object.values(paid).forEach(t=>lines.push({desc:`${t.label} (${t.n} visit${t.n>1?'s':''})`,date:now.toISOString(),amount:Math.round(t.n*t.price*100)/100,note:`${t.n} × ${money(t.price)} per visit, as you approved`}));
   ch.forEach(c=>{const v=c.visitId&&D.visits.find(x=>x.id===c.visitId);
     lines.push({desc:c.desc,date:c.date,amount:+c.amount,hours:c.hours||null,rate:c.rate||null,visitId:v?v.id:null,visitDate:v?v.date:null,approvedAt:c.approvedAt||null,note:c.note||''});});
   const total=lines.filter(l=>!l.autopay).reduce((a,l)=>a+l.amount,0);
@@ -941,7 +946,7 @@ async function syncPhotos(){
 }
 async function syncNow(manual){
   if(!canSync()||SYNCING)return; SYNCING=true; SYNC_ERR='';
-  try{await pushNow();const ch=await pullNow();const ph=await syncPhotos();let rp=false;try{await publishPending();rp=await pullResponses();}catch(e){SYNC_ERR='Portal: '+(e.message||e);}try{if(await pullTrips())rp=true;}catch(e){}SY.lastSync=new Date().toISOString();await saveSY();
+  try{await pushNow();const ch=await pullNow();const ph=await syncPhotos();let rp=false;try{await publishPending();rp=await pullResponses();}catch(e){SYNC_ERR='Portal: '+(e.message||e);}try{if(await pullTrips())rp=true;}catch(e){}try{if(await pullRequests())rp=true;}catch(e){}SY.lastSync=new Date().toISOString();await saveSY();
     if((ch||ph||rp)&&!isTyping())render(); if(manual)toast('Synced');}
   catch(e){SYNC_ERR=(e&&e.message)||String(e);console.warn('sync',e);if(manual)toast('Sync problem: '+SYNC_ERR);}
   finally{SYNCING=false;}
@@ -1132,6 +1137,7 @@ function vVisits(){
   return topbar('Visits',new Date().toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'}))+`<main>
   ${me?`<div class="toggle" role="group" aria-label="Whose visits" style="display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:12px">${[['mine','My visits'],['all','Everyone']].map(([k,l])=>`<button data-act="scope" data-v="${k}" style="flex:1;border:none;border-radius:999px;padding:9px;font-weight:600;cursor:pointer;min-height:40px;${(S.scope||'mine')===k?'background:var(--dark);color:#fff':'background:none;color:var(--mut)'}">${l}</button>`).join('')}</div>`:''}
   ${repliesSection()}
+  ${requestsSection()}
   ${tripsSection()}
   ${remindersSection()}
   ${overdue.length?`<h2 class="sec" style="color:var(--red)">Overdue (${overdue.length})</h2>${overdue.map(apptCard).join('')}`:''}
@@ -1211,7 +1217,7 @@ async function publishPending(){
   // Published for every home (even with no reminders) because it also carries the client name and address
   // that the portal greets with before the first report exists.
   for(const h of D.homes){
-    const data={reminders:(h.reminders||[]).filter(r=>r.label&&r.next).map(r=>({id:r.id,label:r.label,every:+r.every||12,next:r.next,last:r.last||'',who:r.who||'us'})),client:h.client||'',address:h.address||'',biz:bizInfo()};
+    const data={reminders:(h.reminders||[]).filter(r=>r.label&&r.next).map(r=>({id:r.id,label:r.label,every:+r.every||12,next:r.next,last:r.last||'',who:r.who||'us'})),client:h.client||'',address:h.address||'',checklist:(h.checklist||[]).filter(c=>c.label).map(c=>({area:c.area,label:c.label,tip:c.tip||'',price:+c.price||0})),nextTasks:(h.nextTasks||[]).map(t=>t.label),biz:bizInfo()};
     const id='up-'+h.id, hv=hsh(JSON.stringify(data)); if(SY.pub[id]===hv) continue;
     const {error}=await sb.from('client_docs').upsert([{id,home_id:h.id,kind:'upkeep',data}]);
     if(error){SY.upErr=error.message||'error';console.warn('upkeep publish',error);await saveSY();break;}
@@ -1256,6 +1262,41 @@ function tripsSection(){
      ${x.note?`<p class="note" style="margin:8px 0 0">Client note: ${esc(x.note)}</p>`:''}
      ${x.team_note?`<p class="note" style="margin:6px 0 0">Your reply: ${esc(x.team_note)}</p>`:''}
      ${x.status==='requested'?`<button class="btn btn-sm btn-dark" style="margin-top:10px" data-act="tripok" data-v="${esc(x.id)}">Confirm with the client</button>`:''}</div>`;}).join('')}`;
+}
+/* Checklist requests from the portal ("Request a change"; table client_requests, supabase/requests.sql).
+   Approved or accepted requests change the home's checklist here, then get status 'approved'. */
+async function pullRequests(){
+  const {data,error}=await sb.from('client_requests').select('*').order('created_at',{ascending:true});
+  if(error){SY.reqOff=true;return false;}
+  SY.reqOff=false; let changed=JSON.stringify(SY.reqs||[])!==JSON.stringify(data||[]); SY.reqs=data||[];
+  for(const r of SY.reqs.filter(x=>x.status==='accepted')){if(applyReq(r)){await sb.from('client_requests').update({status:'approved'}).eq('id',r.id);r.status='approved';changed=true;}}
+  if(changed) await save();
+  return changed;
+}
+function applyReq(r){
+  const h=home(r.home_id); if(!h) return false; h.checklist=h.checklist||[];
+  const lab=String(r.label).trim();
+  if(r.kind==='add'){if(!h.checklist.some(c=>c.reqId===r.id))h.checklist.push({area:'Your requests',label:lab,price:+r.price||0,reqId:r.id});}
+  else if(r.kind==='remove'){h.checklist=h.checklist.filter(c=>c.label!==r.target);}
+  else if(r.kind==='note'){const c=h.checklist.find(c=>c.label===r.target);if(c)c.tip=lab;else h.checklist.push({area:'Your requests',label:r.target||lab,tip:lab,reqId:r.id});}
+  else if(r.kind==='once'){h.nextTasks=h.nextTasks||[];if(!h.nextTasks.some(t=>t.reqId===r.id))h.nextTasks.push({label:lab,reqId:r.id});}
+  return true;
+}
+const REQ_KIND={add:'ADD A TASK',remove:'REMOVE A TASK',note:'INSTRUCTIONS',once:'NEXT VISIT ONLY'};
+function requestsSection(){
+  if(SY.reqOff) return '';
+  const rs=(SY.reqs||[]).filter(r=>(r.status==='requested'||r.status==='priced')&&home(r.home_id));
+  if(!rs.length) return '';
+  const nNew=rs.filter(r=>r.status==='requested').length;
+  return `<h2 class="sec" style="${nNew?'color:var(--org)':''}">Checklist requests${nNew?` (${nNew} new)`:''}</h2>${rs.map(r=>{const h=home(r.home_id);
+    return `<div class="card" style="${r.status==='requested'?'border-color:var(--org)':''}"><div class="row"><h3 style="margin:0;font-size:16px">${esc(h.client)}</h3><span class="badge ${r.status==='requested'?'b-soon':'b-todo'}">${REQ_KIND[r.kind]}</span></div>
+     ${r.target?`<p class="cap" style="margin:6px 0 0">${r.kind==='remove'?'Remove':'On'}: ${esc(r.target)}</p>`:''}
+     ${r.kind!=='remove'?`<p style="margin:6px 0 0;font-size:15px">“${esc(r.label)}”</p>`:''}
+     <p class="cap" style="margin:4px 0 0">${r.kind==='add'?'Every visit':r.kind==='once'?'Next visit only':''}${r.kind==='add'||r.kind==='once'?' · ':''}requested ${dfmt(r.created_at)}</p>
+     ${r.status==='priced'?`<p class="note" style="margin:8px 0 0">Waiting for the client to accept ${money(r.price)} per visit.</p>`:
+     `<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn btn-sm btn-dark" data-act="reqok" data-v="${esc(r.id)}">${r.kind==='add'?'Add, included':r.kind==='remove'?'Remove it':r.kind==='note'?'Save instructions':'Add to next visit'}</button>
+      ${r.kind==='add'?`<button class="btn btn-sm btn-out" data-act="reqprice" data-v="${esc(r.id)}">Add for a price…</button>`:''}
+      <button class="btn btn-sm" style="background:none;color:var(--teal)" data-act="reqno" data-v="${esc(r.id)}">Reply or decline</button></div>`}</div>`;}).join('')}`;
 }
 function repliesSection(){
   const n=newReplies(), u=[]; D.homes.forEach(h=>(h.reminders||[]).forEach(r=>{if(r.reply&&!r.reply.seen)u.push({h,r});}));
@@ -1390,6 +1431,15 @@ document.addEventListener('click',async e=>{
     case 'delrem': DRAFT.reminders.splice(+v,1);break;
     case 'remdone':{const {h,r}=findRem(v);if(!r)return;r.last=todayYmd();r.next=addMonthsYmd(r.last,+r.every||12);delete r.req;await save();toast(`Done. Next due ${parseYmd(r.next).toLocaleDateString([], {month:'short',day:'numeric',year:'numeric'})}`);break;}
     case 'remsnooze':{const {r}=findRem(v);if(!r)return;r.next=addYmd(todayYmd(),14);await save();toast('We\'ll remind you in 2 weeks');break;}
+    case 'reqok':{const r=(SY.reqs||[]).find(x=>x.id===v);if(!r)return;
+      const {error}=await sb.from('client_requests').update({status:'approved'}).eq('id',v);if(error){toast('Couldn’t save. Check your connection.');return;}
+      applyReq(r);r.status='approved';await save();await saveSY();toast(r.kind==='once'?'Added to the next visit':'Checklist updated');break;}
+    case 'reqprice':{const r=(SY.reqs||[]).find(x=>x.id===v);if(!r)return;const a=prompt('Price per visit ($):',String(D.settings.taskPrice||15));if(a===null)return;const pr=Math.round(parseFloat(a)*100)/100;if(!(pr>0)){toast('Enter a price');return;}
+      const {error}=await sb.from('client_requests').update({status:'priced',price:pr}).eq('id',v);if(error){toast('Couldn’t save. Check your connection.');return;}
+      r.status='priced';r.price=pr;D.settings.taskPrice=pr;await save();await saveSY();toast('Sent to the client to accept');break;}
+    case 'reqno':{const r=(SY.reqs||[]).find(x=>x.id===v);if(!r)return;const m=prompt('Message for the client:','Thanks for letting us know. Let’s talk about this at your next check-in.');if(m===null)return;
+      const {error}=await sb.from('client_requests').update({status:'declined',team_note:m.trim()}).eq('id',v);if(error){toast('Couldn’t save. Check your connection.');return;}
+      r.status='declined';r.team_note=m.trim();await saveSY();toast('Reply sent');break;}
     case 'tripok':{const msg=prompt('Message for the client (optional):','All set. The house will be ready when you arrive.');if(msg===null)return;
       const {error}=await sb.from('client_trips').update({status:'confirmed',team_note:msg.trim()}).eq('id',v);
       if(error){toast('Couldn’t confirm. Check your connection.');return;}
