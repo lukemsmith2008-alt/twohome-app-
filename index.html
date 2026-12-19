@@ -941,7 +941,7 @@ async function syncPhotos(){
 }
 async function syncNow(manual){
   if(!canSync()||SYNCING)return; SYNCING=true; SYNC_ERR='';
-  try{await pushNow();const ch=await pullNow();const ph=await syncPhotos();let rp=false;try{await publishPending();rp=await pullResponses();}catch(e){SYNC_ERR='Portal: '+(e.message||e);}SY.lastSync=new Date().toISOString();await saveSY();
+  try{await pushNow();const ch=await pullNow();const ph=await syncPhotos();let rp=false;try{await publishPending();rp=await pullResponses();}catch(e){SYNC_ERR='Portal: '+(e.message||e);}try{if(await pullTrips())rp=true;}catch(e){}SY.lastSync=new Date().toISOString();await saveSY();
     if((ch||ph||rp)&&!isTyping())render(); if(manual)toast('Synced');}
   catch(e){SYNC_ERR=(e&&e.message)||String(e);console.warn('sync',e);if(manual)toast('Sync problem: '+SYNC_ERR);}
   finally{SYNCING=false;}
@@ -1132,6 +1132,7 @@ function vVisits(){
   return topbar('Visits',new Date().toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'}))+`<main>
   ${me?`<div class="toggle" role="group" aria-label="Whose visits" style="display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:12px">${[['mine','My visits'],['all','Everyone']].map(([k,l])=>`<button data-act="scope" data-v="${k}" style="flex:1;border:none;border-radius:999px;padding:9px;font-weight:600;cursor:pointer;min-height:40px;${(S.scope||'mine')===k?'background:var(--dark);color:#fff':'background:none;color:var(--mut)'}">${l}</button>`).join('')}</div>`:''}
   ${repliesSection()}
+  ${tripsSection()}
   ${remindersSection()}
   ${overdue.length?`<h2 class="sec" style="color:var(--red)">Overdue (${overdue.length})</h2>${overdue.map(apptCard).join('')}`:''}
   <h2 class="sec">Today</h2>${today.length?today.map(apptCard).join(''):'<p class="note" style="margin:0 2px 8px">No visits scheduled today.</p>'}
@@ -1233,6 +1234,29 @@ async function pullResponses(){
   await saveSY(); return changed;
 }
 function newReplies(){const out=[];D.visits.forEach(v=>Object.entries(v.clientReplies||{}).forEach(([iid,r])=>{if(!r.seen){const it=v.items.find(i=>i.id===iid);if(it)out.push({v,it,r});}}));return out;}
+/* Client stays from the portal's trip calendar (Supabase table client_trips, supabase/trips.sql).
+   Pulled on every sync into SY.trips; if the table isn't set up, SY.tripsOff hides the section. */
+async function pullTrips(){
+  const {data,error}=await sb.from('client_trips').select('*').order('arrive',{ascending:true});
+  if(error){SY.tripsOff=true;return false;}
+  const before=JSON.stringify(SY.trips||[]); SY.trips=data||[]; SY.tripsOff=false; return before!==JSON.stringify(SY.trips);
+}
+const TRIP_PREP={ready:'House ready (heat or air, water, lights)',groceries:'Stock groceries (ask for their list)',clean:'Cleaning before arrival',mail:'Sort mail and packages',flowers:'Fresh flowers',shutdown:'Close up after they leave'};
+function tripsSection(){
+  if(SY.tripsOff) return '';
+  const t=todayYmd(), day=y=>parseYmd(y).toLocaleDateString([], {weekday:'short',month:'short',day:'numeric'});
+  const ts=(SY.trips||[]).filter(x=>x.status!=='cancelled'&&(x.depart||x.arrive)>=t&&home(x.home_id)).sort((a,b)=>a.arrive.localeCompare(b.arrive));
+  if(!ts.length) return '';
+  const nNew=ts.filter(x=>x.status==='requested').length;
+  return `<h2 class="sec" style="${nNew?'color:var(--org)':''}">Client stays${nNew?` (${nNew} new)`:''}</h2>${ts.map(x=>{const h=home(x.home_id);const d=Math.round((parseYmd(x.arrive)-parseYmd(t))/864e5);
+    return `<div class="card" style="${x.status==='requested'?'border-color:var(--org)':''}"><div class="row"><h3 style="margin:0;font-size:16px">${esc(h.client)}</h3><span class="badge ${x.status==='requested'?'b-soon':'b-done'}">${x.status==='requested'?'NEW REQUEST':'CONFIRMED'}</span></div>
+     <p class="cap" style="margin:4px 0 0">${esc(h.address)}</p>
+     <p style="margin:8px 0 0;font-size:15px"><b>Arriving ${day(x.arrive)}</b>${d>0?` · in ${d} day${d===1?'':'s'}`:d===0?' · today':' · here now'}${x.depart?`<br>Leaving ${day(x.depart)}`:''}</p>
+     ${(x.prep||[]).length?`<ul style="margin:8px 0 0;padding-left:20px;font-size:14px;line-height:1.5">${x.prep.map(k=>`<li>${esc(TRIP_PREP[k]||k)}</li>`).join('')}</ul>`:''}
+     ${x.note?`<p class="note" style="margin:8px 0 0">Client note: ${esc(x.note)}</p>`:''}
+     ${x.team_note?`<p class="note" style="margin:6px 0 0">Your reply: ${esc(x.team_note)}</p>`:''}
+     ${x.status==='requested'?`<button class="btn btn-sm btn-dark" style="margin-top:10px" data-act="tripok" data-v="${esc(x.id)}">Confirm with the client</button>`:''}</div>`;}).join('')}`;
+}
 function repliesSection(){
   const n=newReplies(), u=[]; D.homes.forEach(h=>(h.reminders||[]).forEach(r=>{if(r.reply&&!r.reply.seen)u.push({h,r});}));
   if(!n.length&&!u.length) return '';
@@ -1366,6 +1390,10 @@ document.addEventListener('click',async e=>{
     case 'delrem': DRAFT.reminders.splice(+v,1);break;
     case 'remdone':{const {h,r}=findRem(v);if(!r)return;r.last=todayYmd();r.next=addMonthsYmd(r.last,+r.every||12);delete r.req;await save();toast(`Done. Next due ${parseYmd(r.next).toLocaleDateString([], {month:'short',day:'numeric',year:'numeric'})}`);break;}
     case 'remsnooze':{const {r}=findRem(v);if(!r)return;r.next=addYmd(todayYmd(),14);await save();toast('We\'ll remind you in 2 weeks');break;}
+    case 'tripok':{const msg=prompt('Message for the client (optional):','All set. The house will be ready when you arrive.');if(msg===null)return;
+      const {error}=await sb.from('client_trips').update({status:'confirmed',team_note:msg.trim()}).eq('id',v);
+      if(error){toast('Couldn’t confirm. Check your connection.');return;}
+      const x=(SY.trips||[]).find(t=>t.id===v);if(x){x.status='confirmed';x.team_note=msg.trim();}await saveSY();toast('Confirmed');break;}
     case 'remseen':{const {r}=findRem(v);if(r&&r.reply){r.reply.seen=true;await save();}break;}
     case 'savehome':{const h=DRAFT;if(!h.client.trim()||!h.address.trim()){toast('Add a client name and address');return;}
       h.checklist=h.checklist.filter(c=>c.label.trim());h.reminders=(h.reminders||[]).filter(r=>r.label.trim()).map(r=>({...r,label:r.label.trim(),every:+r.every||12,next:r.next||todayYmd()}));delete h.isNew;const ix=D.homes.findIndex(x=>x.id===h.id);if(ix>=0)D.homes[ix]=h;else D.homes.push(h);genAppts();await save();toast('Home saved');S.view='list';S.tab='homes';break;}
