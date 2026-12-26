@@ -171,6 +171,7 @@ main :focus-visible{outline-color:#B07A12}
 .areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 48px;margin-top:44px}
 .areas h3{padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:12px}
 .areas ul{margin:0;padding-left:18px;display:grid;gap:7px}
+.areas p{margin:0 0 10px;color:var(--mute,#5E6873);font-size:15px}
 .areas li::marker{color:#B07A12}
 @media(max-width:900px){.areas{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.areas{grid-template-columns:minmax(0,1fr)}}
